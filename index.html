@@ -28,44 +28,13 @@
   "description": "Website, Google Business Profile and WhatsApp booking setup for clinics, salons and local businesses in Chennai.",
   "areaServed": ["Madhavaram", "Perambur", "Anna Nagar", "Chennai"],
   "priceRange": "₹8,000–₹15,000",
-  "telephone": "+91-80721-71212",
+  "telephone": "+91-78068-85510",
   "makesOffer": [
     {"@type": "Offer", "name": "Starter Growth Pack", "price": "8000", "priceCurrency": "INR"},
     {"@type": "Offer", "name": "Pro Clinic & Salon Pack", "price": "12500", "priceCurrency": "INR"},
     {"@type": "Offer", "name": "Premium Brand Pack", "price": "15000", "priceCurrency": "INR"}
   ]
 }
-
-  // Live phone demo preview (3 fields only, nothing saved or sent)
-  var DEMO_TYPES = {
-    clinic:{label:"Clinic / Salon",tag:"Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க",title:"Treatments / Services",services:["Consultation / Haircut","Treatment & price list","Timing + doctor / stylist profile"],c1:"#7C3AED",c2:"#2E123B",cta:"WhatsApp-ல book பண்ணுங்க"},
-    restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B45309",c2:"#451A03",cta:"WhatsApp-ல order பண்ணுங்க"},
-    grocery:{label:"Grocery / Local Shop",tag:"வீட்டுல இருந்தே WhatsApp-ல order enquiry",title:"Products & Offers",services:["Daily rate / price list","Today offers","Delivery area & timing"],c1:"#15803D",c2:"#052E16",cta:"WhatsApp-ல order கேளுங்க"},
-    cab:{label:"Cab / Travel",tag:"Airport, outstation — WhatsApp-ல booking",title:"Trip Packages",services:["Airport package rates","Outstation / monthly package","Vehicle types"],c1:"#1D4ED8",c2:"#172554",cta:"WhatsApp-ல cab book பண்ணுங்க"},
-    realestate:{label:"Real Estate",tag:"வீடு / plot details பாருங்க, site visit book பண்ணுங்க",title:"Listings",services:["House / plot photo + price","Rent & sale listings","Site visit request"],c1:"#BE185D",c2:"#500724",cta:"WhatsApp-ல enquiry பண்ணுங்க"},
-    school:{label:"School / Tuition",tag:"Admission enquiry WhatsApp-ல easy-ஆ",title:"Classes & Fees",services:["Class / course details","Fees & timing","Admission enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல admission கேளுங்க"}
-  };
-  var dName=document.getElementById("demo-name"),dPhone=document.getElementById("demo-phone"),dType=document.getElementById("demo-type");
-  function updateDemo(){
-    var t=DEMO_TYPES[dType.value]||DEMO_TYPES.clinic;
-    var name=dName.value.trim();
-    document.getElementById("pv-name").textContent=name||"உங்க Business பேர்";
-    document.getElementById("pv-tag").textContent=t.tag;
-    document.getElementById("pv-services-title").textContent=t.title;
-    document.getElementById("pv-type-line").textContent=t.label;
-    document.getElementById("pv-wa-text").textContent=t.cta;
-    var hero=document.getElementById("pv-hero");
-    hero.style.setProperty("--pv",t.c1);hero.style.setProperty("--pv2",t.c2);
-    var ul=document.getElementById("pv-services");ul.innerHTML="";
-    t.services.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
-    var digits=dPhone.value.replace(/\D/g,"");
-    if(digits.length===10)digits="91"+digits;
-    document.getElementById("pv-wa").href="https://wa.me/"+(digits.length>=10?digits:"919876543210")+"?text="+encodeURIComponent("Hello "+(name||"")+", enquiry");
-    var msg="Hello DrovGrow, indha demo maadhiri enakku website venum. Business name: "+(name||"-")+", Type: "+t.label+(dPhone.value.trim()?", My WhatsApp: "+dPhone.value.trim():"");
-    document.getElementById("demo-send").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
-  }
-  [dName,dPhone,dType].forEach(function(el){el.addEventListener("input",updateDemo);el.addEventListener("change",updateDemo);});
-  updateDemo();
 </script>
 <style>
   :root{
@@ -243,6 +212,13 @@
   .demo-form input:focus,.demo-form select:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(245,196,81,.45)}
   .demo-hint{color:var(--muted);font-size:14px;margin-top:14px}
   .demo-form .btn{width:100%;margin-top:20px}
+  .demo-random{width:100%;margin-bottom:8px;background:linear-gradient(145deg,#fff,var(--gold-pale));color:var(--plum-deep);border:2px dashed var(--gold);border-radius:999px;padding:13px 18px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+  .demo-random:hover,.demo-random:active{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(245,196,81,.5),0 14px 28px rgba(201,150,46,.22)}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 8px 18px rgba(46,18,59,.18);cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .15s ease}
+  .swatch:hover{transform:translateY(-3px) scale(1.06)}
+  .swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold-light),0 12px 24px rgba(46,18,59,.25);transform:scale(1.1)}
+  .swatch-auto{background:conic-gradient(#7C3AED,#0F766E,#B45309,#BE185D,#1D4ED8,#15803D,#7C3AED);font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
   .phone-stage{position:relative;display:grid;place-items:center;padding:26px 0}
   .phone-stage::before{content:"";position:absolute;width:340px;height:340px;max-width:90%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.55),rgba(124,58,237,.25) 55%,transparent 72%);filter:blur(6px)}
   .phone{position:relative;width:min(322px,88vw);background:#111;border-radius:50px;padding:12px;box-shadow:0 40px 80px rgba(28,13,38,.45),inset 0 0 0 2px #3a3a42,inset 0 0 0 5px #000;transform:perspective(1100px) rotateY(-7deg) rotateX(2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
@@ -504,10 +480,11 @@
       <div class="sec-head">
         <p class="sec-kicker">Live Demo · நீங்களே தொட்டு பாருங்க</p>
         <h2>உங்க பேரை போடுங்க — உங்க website phone-ல எப்படி தெரியும்னு உடனே பாருங்க</h2>
-        <p class="sec-sub">மூணு விஷயம் மட்டும்: business பேர், phone number, business type. Type பண்ண பண்ண பக்கத்துல இருக்கிற phone preview அப்படியே மாறும். <strong>இது demo preview தான்</strong> — உண்மையான website-ல உங்க photo, price, timing எல்லாம் சேரும்.</p>
+        <p class="sec-sub">Business பேர், phone number, business type போடுங்க — இல்லன்னா Random example button தொடுங்க, colour-ம் மாத்தி பாருங்க. Type பண்ண பண்ண பக்கத்துல இருக்கிற phone preview அப்படியே மாறும். <strong>இது demo preview தான்</strong> — உண்மையான website-ல உங்க photo, price, timing எல்லாம் சேரும்.</p>
       </div>
       <div class="demo-grid">
         <div class="demo-form">
+          <button type="button" class="demo-random" id="demo-random">🎲 Random example காட்டுங்க — ஒரு touch போதும்</button>
           <label for="demo-name">1 · Business பேர்</label>
           <input id="demo-name" type="text" maxlength="42" placeholder="உதா: Apex Clinic" autocomplete="organization">
           <label for="demo-phone">2 · WhatsApp phone number</label>
@@ -521,6 +498,16 @@
             <option value="realestate">Real Estate</option>
             <option value="school">School / Tuition</option>
           </select>
+          <label id="demo-colour-label">4 · Colour theme — தொட்டு மாத்துங்க</label>
+          <div class="swatches" role="group" aria-labelledby="demo-colour-label">
+            <button type="button" class="swatch swatch-auto" data-colour="auto" aria-pressed="true" title="Auto colour" aria-label="Auto colour">AUTO</button>
+            <button type="button" class="swatch" data-colour="violet" aria-pressed="false" title="Violet" aria-label="Violet colour" style="background:linear-gradient(145deg,#7C3AED,#2E123B)"></button>
+            <button type="button" class="swatch" data-colour="teal" aria-pressed="false" title="Teal" aria-label="Teal colour" style="background:linear-gradient(145deg,#0F766E,#042F2E)"></button>
+            <button type="button" class="swatch" data-colour="amber" aria-pressed="false" title="Amber" aria-label="Amber colour" style="background:linear-gradient(145deg,#B45309,#451A03)"></button>
+            <button type="button" class="swatch" data-colour="pink" aria-pressed="false" title="Pink" aria-label="Pink colour" style="background:linear-gradient(145deg,#BE185D,#500724)"></button>
+            <button type="button" class="swatch" data-colour="blue" aria-pressed="false" title="Blue" aria-label="Blue colour" style="background:linear-gradient(145deg,#1D4ED8,#172554)"></button>
+            <button type="button" class="swatch" data-colour="green" aria-pressed="false" title="Green" aria-label="Green colour" style="background:linear-gradient(145deg,#15803D,#052E16)"></button>
+          </div>
           <p class="demo-hint">எதுவும் save ஆகாது, எங்கயும் அனுப்பப்படாது — preview உங்க phone-ல மட்டும் தான் மாறும். பிடிச்சிருந்தா கீழ button-ல WhatsApp-ல சொல்லுங்க, இதே மாதிரி உங்களுக்கு ready பண்றோம்.</p>
           <a class="btn btn-wa" id="demo-send" href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த மாதிரி எனக்கும் வேணும்</a>
         </div>
@@ -701,6 +688,76 @@
     var msg = a.getAttribute("data-msg") || "Hello DrovGrow, details venum.";
     a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
   });
+  // Live phone demo preview (nothing saved or sent; random example + colour themes)
+  var DEMO_TYPES = {
+    clinic:{label:"Clinic / Salon",tag:"Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க",title:"Treatments / Services",services:["Consultation / Haircut","Treatment & price list","Timing + doctor / stylist profile"],c1:"#7C3AED",c2:"#2E123B",cta:"WhatsApp-ல book பண்ணுங்க"},
+    restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B45309",c2:"#451A03",cta:"WhatsApp-ல order பண்ணுங்க"},
+    grocery:{label:"Grocery / Local Shop",tag:"வீட்டுல இருந்தே WhatsApp-ல order enquiry",title:"Products & Offers",services:["Daily rate / price list","Today offers","Delivery area & timing"],c1:"#15803D",c2:"#052E16",cta:"WhatsApp-ல order கேளுங்க"},
+    cab:{label:"Cab / Travel",tag:"Airport, outstation — WhatsApp-ல booking",title:"Trip Packages",services:["Airport package rates","Outstation / monthly package","Vehicle types"],c1:"#1D4ED8",c2:"#172554",cta:"WhatsApp-ல cab book பண்ணுங்க"},
+    realestate:{label:"Real Estate",tag:"வீடு / plot details பாருங்க, site visit book பண்ணுங்க",title:"Listings",services:["House / plot photo + price","Rent & sale listings","Site visit request"],c1:"#BE185D",c2:"#500724",cta:"WhatsApp-ல enquiry பண்ணுங்க"},
+    school:{label:"School / Tuition",tag:"Admission enquiry WhatsApp-ல easy-ஆ",title:"Classes & Fees",services:["Class / course details","Fees & timing","Admission enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல admission கேளுங்க"}
+  };
+  var DEMO_COLOURS = {
+    violet:{label:"Violet",c1:"#7C3AED",c2:"#2E123B"},
+    teal:{label:"Teal",c1:"#0F766E",c2:"#042F2E"},
+    amber:{label:"Amber",c1:"#B45309",c2:"#451A03"},
+    pink:{label:"Pink",c1:"#BE185D",c2:"#500724"},
+    blue:{label:"Blue",c1:"#1D4ED8",c2:"#172554"},
+    green:{label:"Green",c1:"#15803D",c2:"#052E16"}
+  };
+  var DEMO_EXAMPLES = [
+    {name:"Apex Clinic",type:"clinic"},{name:"Glow Studio Salon",type:"clinic"},
+    {name:"Spice Route Restaurant",type:"restaurant"},{name:"City Cafe & Snacks",type:"restaurant"},
+    {name:"Fresh Mart Grocery",type:"grocery"},{name:"Daily Needs Store",type:"grocery"},
+    {name:"Metro Cab Travels",type:"cab"},{name:"Airport Taxi Service",type:"cab"},
+    {name:"Prime Homes Realty",type:"realestate"},{name:"City Properties",type:"realestate"},
+    {name:"Bright Future Tuition",type:"school"},{name:"Little Stars Academy",type:"school"}
+  ];
+  var dName=document.getElementById("demo-name"),dPhone=document.getElementById("demo-phone"),dType=document.getElementById("demo-type");
+  var demoColour="auto",lastExample=-1;
+  function updateDemo(){
+    var t=DEMO_TYPES[dType.value]||DEMO_TYPES.clinic;
+    var col=DEMO_COLOURS[demoColour]||t;
+    var name=dName.value.trim();
+    document.getElementById("pv-name").textContent=name||"உங்க Business பேர்";
+    document.getElementById("pv-tag").textContent=t.tag;
+    document.getElementById("pv-services-title").textContent=t.title;
+    document.getElementById("pv-type-line").textContent=t.label;
+    document.getElementById("pv-wa-text").textContent=t.cta;
+    var hero=document.getElementById("pv-hero");
+    hero.style.setProperty("--pv",col.c1);hero.style.setProperty("--pv2",col.c2);
+    var ul=document.getElementById("pv-services");ul.innerHTML="";
+    t.services.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+    var digits=dPhone.value.replace(/\D/g,"");
+    if(digits.length===10)digits="91"+digits;
+    document.getElementById("pv-wa").href="https://wa.me/"+(digits.length>=10?digits:"919876543210")+"?text="+encodeURIComponent("Hello "+(name||"")+", enquiry");
+    var colourLabel=demoColour==="auto"?"Auto":DEMO_COLOURS[demoColour].label;
+    var msg="Hello DrovGrow, indha demo maadhiri enakku website venum. Business name: "+(name||"-")+", Type: "+t.label+", Colour: "+colourLabel+(dPhone.value.trim()?", My WhatsApp: "+dPhone.value.trim():"");
+    document.getElementById("demo-send").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
+  }
+  function setColour(key){
+    demoColour=key;
+    document.querySelectorAll(".swatch").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-colour")===key?"true":"false");});
+    updateDemo();
+  }
+  document.querySelectorAll(".swatch").forEach(function(b){
+    b.addEventListener("click",function(){setColour(b.getAttribute("data-colour"));});
+  });
+  document.getElementById("demo-random").addEventListener("click",function(){
+    var i;
+    do{i=Math.floor(Math.random()*DEMO_EXAMPLES.length);}while(DEMO_EXAMPLES.length>1&&i===lastExample);
+    lastExample=i;
+    var ex=DEMO_EXAMPLES[i];
+    var num="9"+String(Math.floor(100000000+Math.random()*900000000));
+    dName.value=ex.name;
+    dPhone.value=num.slice(0,5)+" "+num.slice(5);
+    dType.value=ex.type;
+    var keys=Object.keys(DEMO_COLOURS);
+    setColour(keys[Math.floor(Math.random()*keys.length)]);
+  });
+  [dName,dPhone,dType].forEach(function(el){el.addEventListener("input",updateDemo);el.addEventListener("change",updateDemo);});
+  updateDemo();
+
 </script>
 </body>
 </html>
