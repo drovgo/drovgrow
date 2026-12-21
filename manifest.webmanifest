@@ -1,0 +1,38 @@
+{
+  "background_color": "#ffffff",
+  "description": "Fast mobile website, Google Business and WhatsApp booking setup for clinics, salons and local businesses in Madhavaram, Perambur and Anna Nagar.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icon-192.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icon-512.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icon-512.svg",
+      "type": "image/svg+xml"
+    },
+    {
+      "purpose": "any",
+      "sizes": "any",
+      "src": "icon.svg",
+      "type": "image/svg+xml"
+    }
+  ],
+  "lang": "en",
+  "name": "DrovGrow — AI-Powered Website & Growth Agency",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "DrovGrow",
+  "start_url": "./index.html",
+  "theme_color": "#7C3AED"
+}

@@ -20,7 +20,12 @@
 <meta name="twitter:description" content="Fast mobile website + Google Business + WhatsApp booking for Chennai local businesses. From ₹8,000, launch in 48–72 hours.">
 <meta name="theme-color" content="#7C3AED">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DrovGrow">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -829,6 +834,13 @@
   [dName,dPhone,dType].forEach(function(el){el.addEventListener("input",updateDemo);el.addEventListener("change",updateDemo);});
   updateDemo();
 
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
