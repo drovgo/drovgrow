@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DrovGrow — AI-Powered Website &amp; Growth Agency | Madhavaram, Perambur, Anna Nagar</title>
-<meta name="description" content="DrovGrow helps clinics, salons and local businesses in Madhavaram, Perambur and Anna Nagar get a fast mobile website, Google Business setup and one-tap WhatsApp bookings. Packages from ₹8,000. Launch in 48–72 hours.">
+<meta name="description" content="DrovGrow helps clinics, salons and local businesses in Madhavaram, Perambur and Anna Nagar get a fast mobile website, app, e-commerce store, Google Business setup and one-tap WhatsApp bookings — customized for their business. Packages from ₹8,000. Launch in 48–72 hours.">
 <meta name="robots" content="index,follow">
 <!-- Published 21 Dec 2026 on GitHub Pages; replace canonical with final domain later. WhatsApp number temporary. -->
 <link rel="canonical" href="https://drovgo.github.io/drovgrow/">
@@ -25,7 +25,7 @@
   "@type": "ProfessionalService",
   "name": "DrovGrow",
   "slogan": "AI-Powered Website & Growth Agency",
-  "description": "Website, Google Business Profile and WhatsApp booking setup for clinics, salons and local businesses in Chennai.",
+  "description": "Website, app, e-commerce store, Google Business Profile and WhatsApp booking setup for clinics, salons and local businesses in Chennai.",
   "areaServed": ["Madhavaram", "Perambur", "Anna Nagar", "Chennai"],
   "priceRange": "₹8,000–₹15,000",
   "telephone": "+91-78068-85510",
@@ -244,6 +244,26 @@
   .pv-wa svg{width:20px;height:20px}
   .pv-by{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
   @media(min-width:900px){.demo-grid{grid-template-columns:1fr 1fr}}
+  /* Hero phone mockup */
+  .hero-grid{display:grid;gap:38px;align-items:center;position:relative;z-index:1}
+  .hero .hero-inner{max-width:680px}
+  .hero-phone-wrap{position:relative;display:grid;place-items:center;padding:10px 0 4px}
+  .hero-phone-wrap::before{content:"";position:absolute;width:360px;height:360px;max-width:92%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.6),rgba(124,58,237,.28) 55%,transparent 72%);filter:blur(6px)}
+  .hero-phone{width:min(300px,86vw)}
+  .hero-phone .phone-screen{min-height:540px}
+  .hero-badge{position:absolute;z-index:4;background:#fff;border:1.5px solid var(--gold-light);box-shadow:0 16px 34px rgba(46,18,59,.22);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13.5px;color:var(--plum-deep)}
+  .hero-badge.b1{top:34px;left:2%}.hero-badge.b2{bottom:54px;right:0}.hero-badge.b3{bottom:8px;left:6%}
+  .hp-shop{--pv:#0F766E;--pv2:#042F2E}
+  .hp-products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hp-product{border:1.5px solid var(--line);border-radius:16px 7px 16px 7px;padding:12px;background:#fff;box-shadow:0 8px 18px rgba(46,18,59,.07)}
+  .hp-thumb{height:52px;border-radius:12px 5px 12px 5px;margin-bottom:9px;display:grid;place-items:center;color:#fff}
+  .hp-thumb svg{width:27px;height:27px}
+  .hp-product b{font-size:13.5px;display:block;line-height:1.3}
+  .hp-product span{font-size:13px;color:var(--muted);font-weight:700}
+  .hp-cart{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:#fff;border:1.5px solid var(--gold);font-weight:800;border-radius:999px;padding:14px;font-size:15px}
+  .hp-cart svg{width:20px;height:20px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr}.hero-badge.b1{left:-4%}.hero-badge.b2{right:-3%}}
+  .grid .card:nth-child(7),.grid .ai-card:nth-child(7){--a:#0F766E;--b:#CCFBF1;border-radius:28px 10px 28px 10px}
   @media(prefers-reduced-motion:reduce){.phone,.phone:hover{transform:none}}
 </style>
 </head>
@@ -277,10 +297,11 @@
 <main id="top">
   <!-- HERO -->
   <div class="hero">
-    <div class="wrap hero-inner">
+    <div class="wrap hero-grid">
+     <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span> Madhavaram · Perambur · Anna Nagar</span>
-      <h1>Google search-ல இருந்து நேரடியா <span class="gold">WhatsApp booking</span> வரணுமா?</h1>
-      <p class="hero-sub"><span class="ta">உங்க clinic, salon இல்ல கடைக்கு</span> fast mobile website, Google Business setup, one-tap WhatsApp appointment — எல்லாம் ஒரே package-ல. <span class="ta">48–72 மணி நேரத்துல launch.</span></p>
+      <h1>Website வேணுமா? App வேணுமா? <span class="gold">E-commerce store</span> வேணுமா?</h1>
+      <p class="hero-sub">Google search-ல இருந்து நேரடியா <span class="ta">WhatsApp booking / order</span> வர்ற மாதிரி — <span class="ta">உங்க clinic, salon, கடை இல்ல சொந்த பொருள் விக்கிற business-க்கு</span> website, app, e-commerce எல்லாம் <span class="ta">customize பண்ணி ready பண்ணி தரோம்.</span> Google Business setup-ம் சேர்த்து, <span class="ta">48–72 மணி நேரத்துல launch.</span></p>
       <div class="hero-cta">
         <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, en business-ku demo website paakkanum. Details sollunga." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20paakkanum.%20Details%20sollunga." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
@@ -293,6 +314,34 @@
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> மாச கட்டணம் இல்ல</span>
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 48–72 மணி நேர launch</span>
       </div>
+     </div>
+     <div class="hero-phone-wrap" aria-label="Phone mockup showing an e-commerce store demo">
+      <span class="hero-badge b1">Website + App</span>
+      <span class="hero-badge b2">WhatsApp order</span>
+      <span class="hero-badge b3">Customize பண்ணலாம்</span>
+      <div class="phone hero-phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="pv-hero hp-shop">
+            <div class="phone-status"><span>9:41</span><span>5G</span></div>
+            <span class="pv-demo-tag">E-commerce Demo</span>
+            <p class="pv-name">உங்க சொந்த Store</p>
+            <p class="pv-tag">பொருள் பாருங்க, WhatsApp-ல order பண்ணுங்க</p>
+          </div>
+          <div class="pv-body">
+            <div class="hp-products">
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#0F766E,#042F2E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><b>உங்க Product</b><span>Price இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#7C3AED,#2E123B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 12 3 4 7v10l8 4 8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg></div><b>Offer Product</b><span>Offer இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#B45309,#451A03)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>New Arrival</b><span>Details இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#BE185D,#500724)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div><b>Best Seller</b><span>உங்க rate இங்க</span></div>
+            </div>
+            <div class="hp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>Cart · Order பண்ணுங்க</div>
+            <a class="pv-wa wa-link" data-msg="Hello DrovGrow, enakku e-commerce website / app demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">WhatsApp-ல order கேளுங்க</a>
+            <p class="pv-by">STORE BY DROVGROW · DEMO</p>
+          </div>
+        </div>
+      </div>
+     </div>
     </div>
   </div>
 
@@ -305,6 +354,11 @@
         <p class="sec-sub">பெரிய agency மாதிரி சிக்கல் இல்ல. Local business-க்கு உண்மையா வேலை செய்றது மட்டும், தெளிவான விலையில.</p>
       </div>
       <div class="grid grid-3">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+          <h3>E-commerce Website &amp; App</h3>
+          <p>உங்க சொந்த பொருளை விக்கிறீங்களா? Product, price, offer போட்டு online store ready பண்றோம் — website-ஆவும், app மாதிரியும், உங்களுக்கேத்த மாதிரி customize பண்ணி. Order enquiry நேரடியா WhatsApp-க்கு வரும்.</p>
+        </div>
         <div class="card">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
           <h3>Fast Mobile Website</h3>
@@ -345,6 +399,7 @@
           <span class="chip"><b>Restaurant</b> &amp; cafe</span>
           <span class="chip"><b>Gym</b> &amp; fitness</span>
           <span class="chip"><b>Boutique</b> &amp; local shops</span>
+          <span class="chip"><b>E-commerce</b> sellers</span>
         </div>
       </div>
     </div>
@@ -404,46 +459,53 @@
       <div class="sec-head">
         <p class="sec-kicker">Ready Models · Showcase</p>
         <h2>முதல்ல model பாருங்க. பிடிச்சா, உங்க business-க்கு customize பண்றோம்.</h2>
-        <p class="sec-sub">சும்மா பேச்சு இல்ல — ready-ஆ இருக்கிற 6 model concept-ல உங்களுக்கு சரியானதை தேர்ந்தெடுங்க. அதுல உங்க பேர், photo, price, timing வச்சா அது உங்க சொந்த website. <strong>See it first, then decide.</strong></p>
+        <p class="sec-sub">சும்மா பேச்சு இல்ல — ready-ஆ இருக்கிற 7 model concept-ல உங்களுக்கு சரியானதை தேர்ந்தெடுங்க. அதுல உங்க பேர், photo, price, timing வச்சா அது உங்க சொந்த website. <strong>See it first, then decide.</strong></p>
       </div>
       <div class="grid grid-3">
         <div class="card model-card">
-          <span class="model-tag">Model 01 · Clinic & Salon</span>
+          <span class="model-tag">Model 01 · E-commerce</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+          <h3>E-commerce Store Model</h3>
+          <p>சொந்த பொருள் விக்கிறவங்களுக்கு — product photo, price, offer neat-ஆ காட்டி, customer WhatsApp-ல order கேக்கலாம். Website-ஆவும் app மாதிரியும் customize பண்ணலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Product list + price + offer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cart / order enquiry on WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>உங்க colour, பேர், logo-வோட customize</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, E-commerce model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 02 · Clinic & Salon</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></div>
           <h3>Clinic & Salon Model</h3>
           <p>Dental, skin, physio clinic-க்கும் salon/spa-க்கும். Treatment/service பாத்து patient/customer நேரடியா appointment கேக்கலாம்.</p>
           <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treatment / service + price list</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doctor / stylist profile, timing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp appointment + Review QR</li></ul>
           <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Clinic / Salon model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
         </div><div class="card model-card">
-          <span class="model-tag">Model 02 · Restaurant</span>
+          <span class="model-tag">Model 03 · Restaurant</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8M8 3v8M6 11v10M6 11H4m2 0h2"/><path d="M17 3c-2 2-2 6 0 8v10M17 3v18"/></svg></div>
           <h3>Restaurant & Cafe Model</h3>
           <p>Menu பாக்க, offer தெரிஞ்சுக்க, table/order enquiry WhatsApp-ல அனுப்ப — சின்ன restaurant-க்கும் premium look.</p>
           <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Digital menu + price, offer section</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Table booking / order enquiry</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Location, timing, Google Maps</li></ul>
           <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Restaurant model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
         </div><div class="card model-card">
-          <span class="model-tag">Model 03 · Grocery & Shop</span>
+          <span class="model-tag">Model 04 · Grocery & Shop</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
           <h3>Grocery & Local Shop Model</h3>
           <p>கடை பொருள், இன்னைக்கு rate, offer — customer வீட்டுல இருந்தே WhatsApp-ல order enquiry அனுப்பலாம்.</p>
           <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Product / price list, daily offer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp order enquiry</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Delivery area + timing தெளிவா</li></ul>
           <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Grocery / Shop model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
         </div><div class="card model-card">
-          <span class="model-tag">Model 04 · Cab & Travel</span>
+          <span class="model-tag">Model 05 · Cab & Travel</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.5 8h11L19 16M4 16h16v4h-2.5M4 20h2.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M9.1 18h5.8"/></svg></div>
           <h3>Cab & Travel Model</h3>
           <p>Airport trip, outstation, monthly package — rate பாத்து customer உடனே WhatsApp-ல booking கேக்கலாம்.</p>
           <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Airport / outstation package rates</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vehicle type + trip details</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp booking enquiry</li></ul>
           <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Cab / Travel model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
         </div><div class="card model-card">
-          <span class="model-tag">Model 05 · Real Estate</span>
+          <span class="model-tag">Model 06 · Real Estate</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></div>
           <h3>Real Estate Model</h3>
           <p>வீடு/plot photo, price, area details neat-ஆ காட்டி, serious enquiry மட்டும் WhatsApp-க்கு வர வைக்கலாம்.</p>
           <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Property photo + price + area</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rent / sale listing sections</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp enquiry, site visit request</li></ul>
           <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Real Estate model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
         </div><div class="card model-card">
-          <span class="model-tag">Model 06 · School & Tuition</span>
+          <span class="model-tag">Model 07 · School & Tuition</span>
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
           <h3>School & Tuition Model</h3>
           <p>Admission enquiry, class/fees details, timing — parent-க்கு தேவையானது எல்லாம் ஒரே page-ல தெளிவா.</p>
@@ -457,7 +519,7 @@
         <h3>Model அப்படியே copy இல்ல — உங்க business மாதிரி மாத்துவோம்</h3>
         <p>நீங்க கொடுக்க வேண்டியது சின்ன details மட்டும் தான். மீதி எல்லாம் நாங்க ready பண்ணி, preview காட்டி, நீங்க okay சொன்ன பிறகு தான் launch.</p>
         <div class="customize-grid">
-          <div class="customize-item"><b>1 · Model தேர்ந்தெடுங்க</b><span>Clinic, salon, restaurant, கடை, cab, real estate, school — உங்க வேலைக்கு சரியான model.</span></div>
+          <div class="customize-item"><b>1 · Model தேர்ந்தெடுங்க</b><span>E-commerce, clinic, salon, restaurant, கடை, cab, real estate, school — உங்க வேலைக்கு சரியான model.</span></div>
           <div class="customize-item"><b>2 · Details அனுப்புங்க</b><span>Business பேர், service/price, timing, உங்க சொந்த photo, WhatsApp number, area.</span></div>
           <div class="customize-item"><b>3 · Colour &amp; theme</b><span>உங்க brand colour, logo இருந்தா அதுக்கேத்த theme. இல்லன்னா premium colour நாங்க suggest பண்றோம்.</span></div>
           <div class="customize-item"><b>4 · Preview பாருங்க</b><span>Launch-க்கு முன்னாடி முழு website-ஐயும் phone-ல பாருங்க. மாத்த வேண்டியதை சொல்லுங்க.</span></div>
@@ -491,6 +553,7 @@
           <input id="demo-phone" type="tel" inputmode="tel" maxlength="15" placeholder="உதா: 98765 43210" autocomplete="tel">
           <label for="demo-type">3 · Business type</label>
           <select id="demo-type">
+            <option value="ecommerce">E-commerce Store</option>
             <option value="clinic">Clinic / Salon</option>
             <option value="restaurant">Restaurant / Cafe</option>
             <option value="grocery">Grocery / Local Shop</option>
@@ -690,6 +753,7 @@
   });
   // Live phone demo preview (nothing saved or sent; random example + colour themes)
   var DEMO_TYPES = {
+    ecommerce:{label:"E-commerce Store",tag:"பொருள் பாருங்க, WhatsApp-ல order பண்ணுங்க",title:"Products & Offers",services:["Product + price list","Offer & new arrival","Cart / order enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல order கேளுங்க"},
     clinic:{label:"Clinic / Salon",tag:"Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க",title:"Treatments / Services",services:["Consultation / Haircut","Treatment & price list","Timing + doctor / stylist profile"],c1:"#7C3AED",c2:"#2E123B",cta:"WhatsApp-ல book பண்ணுங்க"},
     restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B45309",c2:"#451A03",cta:"WhatsApp-ல order பண்ணுங்க"},
     grocery:{label:"Grocery / Local Shop",tag:"வீட்டுல இருந்தே WhatsApp-ல order enquiry",title:"Products & Offers",services:["Daily rate / price list","Today offers","Delivery area & timing"],c1:"#15803D",c2:"#052E16",cta:"WhatsApp-ல order கேளுங்க"},
@@ -706,7 +770,7 @@
     green:{label:"Green",c1:"#15803D",c2:"#052E16"}
   };
   var DEMO_EXAMPLES = [
-    {name:"Apex Clinic",type:"clinic"},{name:"Glow Studio Salon",type:"clinic"},
+    {name:"Fresh Kart Online Store",type:"ecommerce"},{name:"Apex Clinic",type:"clinic"},{name:"Glow Studio Salon",type:"clinic"},
     {name:"Spice Route Restaurant",type:"restaurant"},{name:"City Cafe & Snacks",type:"restaurant"},
     {name:"Fresh Mart Grocery",type:"grocery"},{name:"Daily Needs Store",type:"grocery"},
     {name:"Metro Cab Travels",type:"cab"},{name:"Airport Taxi Service",type:"cab"},
