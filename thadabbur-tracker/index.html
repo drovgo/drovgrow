@@ -149,6 +149,18 @@ section[id]{scroll-margin-top:92px}
 .datepick label{font-size:12px;font-weight:900;color:var(--maroon);white-space:nowrap}
 .datepick input[type=date]{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;font-weight:900;font-size:16px;color:var(--ink);color-scheme:light}
 .datenote{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px;text-align:center}
+/* Feature ON/OFF switches (Admin) */
+.featrow{display:flex;align-items:center;gap:12px;background:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:12px 13px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07)}
+.featrow .fl{flex:1;min-width:0}.featrow .fl b{display:block;font-size:15px}.featrow .fl span{display:block;font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.featrow .state{font-weight:900;font-size:13px;min-width:34px;text-align:center}
+.featrow .state.on{color:var(--green)}.featrow .state.off{color:var(--red)}
+.switch{position:relative;flex:0 0 auto;width:62px;height:34px}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .slider{position:absolute;inset:0;cursor:pointer;border-radius:999px;background:linear-gradient(160deg,#9ca3af,#6b7280);border:2px solid #111;transition:.25s;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.switch .slider:before{content:"";position:absolute;width:24px;height:24px;left:3px;top:3px;border-radius:50%;background:#fff;border:2px solid #111;transition:.25s}
+.switch input:checked + .slider{background:linear-gradient(160deg,#22c55e,#15803d)}
+.switch input:checked + .slider:before{transform:translateX(28px)}
+.switch input:focus-visible + .slider{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -253,13 +265,13 @@ section[id]{scroll-margin-top:92px}
       <div id="historyList" style="margin-top:10px"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="secFees">
       <h2>💰 <span data-i18n="fees">Fees — கட்டணம்</span></h2>
       <p class="sub" data-i18n="feesHint">இந்த மாத fees நிலை இங்க தெரியும்</p>
       <div id="myFees" style="margin-top:10px"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="secAnn">
       <h2>📢 <span data-i18n="announcements">Announcements</span></h2>
       <div id="annList"></div>
     </section>
@@ -303,7 +315,7 @@ section[id]{scroll-margin-top:92px}
       <button class="btn maroon" id="addStudentBtn" type="button" style="margin-top:12px;width:100%" data-i18n="addStudent">Add Student</button>
     </section>
 
-    <section class="card">
+    <section class="card" id="secEditItems">
       <h2>✏️ <span data-i18n="editItems">Edit Daily Thadabbur Items</span></h2>
       <p class="sub" data-i18n="editItemsHint">Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்</p>
       <div id="itemEditor"></div>
@@ -326,6 +338,9 @@ section[id]{scroll-margin-top:92px}
       <div class="btnrow"><button class="btn maroon" id="saveAdminEmail" type="button">Save</button>
       <button class="btn ghost" id="lockAdmin" type="button" data-i18n="lockAdmin">Lock Admin</button></div>
       <p class="note" data-i18n="adminGateNote">Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம்.</p>
+      <h2 style="margin-top:20px">🎛️ Feature ON / OFF</h2>
+      <p class="sub">ON பண்ணினா student-க்கு தெரியும், OFF பண்ணினா student page-ல மறையும் — Admin-ல எப்பவும் மாத்தலாம்</p>
+      <div id="featureToggles"></div>
     </section>
 
     <section class="card">
@@ -412,7 +427,7 @@ var SEED_ANN=[
 /* ---------- Storage ---------- */
 var KEY="thadabbur_tracker_v1";
 var DEFAULT_ITEMS=THAD_TA.map(function(l,i){return{ta:l,en:THAD_EN[i],sub:THAD_SUB[i]};});
-var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false,profile:null,studentsMeta:{},deletedStudents:[],adminEmail:"admin@thadabbur.demo",seeded:false};
+var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false,profile:null,studentsMeta:{},deletedStudents:[],adminEmail:"admin@thadabbur.demo",seeded:false,features:{fees:true,announcements:true,prayer:true,history:true,editItems:true}};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 if(!store.items||!store.items.length)store.items=JSON.parse(JSON.stringify(DEFAULT_ITEMS));
@@ -420,6 +435,7 @@ if(!store.fees)store.fees={};
 if(!store.studentsMeta)store.studentsMeta={};
 if(!store.deletedStudents)store.deletedStudents=[];
 if(!store.adminEmail)store.adminEmail="admin@thadabbur.demo";
+store.features=Object.assign({fees:true,announcements:true,prayer:true,history:true,editItems:true},store.features||{});
 if(!store.annInit){store.announcements=JSON.parse(JSON.stringify(SEED_ANN));store.annInit=true;}
 function items(){return store.items;}
 function lang(){return store.lang==="en"?"en":"ta";}
@@ -465,6 +481,31 @@ if(!store.seeded){
 }
 function metaOf(name){return store.studentsMeta[name]||{mobile:"",email:""};}
 function isAdminEmail(email){return String(email||"").trim().toLowerCase()===String(store.adminEmail||"").trim().toLowerCase();}
+
+/* ---------- Feature ON/OFF (Admin controls, student show/hide) ---------- */
+var FEATURES=[
+ {key:"fees",icon:"💰",label:"Fees காட்டு / Show Fees",hint:"Student page-ல fees status",sec:"secFees"},
+ {key:"announcements",icon:"📢",label:"Announcements காட்டு / Show News",hint:"Daily news / announcement student-க்கு",sec:"secAnn"},
+ {key:"prayer",icon:"🤲",label:"Prayer Logs காட்டு / Show Prayer",hint:"இன்றைய தொழுகை خشوع section",sec:"secPrayer"},
+ {key:"history",icon:"📅",label:"History காட்டு / Show History",hint:"Calendar + history list student-க்கு",sec:"secHistory"},
+ {key:"editItems",icon:"✏️",label:"Edit Items காட்டு / Show Edit Items",hint:"Admin-ல item edit section (student-க்கு எப்பவும் இல்ல)",sec:"secEditItems"}
+];
+function featOn(k){return store.features[k]!==false;}
+function applyFeatures(){
+  FEATURES.forEach(function(f){
+    var el=$(f.sec);if(el)el.classList.toggle("hidden",!featOn(f.key));
+  });
+  renderFeatureToggles();
+}
+function renderFeatureToggles(){
+  var box=$("featureToggles");if(!box)return;
+  box.innerHTML=FEATURES.map(function(f){
+    var on=featOn(f.key);
+    return '<div class="featrow"><div class="fl"><b>'+f.icon+' '+esc(f.label)+'</b><span>'+esc(f.hint)+'</span></div>'
+      +'<span class="state '+(on?"on":"off")+'">'+(on?"ON":"OFF")+'</span>'
+      +'<label class="switch" aria-label="'+esc(f.label)+'"><input type="checkbox" class="featToggle" data-feature="'+f.key+'"'+(on?" checked":"")+'><span class="slider"></span></label></div>';
+  }).join("");
+}
 
 /* ---------- Student data access ---------- */
 function ensureStudent(name){
@@ -619,6 +660,7 @@ function renderStudent(){
   }).join(""):'<p class="note">'+esc(t("noHistory"))+'</p>';
 
   renderAnnouncements();
+  applyFeatures();
 }
 function announcementsAll(){return store.announcements;}
 function annHtml(a){return '<div class="ann"><b>'+esc(a.title)+'</b><p>'+esc(a.body)+'</p><div class="when">'+esc(a.when||"Admin")+'</div></div>';}
@@ -683,6 +725,7 @@ function renderAdmin(){
   renderItemEditor();
   renderFees(map);
   renderAnnouncements();
+  applyFeatures();
 }
 function renderStudentDetail(map){
   var box=$("studentDetail");
@@ -795,6 +838,14 @@ $("saveAdminEmail").addEventListener("click",function(){
   store.adminEmail=email;persist();renderAdmin();toast(t("adminEmailSaved"));
 });
 $("lockAdmin").addEventListener("click",function(){adminAuthed=false;showView(true);});
+document.addEventListener("change",function(e){
+  var tg=e.target.closest?e.target.closest(".featToggle"):null;
+  if(!tg)return;
+  var k=tg.getAttribute("data-feature");
+  store.features[k]=tg.checked;persist();applyFeatures();
+  var f=FEATURES.filter(function(x){return x.key===k;})[0];
+  toast((f?f.label:k)+" — "+(tg.checked?"ON ✓":"OFF"));
+});
 $("addStudentBtn").addEventListener("click",function(){
   var name=$("newStuName").value.trim(),mobile=$("newStuMobile").value.trim(),email=$("newStuEmail").value.trim();
   if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)){toast(t("fill3"));return;}
