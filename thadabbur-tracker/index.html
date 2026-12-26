@@ -122,6 +122,11 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
 .btnrow{display:flex;gap:8px;margin-top:9px}.btnrow .btn{flex:1;padding:10px 8px;font-size:14px}
 .btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
 .feePaid{color:var(--green);font-weight:900}.feePending{color:var(--red);font-weight:900}
+.entryhero{text-align:center;padding:26px 18px}.entryhero .name{font-size:28px}
+.flabel{display:block;font-weight:900;font-size:14px;margin:14px 0 0;text-align:left}
+.profileline{font-size:13px;color:#f3dfae;margin-top:6px;position:relative;z-index:1;word-break:break-word}
+.stuwrap{margin-top:10px}.stuwrap .stu{margin-top:0}.stuedit{margin-top:8px}
+.checkrow{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:12px}.checkrow input{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -144,16 +149,51 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
     <button class="roletab" id="tabAdmin" type="button"><span data-i18n="admin">ஆசிரியர் / Admin</span><small data-i18n="adminSub">Teacher view</small></button>
   </div>
 
+  <!-- ENTRY / முகப்பு -->
+  <main id="entryView" class="hidden">
+    <section class="hero entryhero">
+      <div class="hi">Assalamu alaikum,</div>
+      <div class="name">THADABBUR TRACKER</div>
+      <div class="date" data-i18n="entryHint">முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்</div>
+    </section>
+    <section class="card">
+      <h2 data-i18n="entryTitle">Entry — உங்க detail</h2>
+      <label class="flabel" for="entryName">Name / பேர்</label>
+      <input class="field" id="entryName" type="text" autocomplete="name" placeholder="Your name / உங்க பேர்">
+      <label class="flabel" for="entryMobile">Mobile Number / மொபைல் நம்பர்</label>
+      <input class="field" id="entryMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number">
+      <label class="flabel" for="entryEmail">Email / மின்னஞ்சல்</label>
+      <input class="field" id="entryEmail" type="email" autocomplete="email" inputmode="email" placeholder="Email address">
+      <button class="btn maroon" id="entrySave" type="button" style="margin-top:16px;width:100%" data-i18n="entryBtn">Save — உள்ளே போங்க</button>
+      <button class="btn ghost hidden" id="entryCancel" type="button" style="margin-top:10px;width:100%" data-i18n="cancel">Cancel</button>
+      <p class="note" data-i18n="otpNote">Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.</p>
+    </section>
+  </main>
+
+  <!-- ADMIN GATE -->
+  <main id="adminGate" class="hidden">
+    <section class="hero entryhero">
+      <div class="hi">Assalamu alaikum,</div>
+      <div class="name">Admin</div>
+      <div class="date" data-i18n="adminGateHint">Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்</div>
+    </section>
+    <section class="card">
+      <h2>🔐 Admin Email ID</h2>
+      <label class="flabel" for="adminEmailInput">Admin Email</label>
+      <input class="field" id="adminEmailInput" type="email" autocomplete="email" inputmode="email" value="admin@thadabbur.demo">
+      <button class="btn maroon" id="adminGateBtn" type="button" style="margin-top:16px;width:100%" data-i18n="adminOpen">Admin Open பண்ணுங்க</button>
+      <p class="note" data-i18n="adminGateNote">Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.</p>
+    </section>
+  </main>
+
   <!-- STUDENT -->
   <main id="studentView">
     <section class="hero">
       <div class="hi" id="greetHi">Assalamu alaikum,</div>
       <div class="name" id="greetName">Student</div>
       <div class="date" id="todayDate"></div>
-      <div class="namerow">
-        <input id="nameInput" type="text" autocomplete="name" placeholder="உங்க பேர் / Your name">
-        <button class="btn" id="saveName" type="button" data-i18n="save">Save</button>
-      </div>
+      <div class="profileline" id="profileLine"></div>
+      <div class="namerow"><button class="btn" id="editProfile" type="button" data-i18n="editProfile">✏️ Edit Profile</button></div>
     </section>
 
     <div class="sumgrid">
@@ -220,6 +260,15 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
     </section>
 
     <section class="card">
+      <h2>➕ <span data-i18n="addStudent">Add Student</span></h2>
+      <p class="sub" data-i18n="addStudentHint">புது student — Name, Mobile, Email மட்டும் போதும்</p>
+      <input class="field" id="newStuName" type="text" placeholder="Name / பேர்">
+      <input class="field" id="newStuMobile" type="tel" inputmode="tel" placeholder="Mobile Number">
+      <input class="field" id="newStuEmail" type="email" inputmode="email" placeholder="Email">
+      <button class="btn maroon" id="addStudentBtn" type="button" style="margin-top:12px;width:100%" data-i18n="addStudent">Add Student</button>
+    </section>
+
+    <section class="card">
       <h2>✏️ <span data-i18n="editItems">Edit Daily Thadabbur Items</span></h2>
       <p class="sub" data-i18n="editItemsHint">Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்</p>
       <div id="itemEditor"></div>
@@ -232,6 +281,16 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
       <h2>💰 <span data-i18n="feesAdmin">Fees — Collect பண்ணியாச்சா?</span></h2>
       <p class="sub" id="feesSummary"></p>
       <div id="feesList"></div>
+    </section>
+
+    <section class="card">
+      <h2>🔐 <span data-i18n="adminSettings">Admin Settings</span></h2>
+      <p class="sub" data-i18n="adminSettingsHint">Main admin email — இந்த email போட்டா தான் admin open ஆகும்</p>
+      <label class="flabel" for="adminEmailSetting">Admin Email ID</label>
+      <input class="field" id="adminEmailSetting" type="email" inputmode="email" value="admin@thadabbur.demo">
+      <div class="btnrow"><button class="btn maroon" id="saveAdminEmail" type="button">Save</button>
+      <button class="btn ghost" id="lockAdmin" type="button" data-i18n="lockAdmin">Lock Admin</button></div>
+      <p class="note" data-i18n="adminGateNote">Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம்.</p>
     </section>
 
     <section class="card">
@@ -287,7 +346,7 @@ var I18N={
   tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்"},
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது."},
  en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
   todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
   dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
@@ -300,7 +359,7 @@ var I18N={
   tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்"}
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது."}
 };
 var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
 var SEED_ANN=[
@@ -312,11 +371,14 @@ var SEED_ANN=[
 /* ---------- Storage ---------- */
 var KEY="thadabbur_tracker_v1";
 var DEFAULT_ITEMS=THAD_TA.map(function(l,i){return{ta:l,en:THAD_EN[i],sub:THAD_SUB[i]};});
-var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false};
+var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false,profile:null,studentsMeta:{},deletedStudents:[],adminEmail:"admin@thadabbur.demo",seeded:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 if(!store.items||!store.items.length)store.items=JSON.parse(JSON.stringify(DEFAULT_ITEMS));
 if(!store.fees)store.fees={};
+if(!store.studentsMeta)store.studentsMeta={};
+if(!store.deletedStudents)store.deletedStudents=[];
+if(!store.adminEmail)store.adminEmail="admin@thadabbur.demo";
 if(!store.annInit){store.announcements=JSON.parse(JSON.stringify(SEED_ANN));store.annInit=true;}
 function items(){return store.items;}
 function lang(){return store.lang==="en"?"en":"ta";}
@@ -345,10 +407,44 @@ function seedStudent(name){
   return{days:days,demo:true};
 }
 
+/* Seed demo students once only — deleted demo never reappears */
+if(!store.seeded){
+  SEED_STUDENTS.forEach(function(n){
+    if(store.deletedStudents.indexOf(n)>=0)return;
+    if(!store.students[n])store.students[n]=seedStudent(n);
+    if(!store.studentsMeta[n])store.studentsMeta[n]={mobile:"",email:"",demo:true};
+    if(!store.fees[n])store.fees[n]={paid:SEED_STUDENTS.indexOf(n)%3!==2,amount:500,month:monthPrefix()};
+  });
+  store.seeded=true;persist();
+}
+function metaOf(name){return store.studentsMeta[name]||{mobile:"",email:""};}
+function isAdminEmail(email){return String(email||"").trim().toLowerCase()===String(store.adminEmail||"").trim().toLowerCase();}
+
 /* ---------- Student data access ---------- */
 function ensureStudent(name){
   if(!store.students[name])store.students[name]={days:{}};
+  if(!store.studentsMeta[name])store.studentsMeta[name]={mobile:"",email:""};
+  var di=store.deletedStudents.indexOf(name);if(di>=0)store.deletedStudents.splice(di,1);
   return store.students[name];
+}
+function deleteStudent(name){
+  delete store.students[name];delete store.studentsMeta[name];delete store.fees[name];
+  if(store.deletedStudents.indexOf(name)<0)store.deletedStudents.push(name);
+  if(selectedStudent===name)selectedStudent="";
+  if(editingStudent===name)editingStudent="";
+  persist();
+}
+function renameStudent(oldName,newName){
+  if(oldName===newName)return true;
+  if(store.students[newName])return false;
+  store.students[newName]=store.students[oldName];delete store.students[oldName];
+  store.studentsMeta[newName]=store.studentsMeta[oldName]||{mobile:"",email:""};delete store.studentsMeta[oldName];
+  if(store.fees[oldName]){store.fees[newName]=store.fees[oldName];delete store.fees[oldName];}
+  var di=store.deletedStudents.indexOf(newName);if(di>=0)store.deletedStudents.splice(di,1);
+  if(store.currentName===oldName)store.currentName=newName;
+  if(store.profile&&store.profile.name===oldName)store.profile.name=newName;
+  if(selectedStudent===oldName)selectedStudent=newName;
+  return true;
 }
 function dayOf(student,date){
   var d=student.days[date];
@@ -385,8 +481,9 @@ function streakOf(student){
 }
 function allStudents(){
   var map={};
-  SEED_STUDENTS.forEach(function(n){map[n]=seedStudent(n);});
-  Object.keys(store.students).forEach(function(n){map[n]=store.students[n];});
+  Object.keys(store.students).forEach(function(n){
+    if(store.deletedStudents.indexOf(n)<0)map[n]=store.students[n];
+  });
   return map;
 }
 
@@ -421,7 +518,7 @@ function renderStudent(){
   var name=store.currentName||"";
   $("greetName").textContent=name||"Student";
   $("todayDate").textContent=fmtDate(todayStr());
-  if(document.activeElement!==$("nameInput"))$("nameInput").value=name;
+  var prof=store.profile||{};$("profileLine").textContent=[prof.mobile,prof.email].filter(Boolean).join(" • ");
   var student=name?ensureStudent(name):{days:{}};
   var today=dayOf(student,todayStr());
   var thadScore=countTicks(today.thad),prayerScore=countTicks(today.prayer);
@@ -475,7 +572,7 @@ function renderAnnouncements(){
 }
 
 /* ---------- Admin ---------- */
-var selectedStudent="";
+var selectedStudent="";var editingStudent="";var adminAuthed=false;
 function renderAdmin(){
   $("adminDate").textContent=fmtDate(todayStr());
   var map=allStudents(),names=Object.keys(map);
@@ -490,14 +587,30 @@ function renderAdmin(){
   $("admStudents").textContent=names.length;
   $("admToday").textContent=(todayPcts.length?Math.round(todayPcts.reduce(function(a,b){return a+b;},0)/todayPcts.length):0)+"%";
   $("admMonth").textContent=(monthPcts.length?Math.round(monthPcts.reduce(function(a,b){return a+b;},0)/monthPcts.length):0)+"%";
-  $("studentList").innerHTML=rows.map(function(r){
+  $("studentList").innerHTML=rows.length?rows.map(function(r){
     var initial=esc(r.name.trim().charAt(0).toUpperCase()||"?");
-    return '<button type="button" class="stu" data-student="'+esc(r.name)+'">'
+    var meta=metaOf(r.name),contact=[meta.mobile,meta.email].filter(Boolean).join(" • ");
+    var html='<div class="stuwrap"><button type="button" class="stu" data-student="'+esc(r.name)+'">'
       +'<span class="avatar">'+initial+'</span>'
-      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(r.st.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+'</span></span>'
+      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(meta.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+(contact?"<br>"+esc(contact):"")+'</span></span>'
       +'<span class="nums">'+t("thadWord")+' '+r.th+'/'+items().length+'<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
-      +'</button>';
-  }).join("");
+      +'</button>'
+      +'<div class="btnrow"><button type="button" class="btn ghost" data-stu-edit="'+esc(r.name)+'">✏️ '+esc(t("edit"))+'</button>'
+      +'<button type="button" class="btn danger" data-stu-del="'+esc(r.name)+'">🗑 '+esc(t("del"))+'</button></div>';
+    if(editingStudent===r.name){
+      var f=feeOf(r.name);
+      html+='<div class="editrow stuedit"><b>✏️ '+esc(r.name)+'</b>'
+      +'<label class="flabel">Name / பேர்</label><input class="field" id="editStuName" value="'+esc(r.name)+'">'
+      +'<label class="flabel">Mobile Number</label><input class="field" id="editStuMobile" type="tel" inputmode="tel" value="'+esc(meta.mobile||"")+'">'
+      +'<label class="flabel">Email</label><input class="field" id="editStuEmail" type="email" inputmode="email" value="'+esc(meta.email||"")+'">'
+      +'<label class="flabel">Fees Amount ₹</label><input class="field" id="editStuFee" type="number" min="0" value="'+f.amount+'">'
+      +'<label class="checkrow"><input type="checkbox" id="editStuPaid"'+(f.paid?" checked":"")+'> Fees Paid ✓</label>'
+      +'<div class="btnrow"><button type="button" class="btn maroon" data-stu-save="'+esc(r.name)+'">Save</button>'
+      +'<button type="button" class="btn ghost" data-stu-cancel="1">'+esc(t("cancel"))+'</button></div></div>';
+    }
+    return html+'</div>';
+  }).join(""):'<p class="note">Students இல்ல — Add Student பண்ணுங்க</p>';
+  if(document.activeElement!==$("adminEmailSetting"))$("adminEmailSetting").value=store.adminEmail;
   renderStudentDetail(map);
   renderItemEditor();
   renderFees(map);
@@ -556,29 +669,71 @@ function applyLang(){
 $("langBtn").addEventListener("click",function(){
   store.lang=lang()==="ta"?"en":"ta";persist();applyLang();
 });
-function showView(admin){
-  $("studentView").classList.toggle("hidden",admin);
-  $("adminView").classList.toggle("hidden",!admin);
-  $("tabStudent").classList.toggle("on",!admin);
-  $("tabAdmin").classList.toggle("on",admin);
-  if(admin)renderAdmin();else renderStudent();
+function hideAll(){$("entryView").classList.add("hidden");$("adminGate").classList.add("hidden");$("studentView").classList.add("hidden");$("adminView").classList.add("hidden");}
+function showEntry(){
+  hideAll();$("entryView").classList.remove("hidden");
+  var prof=store.profile||{};
+  $("entryName").value=prof.name||store.currentName||"";
+  $("entryMobile").value=prof.mobile||"";
+  $("entryEmail").value=prof.email||"";
+  $("entryCancel").classList.toggle("hidden",!store.profile);
   window.scrollTo({top:0,behavior:"smooth"});
 }
-$("tabStudent").addEventListener("click",function(){showView(false);});
+function showView(admin){
+  hideAll();
+  if(admin&&!adminAuthed){
+    $("adminGate").classList.remove("hidden");
+    $("adminEmailInput").value=store.adminEmail;
+  }else{
+    $("studentView").classList.toggle("hidden",admin);
+    $("adminView").classList.toggle("hidden",!admin);
+    if(admin)renderAdmin();else renderStudent();
+  }
+  $("tabStudent").classList.toggle("on",!admin);
+  $("tabAdmin").classList.toggle("on",admin);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("tabStudent").addEventListener("click",function(){if(store.profile)showView(false);else showEntry();});
 $("tabAdmin").addEventListener("click",function(){showView(true);});
-
-$("saveName").addEventListener("click",function(){
-  var name=$("nameInput").value.trim();
-  if(!name){toast(t("nameFirst"));$("nameInput").focus();return;}
-  store.currentName=name;ensureStudent(name);persist();renderStudent();toast(t("saved"));
+$("editProfile").addEventListener("click",showEntry);
+$("entryCancel").addEventListener("click",function(){showView(false);});
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
+$("entrySave").addEventListener("click",function(){
+  var name=$("entryName").value.trim(),mobile=$("entryMobile").value.trim(),email=$("entryEmail").value.trim();
+  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)){toast(t("fill3"));return;}
+  store.profile={name:name,mobile:mobile,email:email};
+  store.currentName=name;ensureStudent(name);
+  store.studentsMeta[name]={mobile:mobile,email:email};
+  persist();
+  if(isAdminEmail(email)){adminAuthed=true;showView(true);toast(t("adminWelcome"));}
+  else{showView(false);toast(t("saved"));}
 });
-$("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("saveName").click();});
+$("adminGateBtn").addEventListener("click",function(){
+  var email=$("adminEmailInput").value.trim();
+  if(isAdminEmail(email)){adminAuthed=true;showView(true);toast(t("adminWelcome"));}
+  else toast(t("adminWrong"));
+});
+$("saveAdminEmail").addEventListener("click",function(){
+  var email=$("adminEmailSetting").value.trim();
+  if(!validEmail(email)){toast(t("fill3"));return;}
+  store.adminEmail=email;persist();renderAdmin();toast(t("adminEmailSaved"));
+});
+$("lockAdmin").addEventListener("click",function(){adminAuthed=false;showView(true);});
+$("addStudentBtn").addEventListener("click",function(){
+  var name=$("newStuName").value.trim(),mobile=$("newStuMobile").value.trim(),email=$("newStuEmail").value.trim();
+  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)){toast(t("fill3"));return;}
+  if(store.students[name]){toast(t("stuExists"));return;}
+  ensureStudent(name);store.studentsMeta[name]={mobile:mobile,email:email};
+  if(!store.fees[name])store.fees[name]={paid:false,amount:500,month:monthPrefix()};
+  persist();$("newStuName").value="";$("newStuMobile").value="";$("newStuEmail").value="";
+  renderAdmin();toast(t("stuAdded"));
+});
 
 document.addEventListener("click",function(e){
   var btn=e.target.closest(".mbtn");
   if(btn){
     var name=store.currentName;
-    if(!name){toast(t("nameFirst"));$("nameInput").focus();window.scrollTo({top:0,behavior:"smooth"});return;}
+    if(!name){toast(t("nameFirst"));showEntry();return;}
     var student=ensureStudent(name),date=todayStr();
     if(!student.days[date])student.days[date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
     var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
@@ -605,6 +760,24 @@ document.addEventListener("click",function(e){
     $("annTitle").scrollIntoView({behavior:"smooth"});return;}
   var adel=e.target.closest("[data-ann-del]");
   if(adel){store.announcements.splice(Number(adel.getAttribute("data-ann-del")),1);editingAnn=-1;persist();renderAnnouncements();toast(t("annDeleted"));return;}
+  var sedit=e.target.closest("[data-stu-edit]");
+  if(sedit){editingStudent=sedit.getAttribute("data-stu-edit");renderAdmin();return;}
+  var scancel=e.target.closest("[data-stu-cancel]");
+  if(scancel){editingStudent="";renderAdmin();return;}
+  var sdel=e.target.closest("[data-stu-del]");
+  if(sdel){var dn=sdel.getAttribute("data-stu-del");
+    if(confirm(t("confirmDelete")+"\n"+dn)){deleteStudent(dn);renderStudent();renderAdmin();toast(t("stuDeleted"));}return;}
+  var ssave=e.target.closest("[data-stu-save]");
+  if(ssave){var on=ssave.getAttribute("data-stu-save");
+    var nn=$("editStuName").value.trim(),mm=$("editStuMobile").value.trim(),ee=$("editStuEmail").value.trim();
+    if(!nn){toast(t("fill3"));return;}
+    if(nn!==on&&store.students[nn]){toast(t("stuExists"));return;}
+    renameStudent(on,nn);
+    var oldMeta=metaOf(nn);
+    store.studentsMeta[nn]={mobile:mm,email:ee,demo:oldMeta.demo};
+    if(store.profile&&store.currentName===nn)store.profile={name:nn,mobile:mm,email:ee};
+    setFee(nn,$("editStuPaid").checked,$("editStuFee").value);
+    editingStudent="";persist();renderStudent();renderAdmin();toast(t("stuSaved"));return;}
   var stu=e.target.closest("[data-student]");
   if(stu){
     var n=stu.getAttribute("data-student");
@@ -636,6 +809,7 @@ $("addAnnBtn").addEventListener("click",function(){
 });
 
 applyLang();
+if(store.profile&&store.profile.name){store.currentName=store.profile.name;showView(isAdminEmail(store.profile.email)&&adminAuthed);}else{showEntry();}
 </script>
 </body>
 </html>
