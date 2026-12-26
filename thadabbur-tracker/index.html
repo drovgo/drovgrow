@@ -146,7 +146,7 @@ section[id]{scroll-margin-top:92px}
 .datebar .dtoday:disabled{opacity:.45;cursor:not-allowed}
 .cal button.day{font:inherit;cursor:pointer;color:var(--ink);padding:0}
 .cal .day.selected{outline:3px solid var(--gold);outline-offset:1px;background:linear-gradient(165deg,#fff7dd,#f6e3ae);font-weight:900}
-.cal .day.future{opacity:.32;cursor:not-allowed}
+.cal .day.future{opacity:.75}
 .histrow[data-date]{cursor:pointer;width:100%;background:none;border:none;border-bottom:1px dashed var(--line);text-align:left;color:var(--ink);font:inherit}
 .histrow.seldate{background:var(--cream);border-radius:10px}
 .datebar{flex-wrap:wrap}
@@ -453,10 +453,10 @@ function addDays(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);ret
 function fmtDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 function monthPrefix(){return todayStr().slice(0,7);}
 var selectedDate=todayStr();var adminDateSel=todayStr();
-function relLabel(s){if(s===todayStr())return t("dateToday");if(s===addDays(todayStr(),-1))return t("dateYesterday");return t("datePast");}
-function relShort(s){if(s===todayStr())return "இன்று";if(s===addDays(todayStr(),-1))return "நேற்று";return shortDate(s);}
+function relLabel(s){if(s===todayStr())return t("dateToday");if(s===addDays(todayStr(),-1))return t("dateYesterday");if(s===addDays(todayStr(),1))return "நாளை / Tomorrow";if(s>todayStr())return "Future date — tick பண்ணலாம்";return t("datePast");}
+function relShort(s){if(s===todayStr())return "இன்று";if(s===addDays(todayStr(),-1))return "நேற்று";if(s===addDays(todayStr(),1))return "நாளை";return shortDate(s);}
 function shortDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}
-function clampDate(s){return s>todayStr()?todayStr():s;}
+function clampDate(s){return s;}
 
 /* ---------- Seed demo data (deterministic, not stored) ---------- */
 function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}return Math.abs(h);}
@@ -620,10 +620,10 @@ function renderStudent(){
   $("dateRel").textContent=relLabel(selectedDate);
   $("dateDisplay").textContent=fmtDate(selectedDate);
   $("dateNote").textContent=t("dateHint");
-  $("dateNext").disabled=selectedDate>=todayStr();
+  $("dateNext").disabled=false;
   $("dateToday").disabled=selectedDate===todayStr();
   $("dateToday").textContent=t("dateToday");
-  var di=$("dateInput");di.max=todayStr();if(document.activeElement!==di)di.value=selectedDate;
+  var di=$("dateInput");di.removeAttribute("max");if(document.activeElement!==di)di.value=selectedDate;
   $("sumThadLabel").textContent=relShort(selectedDate)+" Thadabbur";
   $("sumPrayerLabel").textContent=relShort(selectedDate)+" Salaah";
   $("sumThad").textContent=thadScore+"/"+items().length;
@@ -651,12 +651,12 @@ function renderStudent(){
     var s=dstr(new Date(y,m,d)),cls="day"+(s===todayStr()?" today":"")+(s===selectedDate?" selected":"")+(s>todayStr()?" future":"");
     var rec=student.days[s];
     if(rec){var sc=countTicks(rec.thad)+countTicks(rec.prayer);cls+=sc>=9?" good":(sc>=5?" mid":" low");}
-    cal+='<button type="button" class="'+cls+'" data-date="'+s+'"'+(s>todayStr()?" disabled":"")+' aria-label="'+esc(fmtDate(s))+'">'+d+'</button>';
+    cal+='<button type="button" class="'+cls+'" data-date="'+s+'"'+' aria-label="'+esc(fmtDate(s))+'">'+d+'</button>';
   }
   $("calendar").innerHTML=cal;
 
   // History list (last 7 recorded days, newest first)
-  var dates=Object.keys(student.days).filter(function(x){return x<=todayStr();}).sort().reverse().slice(0,14);
+  var dates=Object.keys(student.days).sort().reverse().slice(0,14);
   $("historyList").innerHTML=dates.length?dates.map(function(s){
     var rec=student.days[s];
     return '<button type="button" class="histrow'+(s===selectedDate?" seldate":"")+'" data-date="'+s+'"><span>'+esc(fmtDate(s))+'<br><small>'+esc(relLabel(s))+'</small></span><span>'
@@ -684,10 +684,10 @@ function renderAdmin(){
   $("admDateRel").textContent=relLabel(adminDateSel);
   $("admDateDisplay").textContent=fmtDate(adminDateSel);
   $("admDateNote").textContent=t("admDateHint");
-  $("admDateNext").disabled=adminDateSel>=todayStr();
+  $("admDateNext").disabled=false;
   $("admDateToday").disabled=adminDateSel===todayStr();
   $("admDateToday").textContent=t("dateToday");
-  var adi=$("admDateInput");adi.max=todayStr();if(document.activeElement!==adi)adi.value=adminDateSel;
+  var adi=$("admDateInput");adi.removeAttribute("max");if(document.activeElement!==adi)adi.value=adminDateSel;
   $("admTodayLabel").textContent=relShort(adminDateSel)+" "+t("dayAvg");
   $("allStudentsTitle").textContent=t("allStudentsOn")+shortDate(adminDateSel)+" — "+relLabel(adminDateSel);
   var map=allStudents(),names=Object.keys(map);
@@ -862,12 +862,10 @@ $("addStudentBtn").addEventListener("click",function(){
 });
 
 function setSelectedDate(s,scroll){
-  if(s>todayStr()){toast(t("futureBlocked"));return;}
   selectedDate=s;renderStudent();
   if(scroll)$("secThad").scrollIntoView({behavior:"smooth"});
 }
 function setAdminDate(s){
-  if(s>todayStr()){toast(t("futureBlocked"));return;}
   adminDateSel=s;renderAdmin();
 }
 $("datePrev").addEventListener("click",function(){setSelectedDate(addDays(selectedDate,-1));});
@@ -886,7 +884,6 @@ document.addEventListener("click",function(e){
   if(btn){
     var name=store.currentName;
     if(!name){toast(t("nameFirst"));showEntry();return;}
-    if(selectedDate>todayStr()){toast(t("futureBlocked"));return;}
     var student=ensureStudent(name),date=selectedDate;
     if(!student.days[date])student.days[date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
     var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
