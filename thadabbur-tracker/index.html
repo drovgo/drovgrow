@@ -443,7 +443,7 @@ if(!store.items||!store.items.length)store.items=JSON.parse(JSON.stringify(DEFAU
 if(!store.fees)store.fees={};
 if(!store.studentsMeta)store.studentsMeta={};
 if(!store.deletedStudents)store.deletedStudents=[];
-if(!store.adminEmail)store.adminEmail="mohamedmohamedmd5@gmail.com";
+if(!store.adminEmail||store.adminEmail==="admin@thadabbur.demo")store.adminEmail="mohamedmohamedmd5@gmail.com";
 store.features=Object.assign({fees:true,announcements:true,prayer:true,history:true,editItems:true},store.features||{});store.featureMeta=store.featureMeta||{};store.deletedFeatures=store.deletedFeatures||[];
 if(!store.annInit){store.announcements=JSON.parse(JSON.stringify(SEED_ANN));store.annInit=true;}
 function items(){return store.items;}

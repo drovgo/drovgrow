@@ -35,8 +35,19 @@ function refreshIfNeeded(){
 }
 function sendOtp(email){
   return fetch(CFG.supabaseUrl+"/auth/v1/otp",{method:"POST",headers:headers(false),
-    body:JSON.stringify({email:email,create_user:true})}).then(function(r){
-      if(!r.ok)return r.text().then(function(t){throw new Error(t||"OTP send failed");});});
+    body:JSON.stringify({email:email,create_user:true,
+      options:{email_redirect_to:location.origin+location.pathname}})})
+    .then(function(r){
+      if(!r.ok)return r.text().then(function(t){
+        var j=null;try{j=JSON.parse(t);}catch(e){}
+        var msg=(j&&(j.msg||j.message))||t||"OTP send failed";
+        if(r.status===429||/rate limit/i.test(msg))
+          msg="OTP email limit — கொஞ்சம் wait பண்ணி மறுபடி try பண்ணுங்க";
+        throw new Error(msg);});});
+}
+function otpErrorToast(e){
+  toast(e&&e.message&&/limit/i.test(e.message)?e.message
+    :"OTP அனுப்ப முடியல — email check பண்ணுங்க");
 }
 function verifyOtp(email,code){
   return fetch(CFG.supabaseUrl+"/auth/v1/verify",{method:"POST",headers:headers(false),
@@ -199,7 +210,7 @@ document.addEventListener("click",function(e){
       pendingProfile={name:name,mobile:mobile,email:email,qc:qc};
       sendOtp(email).then(function(){showOtpRow("entry");
         toast("Email-க்கு OTP வந்திருக்கும் — code போட்டு Save பண்ணுங்க");})
-        .catch(function(){toast("OTP அனுப்ப முடியல — email check பண்ணுங்க");});
+        .catch(otpErrorToast);
     }
   }
   if(id==="adminGateBtn"){
@@ -225,7 +236,7 @@ document.addEventListener("click",function(e){
       pendingAdminEmail=aemail;
       sendOtp(aemail).then(function(){showOtpRow("admin");
         toast("Email-க்கு OTP வந்திருக்கும் — code போட்டு Open பண்ணுங்க");})
-        .catch(function(){toast("OTP அனுப்ப முடியல — email check பண்ணுங்க");});
+        .catch(otpErrorToast);
     }
   }
 },true);
