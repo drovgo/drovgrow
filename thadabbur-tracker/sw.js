@@ -1,4 +1,4 @@
-const CACHE = "thadabbur-v6-dhikr";
+const CACHE = "thadabbur-v7-theme";
 const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=4", "./icon-white.svg?v=3"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
