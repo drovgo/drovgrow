@@ -22,16 +22,16 @@ input,textarea,select{font:inherit}
 .wrap{max-width:560px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
 /* Header */
 header{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,var(--maroon3));color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:sticky;top:0;z-index:30}
-.hd{max-width:560px;margin:0 auto;padding:14px 14px 12px;display:flex;align-items:center;gap:12px}
-.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#8a1a2b,var(--maroon3));border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(241,210,122,.45),0 6px 14px rgba(0,0,0,.35)}
+.hd{max-width:560px;margin:0 auto;padding:12px 12px 11px;display:flex;align-items:center;gap:9px}
+.logo{width:48px;height:48px;flex:0 0 48px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#8a1a2b,var(--maroon3));border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(241,210,122,.45),0 6px 14px rgba(0,0,0,.35)}
 .logo svg{width:38px;height:38px}
 .htitle{flex:1;min-width:0}
-.htitle h1{margin:0;font-size:19px;letter-spacing:.14em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.htitle h1{margin:0;font-size:17px;white-space:nowrap;letter-spacing:.14em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 .htitle h1 .g{color:var(--gold2)}
 .htitle p{margin:3px 0 0;font-size:12.5px;color:#f3dfae}
-.langbtn{flex:0 0 auto;background:#fff;color:var(--ink);border:2px solid #111;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:6px}
+.langbtn{flex:0 0 auto;white-space:nowrap;background:#fff;color:var(--ink);border:2px solid #111;border-radius:999px;padding:5px 7px;font-weight:800;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.35);display:flex;align-items:center;gap:6px}
 .langbtn:active{transform:translateY(2px);box-shadow:none}
-.langbtn .lopt{opacity:.45;padding:2px 7px;border-radius:999px}
+.langbtn .lopt{opacity:.45;padding:3px 8px;border-radius:999px}
 .langbtn .lopt.on{opacity:1;background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;box-shadow:inset 0 1px 0 rgba(241,210,122,.6)}
 .langbtn .lsep{opacity:.5;font-weight:900}
 /* Role tabs */
@@ -68,15 +68,15 @@ header{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,var(--
 .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#b8860b);transition:width .35s}
 .proglabel{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:700}
 /* Checklist rows */
-.row{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--line);border-left:6px solid #d9c9a3;border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07)}
+.row{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-left:6px solid #d9c9a3;border-radius:16px;padding:11px 10px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07)}
 .row.done{border-left-color:var(--green);background:linear-gradient(90deg,#f0fdf4,#fff 55%)}
 .row.missed{border-left-color:var(--red);background:linear-gradient(90deg,#fef2f2,#fff 55%)}
-.row .num{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--cream);border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:900;color:var(--maroon);font-size:14px}
+.row .num{flex:0 0 26px;width:26px;height:26px;border-radius:10px;background:var(--cream);border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:900;color:var(--maroon);font-size:14px}
 .row .txt{flex:1;min-width:0}
-.row .txt b{display:block;font-size:15.5px;line-height:1.35}
+.row .txt b{display:block;font-size:15px;line-height:1.35}
 .row .txt span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
-.mark{flex:0 0 auto;display:flex;gap:8px}
-.mbtn{width:46px;height:46px;border-radius:50%;border:2.5px solid #d8cdb4;background:#fff;font-size:21px;font-weight:900;display:grid;place-items:center;color:#b7a888;box-shadow:0 3px 0 rgba(61,6,13,.18)}
+.mark{flex:0 0 auto;display:flex;gap:6px}
+.mbtn{width:41px;height:41px;border-radius:50%;border:2.5px solid #d8cdb4;background:#fff;font-size:21px;font-weight:900;display:grid;place-items:center;color:#b7a888;box-shadow:0 3px 0 rgba(61,6,13,.18)}
 .mbtn:active{transform:translateY(2px);box-shadow:none}
 .mbtn.tick.on{background:var(--green);border-color:#14532d;color:#fff}
 .mbtn.cross.on{background:var(--red);border-color:#7f1d1d;color:#fff}
@@ -115,7 +115,13 @@ textarea.field{min-height:76px;resize:vertical}
 footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-@media (max-width:380px){.htitle h1{font-size:16px}.sum .v{font-size:19px}.mbtn{width:42px;height:42px}}
+@media (max-width:430px){.htitle h1{font-size:15px;letter-spacing:.08em}.htitle p{font-size:11px}.logo{width:42px;height:42px;flex-basis:42px}.langbtn{font-size:12.5px;padding:4px 5px}.langbtn .lopt{padding:3px 6px}}
+@media (max-width:380px){.htitle h1{font-size:14px}.sum .v{font-size:19px}.mbtn{width:39px;height:39px}}
+.editrow{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin-top:10px;background:var(--cream)}
+.editrow .field{margin-top:7px;padding:10px 11px;font-size:15px}
+.btnrow{display:flex;gap:8px;margin-top:9px}.btnrow .btn{flex:1;padding:10px 8px;font-size:14px}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
+.feePaid{color:var(--green);font-weight:900}.feePending{color:var(--red);font-weight:900}
 </style>
 </head>
 <body>
@@ -181,6 +187,12 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
     </section>
 
     <section class="card">
+      <h2>💰 <span data-i18n="fees">Fees — கட்டணம்</span></h2>
+      <p class="sub" data-i18n="feesHint">இந்த மாத fees நிலை இங்க தெரியும்</p>
+      <div id="myFees" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
       <h2>📢 <span data-i18n="announcements">Announcements</span></h2>
       <div id="annList"></div>
     </section>
@@ -205,6 +217,21 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
       <div id="studentList"></div>
       <div id="studentDetail"></div>
       <p class="note" data-i18n="demoNote">Demo note: இது ஒரே phone/browser-ல save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) தேவை — அடுத்த step.</p>
+    </section>
+
+    <section class="card">
+      <h2>✏️ <span data-i18n="editItems">Edit Daily Thadabbur Items</span></h2>
+      <p class="sub" data-i18n="editItemsHint">Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்</p>
+      <div id="itemEditor"></div>
+      <input class="field" id="newItemText" type="text" placeholder="புது item / New item text">
+      <input class="field" id="newItemSub" type="text" placeholder="Time / label — e.g. 8:00 AM">
+      <button class="btn maroon" id="addItemBtn" type="button" style="margin-top:12px;width:100%" data-i18n="addItem">Add Item</button>
+    </section>
+
+    <section class="card">
+      <h2>💰 <span data-i18n="feesAdmin">Fees — Collect பண்ணியாச்சா?</span></h2>
+      <p class="sub" id="feesSummary"></p>
+      <div id="feesList"></div>
     </section>
 
     <section class="card">
@@ -260,7 +287,7 @@ var I18N={
   tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"},
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்"},
  en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
   todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
   dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
@@ -273,20 +300,25 @@ var I18N={
   tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"}
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்"}
 };
 var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
 var SEED_ANN=[
  {title:"Todays revision",body:"இன்னைக்கு revision முடிச்சிட்டு Thadabbur tick பண்ணுங்க.",when:"Admin • Demo"},
- {title:"Announcement with Image",body:"Class photo / notice இங்க வரும். Parents-ம் பாக்கலாம்.",when:"Admin • Demo"},
+ {title:"Announcement with Image",body:"Class photo / notice இங்க students-க்கு வரும்.",when:"Admin • Demo"},
  {title:"Daily Thadabbur reminder",body:"காலை 10, மதியம் 2, மாலை 6 — மூணு நேரமும் சிந்திங்க.",when:"Admin • Demo"}
 ];
 
 /* ---------- Storage ---------- */
 var KEY="thadabbur_tracker_v1";
-var store={students:{},announcements:[],currentName:"",lang:"ta"};
+var DEFAULT_ITEMS=THAD_TA.map(function(l,i){return{ta:l,en:THAD_EN[i],sub:THAD_SUB[i]};});
+var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+if(!store.items||!store.items.length)store.items=JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+if(!store.fees)store.fees={};
+if(!store.annInit){store.announcements=JSON.parse(JSON.stringify(SEED_ANN));store.annInit=true;}
+function items(){return store.items;}
 function lang(){return store.lang==="en"?"en":"ta";}
 function t(k){return I18N[lang()][k];}
 
@@ -301,7 +333,7 @@ function monthPrefix(){return todayStr().slice(0,7);}
 function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}return Math.abs(h);}
 function seedDay(name,date){
   var thad=[],prayer=[],i,r;
-  for(i=0;i<6;i++){r=hashCode(name+date+"t"+i)%10;thad.push(r<7?true:(r<9?false:null));}
+  for(i=0;i<items().length;i++){r=hashCode(name+date+"t"+i)%10;thad.push(r<7?true:(r<9?false:null));}
   for(i=0;i<5;i++){r=hashCode(name+date+"p"+i)%10;prayer.push(r<8?true:(r<9?false:null));}
   return{thad:thad,prayer:prayer};
 }
@@ -320,7 +352,8 @@ function ensureStudent(name){
 }
 function dayOf(student,date){
   var d=student.days[date];
-  if(!d)return{thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
+  if(!d)return{thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
+  while(d.thad.length<items().length)d.thad.push(null);
   return d;
 }
 function countTicks(arr){return arr.filter(function(x){return x===true;}).length;}
@@ -330,21 +363,21 @@ function monthStats(student){
     if(date.slice(0,7)!==pre)return;
     var d=student.days[date];
     ticks+=countTicks(d.thad)+countTicks(d.prayer);
-    possible+=11;
+    possible+=items().length+5;
   });
   // possible = recorded days this month x 11 (demo-friendly for new students)
-  if(possible===0)possible=11;
+  if(possible===0)possible=items().length+5;
   return{ticks:ticks,possible:possible,pct:possible?Math.round(ticks/possible*100):0};
 }
 function streakOf(student){
   var streak=0,date=todayStr();
   // today counts only if already strong; otherwise streak runs through yesterday
   var td=dayOf(student,date);
-  if(countTicks(td.thad)>=5)streak++;
+  if(countTicks(td.thad)>=Math.max(1,items().length-1))streak++;
   date=addDays(date,-1);
   while(true){
     var d=student.days[date];
-    if(!d||countTicks(d.thad)<5)break;
+    if(!d||countTicks(d.thad)<Math.max(1,items().length-1))break;
     streak++;date=addDays(date,-1);
     if(streak>366)break;
   }
@@ -356,6 +389,16 @@ function allStudents(){
   Object.keys(store.students).forEach(function(n){map[n]=store.students[n];});
   return map;
 }
+
+/* ---------- Fees ---------- */
+function feeOf(name){
+  var f=store.fees[name];
+  if(f)return{paid:!!f.paid,amount:Number(f.amount)||500};
+  var idx=SEED_STUDENTS.indexOf(name);
+  if(idx>=0)return{paid:idx%3!==2,amount:500};
+  return{paid:false,amount:500};
+}
+function setFee(name,paid,amount){store.fees[name]={paid:paid,amount:Number(amount)||500,month:monthPrefix()};persist();}
 
 /* ---------- UI helpers ---------- */
 function $(id){return document.getElementById(id);}
@@ -382,17 +425,19 @@ function renderStudent(){
   var student=name?ensureStudent(name):{days:{}};
   var today=dayOf(student,todayStr());
   var thadScore=countTicks(today.thad),prayerScore=countTicks(today.prayer);
-  $("sumThad").textContent=thadScore+"/6";
+  $("sumThad").textContent=thadScore+"/"+items().length;
   $("sumPrayer").textContent=prayerScore+"/5";
   $("sumStreak").textContent=streakOf(student);
-  $("thadChip").textContent=thadScore+"/6";
+  $("thadChip").textContent=thadScore+"/"+items().length;
   $("prayerChip").textContent=prayerScore+"/5";
   var ms=monthStats(student);
   $("monthPct").textContent=ms.pct+"%";
   $("monthBar").style.width=ms.pct+"%";
   $("monthLabel").textContent=t("monthOf")(ms.ticks,ms.possible);
 
-  $("thadList").innerHTML=THAD_TA.map(function(l,i){return markRow("thad",i,l,lang()==="ta"?THAD_SUB[i]:(THAD_SUB[i]+" • "+THAD_EN[i]),today.thad[i]);}).join("");
+  $("thadList").innerHTML=items().map(function(it,i){return markRow("thad",i,it.ta,lang()==="ta"?it.sub:((it.sub?it.sub+" • ":"")+(it.en||"")),today.thad[i]);}).join("");
+  var myFee=name?feeOf(name):null;
+  $("myFees").innerHTML=name?('<div class="minirow"><span>'+esc(t("thisMonth"))+' fees</span><span class="'+(myFee.paid?"feePaid":"feePending")+'">'+(myFee.paid?esc(t("paid")):esc(t("pending")))+'</span></div><div class="minirow"><span>Amount</span><b>₹'+myFee.amount+'</b></div>'):'<p class="note">'+esc(t("nameFirst"))+'</p>';
   $("prayerList").innerHTML=PRAYERS.map(function(p,i){return markRow("prayer",i,p.ta,"",today.prayer[i]);}).join("");
 
   // Calendar
@@ -420,12 +465,13 @@ function renderStudent(){
 
   renderAnnouncements();
 }
-function announcementsAll(){return store.announcements.concat(SEED_ANN);}
+function announcementsAll(){return store.announcements;}
 function annHtml(a){return '<div class="ann"><b>'+esc(a.title)+'</b><p>'+esc(a.body)+'</p><div class="when">'+esc(a.when||"Admin")+'</div></div>';}
 function renderAnnouncements(){
-  var html=announcementsAll().map(annHtml).join("");
-  $("annList").innerHTML=html;
-  $("annListAdmin").innerHTML=html;
+  $("annList").innerHTML=announcementsAll().map(annHtml).join("");
+  $("annListAdmin").innerHTML=announcementsAll().map(function(a,i){
+    return annHtml(a).replace(/<\/div>$/,"")+'<div class="btnrow"><button type="button" class="btn ghost" data-ann-edit="'+i+'">'+esc(t("edit"))+'</button><button type="button" class="btn danger" data-ann-del="'+i+'">'+esc(t("del"))+'</button></div></div>';
+  }).join("");
 }
 
 /* ---------- Admin ---------- */
@@ -438,7 +484,7 @@ function renderAdmin(){
     var st=map[name],today=dayOf(st,todayStr());
     var th=countTicks(today.thad),pr=countTicks(today.prayer);
     var ms=monthStats(st);
-    todayPcts.push((th+pr)/11*100);monthPcts.push(ms.pct);
+    todayPcts.push((th+pr)/(items().length+5)*100);monthPcts.push(ms.pct);
     return{name:name,st:st,th:th,pr:pr,ms:ms};
   }).sort(function(a,b){return (b.th+b.pr)-(a.th+a.pr);});
   $("admStudents").textContent=names.length;
@@ -449,17 +495,19 @@ function renderAdmin(){
     return '<button type="button" class="stu" data-student="'+esc(r.name)+'">'
       +'<span class="avatar">'+initial+'</span>'
       +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(r.st.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+'</span></span>'
-      +'<span class="nums">'+t("thadWord")+' '+r.th+'/6<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
+      +'<span class="nums">'+t("thadWord")+' '+r.th+'/'+items().length+'<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
       +'</button>';
   }).join("");
   renderStudentDetail(map);
+  renderItemEditor();
+  renderFees(map);
   renderAnnouncements();
 }
 function renderStudentDetail(map){
   var box=$("studentDetail");
   if(!selectedStudent||!map[selectedStudent]){box.innerHTML="";return;}
   var st=map[selectedStudent],today=dayOf(st,todayStr());
-  var labels=THAD_TA;
+  var labels=items().map(function(it){return it.ta;});
   var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(todayStr()))+'</h3>';
   labels.forEach(function(l,i){
     var v=today.thad[i];
@@ -472,6 +520,26 @@ function renderStudentDetail(map){
   var ms=monthStats(st);
   html+='<div class="minirow"><b>'+esc(t("monthProgress"))+'</b><b>'+ms.pct+'% ('+ms.ticks+'/'+ms.possible+')</b></div></div>';
   box.innerHTML=html;
+}
+
+function renderItemEditor(){
+  $("itemEditor").innerHTML=items().map(function(it,i){
+    return '<div class="editrow"><b>Item '+(i+1)+'</b>'
+    +'<input class="field" data-item-text="'+i+'" value="'+esc(it.ta)+'">'
+    +'<input class="field" data-item-sub="'+i+'" value="'+esc(it.sub||"")+'" placeholder="Time / label">'
+    +'<div class="btnrow"><button type="button" class="btn maroon" data-item-save="'+i+'">Save</button>'
+    +'<button type="button" class="btn danger" data-item-del="'+i+'">'+esc(t("del"))+'</button></div></div>';
+  }).join("");
+}
+function renderFees(map){
+  var names=Object.keys(map),total=0,paidCount=0;
+  $("feesList").innerHTML=names.map(function(name){
+    var f=feeOf(name);if(f.paid){total+=f.amount;paidCount++;}
+    return '<div class="editrow"><div class="minirow"><b>'+esc(name)+'</b><span class="'+(f.paid?"feePaid":"feePending")+'">'+(f.paid?esc(t("paid")):esc(t("pending")))+'</span></div>'
+    +'<input class="field" type="number" min="0" data-fee-amount="'+esc(name)+'" value="'+f.amount+'">'
+    +'<div class="btnrow"><button type="button" class="btn '+(f.paid?"ghost":"maroon")+'" data-fee-toggle="'+esc(name)+'">'+esc(f.paid?t("markPending"):t("markPaid"))+'</button></div></div>';
+  }).join("");
+  $("feesSummary").textContent=t("totalCollected")+": ₹"+total+" • "+paidCount+"/"+names.length+" students paid • "+t("thisMonth");
 }
 
 /* ---------- Language ---------- */
@@ -512,13 +580,31 @@ document.addEventListener("click",function(e){
     var name=store.currentName;
     if(!name){toast(t("nameFirst"));$("nameInput").focus();window.scrollTo({top:0,behavior:"smooth"});return;}
     var student=ensureStudent(name),date=todayStr();
-    if(!student.days[date])student.days[date]={thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
+    if(!student.days[date])student.days[date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
     var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
     // tapping the same mark again clears it
     student.days[date][kind][i]=(student.days[date][kind][i]===v)?null:v;
     persist();renderStudent();
     return;
   }
+  var isave=e.target.closest("[data-item-save]");
+  if(isave){var ii=Number(isave.getAttribute("data-item-save"));
+    var txt=document.querySelector('[data-item-text="'+ii+'"]').value.trim();
+    var sub=document.querySelector('[data-item-sub="'+ii+'"]').value.trim();
+    if(!txt){toast(t("fillAnn"));return;}
+    items()[ii].ta=txt;items()[ii].sub=sub;persist();renderStudent();renderAdmin();toast(t("itemSaved"));return;}
+  var idel=e.target.closest("[data-item-del]");
+  if(idel){items().splice(Number(idel.getAttribute("data-item-del")),1);persist();renderStudent();renderAdmin();toast(t("itemDeleted"));return;}
+  var ftog=e.target.closest("[data-fee-toggle]");
+  if(ftog){var fn=ftog.getAttribute("data-fee-toggle");var cur=feeOf(fn);
+    var amtEl=document.querySelector('[data-fee-amount="'+CSS.escape(fn)+'"]');
+    setFee(fn,!cur.paid,amtEl?amtEl.value:cur.amount);renderStudent();renderAdmin();toast(t("feeSaved"));return;}
+  var aedit=e.target.closest("[data-ann-edit]");
+  if(aedit){var ai=Number(aedit.getAttribute("data-ann-edit"));editingAnn=ai;
+    $("annTitle").value=store.announcements[ai].title;$("annBody").value=store.announcements[ai].body;
+    $("annTitle").scrollIntoView({behavior:"smooth"});return;}
+  var adel=e.target.closest("[data-ann-del]");
+  if(adel){store.announcements.splice(Number(adel.getAttribute("data-ann-del")),1);editingAnn=-1;persist();renderAnnouncements();toast(t("annDeleted"));return;}
   var stu=e.target.closest("[data-student]");
   if(stu){
     var n=stu.getAttribute("data-student");
@@ -528,9 +614,22 @@ document.addEventListener("click",function(e){
   }
 });
 
+var editingAnn=-1;
+$("addItemBtn").addEventListener("click",function(){
+  var txt=$("newItemText").value.trim(),sub=$("newItemSub").value.trim();
+  if(!txt){toast(t("fillAnn"));return;}
+  items().push({ta:txt,en:"",sub:sub});persist();
+  $("newItemText").value="";$("newItemSub").value="";
+  renderStudent();renderAdmin();toast(t("itemAdded"));
+});
 $("addAnnBtn").addEventListener("click",function(){
   var title=$("annTitle").value.trim(),body=$("annBody").value.trim();
   if(!title||!body){toast(t("fillAnn"));return;}
+  if(editingAnn>=0&&store.announcements[editingAnn]){
+    store.announcements[editingAnn].title=title;store.announcements[editingAnn].body=body;
+    editingAnn=-1;persist();$("annTitle").value="";$("annBody").value="";
+    renderAnnouncements();toast(t("annSaved"));return;
+  }
   store.announcements.unshift({title:title,body:body,when:"Admin • "+fmtDate(todayStr())});
   persist();$("annTitle").value="";$("annBody").value="";
   renderAnnouncements();toast(t("annAdded"));
