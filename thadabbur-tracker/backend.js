@@ -1,4 +1,7 @@
 /* THADABBUR TRACKER backend sync (Supabase REST + email OTP).
+   TEMPORARY: Admin panel UI is open (no OTP gate, for showing OMJ/Altaf).
+   Cloud sync/writes still require a logged-in session; admin writes require
+   an admin email in thadabbur_admins (RLS enforced server-side).
    Dormant until window.THADABBUR_BACKEND has supabaseUrl + supabaseAnonKey.
    When dormant the app behaves exactly as the local demo. */
 (function(){
@@ -10,7 +13,7 @@ if(!enabled)return;
 
 var SKEY="thadabbur_session_v1";
 var session=null;try{session=JSON.parse(localStorage.getItem(SKEY)||"null");}catch(e){}
-var isAdmin=false, syncTimer=null, pulling=false, pendingProfile=null, pendingAdminEmail="";
+var isAdmin=false, syncTimer=null, pulling=false, pendingProfile=null;
 
 function saveSession(s){session=s;try{s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY);}catch(e){}}
 function headers(auth){var h={"apikey":CFG.supabaseAnonKey,"Content-Type":"application/json"};
@@ -75,8 +78,7 @@ function pull(){
       api("/rest/v1/thadabbur_settings?id=eq.1&select=data"),
       api("/rest/v1/thadabbur_announcements?select=*&order=sort_order.asc,created_at.asc"),
       api("/rest/v1/thadabbur_students?select=*"),
-      api("/rest/v1/thadabbur_daily_logs?select=*"),
-      api("/rest/v1/thadabbur_fees?select=*")
+      api("/rest/v1/thadabbur_daily_logs?select=*")
     ]);
   }).then(function(res){
     var settings=res[0]&&res[0][0]&&res[0][0].data;
@@ -86,20 +88,24 @@ function pull(){
       if(settings.deletedFeatures)store.deletedFeatures=settings.deletedFeatures;
       if(settings.items&&settings.items.length)store.items=settings.items;
       if(settings.adminEmail)store.adminEmail=settings.adminEmail;
+      /* Fees removed: never let old cloud settings bring the feature back. */
+      if(store.features)delete store.features.fees;
+      if(store.featureMeta)delete store.featureMeta.fees;
+      if(store.deletedFeatures)store.deletedFeatures=
+        store.deletedFeatures.filter(function(k){return k!=="fees";});
+      delete store.fees;
     }
     store.announcements=(res[1]||[]).map(function(a){
       return{title:a.title,body:a.body,when:a.when_label||"Admin",_id:a.id};});
     store.annInit=true;
-    var byId={},cloudStudents={},cloudMeta={},cloudFees={};
+    var byId={},cloudStudents={},cloudMeta={};
     (res[2]||[]).forEach(function(s){byId[s.id]=s;cloudMeta[s.name]={mobile:s.mobile||"",email:s.email,qc:s.qc_number||"",_id:s.id};
       cloudStudents[s.name]={days:{}};});
     (res[3]||[]).forEach(function(l){var s=byId[l.student_id];if(!s)return;
       cloudStudents[s.name].days[l.log_date]={thad:l.thad||[],prayer:l.prayer||[]};});
-    (res[4]||[]).forEach(function(f){var s=byId[f.student_id];if(!s)return;
-      cloudFees[s.name]={paid:!!f.paid,amount:Number(f.amount)||500,month:f.month};});
     if(isAdmin){
       /* Admin sees exactly the cloud roster (deletes on other phones disappear here). */
-      store.students=cloudStudents;store.studentsMeta=cloudMeta;store.fees=cloudFees;
+      store.students=cloudStudents;store.studentsMeta=cloudMeta;
       store.seeded=true;
     }else{
       /* Student: merge own cloud data, keep local ticks not yet pushed. */
@@ -108,7 +114,6 @@ function pull(){
         else Object.keys(cloudStudents[name].days).forEach(function(d){
           store.students[name].days[d]=cloudStudents[name].days[d];});
         store.studentsMeta[name]=cloudMeta[name];
-        if(cloudFees[name])store.fees[name]=cloudFees[name];
       });
     }
     try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}
@@ -148,18 +153,12 @@ function pushAdmin(){
         when_label:a.when||"Admin",sort_order:i};});
       return rows.length?api("/rest/v1/thadabbur_announcements",{method:"POST",
         body:JSON.stringify(rows)}):null;}));
-  /* students + fees (admin-created rows have no user_id until student claims by email) */
+  /* students (admin-created rows have no user_id until student claims by email) */
   var names=Object.keys(store.studentsMeta||{});
   var rows=names.map(function(n){var m=store.studentsMeta[n];
     return{name:n,mobile:m.mobile||"",email:String(m.email||"").toLowerCase(),qc_number:m.qc||""};})
     .filter(function(r){return r.email;});
-  jobs.push(upsert("thadabbur_students",rows,"email").then(function(saved){
-    var feeRows=[];
-    (saved||[]).forEach(function(s){var f=store.fees[s.name];
-      if(f)feeRows.push({student_id:s.id,amount:Number(f.amount)||500,paid:!!f.paid,
-        month:f.month||monthPrefix()});});
-    return upsert("thadabbur_fees",feeRows,"student_id");
-  }));
+  jobs.push(upsert("thadabbur_students",rows,"email"));
   /* deleted students: remove by name (admin only, RLS enforced) */
   (store.deletedStudents||[]).forEach(function(n){
     jobs.push(api("/rest/v1/thadabbur_students?name=eq."+encodeURIComponent(n),{method:"DELETE"}));
@@ -178,11 +177,11 @@ function queueSync(){
 window.ThadabburBackend={enabled:true,queueSync:queueSync,pull:pull,
   isAdmin:function(){return isAdmin;}};
 
-/* ---------- OTP entry / admin gate interception ---------- */
-function showOtpRow(kind){
-  var row=document.getElementById(kind==="admin"?"adminOtpRow":"entryOtpRow");
+/* ---------- OTP entry interception (student entry; Admin UI is open) ---------- */
+function showOtpRow(){
+  var row=document.getElementById("entryOtpRow");
   if(row)row.classList.remove("hidden");
-  var inp=document.getElementById(kind==="admin"?"adminOtp":"entryOtp");
+  var inp=document.getElementById("entryOtp");
   if(inp)inp.focus();
 }
 document.addEventListener("click",function(e){
@@ -208,34 +207,8 @@ document.addEventListener("click",function(e){
       }).catch(function(){toast("OTP wrong — மறுபடி check பண்ணுங்க");});
     }else{
       pendingProfile={name:name,mobile:mobile,email:email,qc:qc};
-      sendOtp(email).then(function(){showOtpRow("entry");
+      sendOtp(email).then(function(){showOtpRow();
         toast("Email-க்கு OTP வந்திருக்கும் — code போட்டு Save பண்ணுங்க");})
-        .catch(otpErrorToast);
-    }
-  }
-  if(id==="adminGateBtn"){
-    var aemail=document.getElementById("adminEmailInput").value.trim().toLowerCase();
-    if(session&&session.email===aemail){
-      e.stopPropagation();e.preventDefault();
-      checkAdmin().then(function(admin){
-        if(admin){adminAuthed=true;pull().then(function(){showView(true);});
-          toast("Admin open ஆச்சு ✓");}
-        else toast("இது admin email இல்ல");});
-      return;
-    }
-    e.stopPropagation();e.preventDefault();
-    var acode=(document.getElementById("adminOtp")||{}).value||"";
-    if(pendingAdminEmail===aemail&&acode.trim()){
-      verifyOtp(aemail,acode.trim()).then(function(){return checkAdmin();})
-        .then(function(admin){
-          if(!admin){toast("இது admin email இல்ல");return;}
-          pendingAdminEmail="";adminAuthed=true;
-          pull().then(function(){showView(true);});toast("Admin open ஆச்சு ✓");})
-        .catch(function(){toast("OTP wrong — மறுபடி check பண்ணுங்க");});
-    }else{
-      pendingAdminEmail=aemail;
-      sendOtp(aemail).then(function(){showOtpRow("admin");
-        toast("Email-க்கு OTP வந்திருக்கும் — code போட்டு Open பண்ணுங்க");})
         .catch(otpErrorToast);
     }
   }
