@@ -80,7 +80,7 @@ function pull(){
       return{title:a.title,body:a.body,when:a.when_label||"Admin",_id:a.id};});
     store.annInit=true;
     var byId={},cloudStudents={},cloudMeta={},cloudFees={};
-    (res[2]||[]).forEach(function(s){byId[s.id]=s;cloudMeta[s.name]={mobile:s.mobile||"",email:s.email,_id:s.id};
+    (res[2]||[]).forEach(function(s){byId[s.id]=s;cloudMeta[s.name]={mobile:s.mobile||"",email:s.email,qc:s.qc_number||"",_id:s.id};
       cloudStudents[s.name]={days:{}};});
     (res[3]||[]).forEach(function(l){var s=byId[l.student_id];if(!s)return;
       cloudStudents[s.name].days[l.log_date]={thad:l.thad||[],prayer:l.prayer||[]};});
@@ -117,7 +117,7 @@ function upsert(table,rows,onConflict){
 }
 function pushStudent(){
   var prof=store.profile;if(!prof||!session)return Promise.resolve();
-  var row={name:prof.name,mobile:prof.mobile,email:prof.email.toLowerCase(),user_id:session.user_id};
+  var row={name:prof.name,mobile:prof.mobile,email:prof.email.toLowerCase(),qc_number:prof.qc||"",user_id:session.user_id};
   return upsert("thadabbur_students",[row],"email").then(function(rows){
     var sid=rows&&rows[0]&&rows[0].id;if(!sid)return;
     var days=(store.students[prof.name]||{}).days||{};
@@ -140,7 +140,7 @@ function pushAdmin(){
   /* students + fees (admin-created rows have no user_id until student claims by email) */
   var names=Object.keys(store.studentsMeta||{});
   var rows=names.map(function(n){var m=store.studentsMeta[n];
-    return{name:n,mobile:m.mobile||"",email:String(m.email||"").toLowerCase()};})
+    return{name:n,mobile:m.mobile||"",email:String(m.email||"").toLowerCase(),qc_number:m.qc||""};})
     .filter(function(r){return r.email;});
   jobs.push(upsert("thadabbur_students",rows,"email").then(function(saved){
     var feeRows=[];
@@ -180,22 +180,23 @@ document.addEventListener("click",function(e){
     var name=document.getElementById("entryName").value.trim();
     var mobile=document.getElementById("entryMobile").value.trim();
     var email=document.getElementById("entryEmail").value.trim().toLowerCase();
-    if(!name||mobile.replace(/\D/g,"").length<7||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return; /* let app toast */
+    var qc=(document.getElementById("entryQc")||{}).value||"";qc=qc.trim();
+    if(!name||mobile.replace(/\D/g,"").length<7||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!qc)return; /* let app toast */
     if(session&&session.email===email)return; /* already verified: normal flow, persist() syncs */
     e.stopPropagation();e.preventDefault();
     var code=(document.getElementById("entryOtp")||{}).value||"";
     if(pendingProfile&&pendingProfile.email===email&&code.trim()){
       verifyOtp(email,code.trim()).then(function(){
         pendingProfile=null;
-        store.profile={name:name,mobile:mobile,email:email};store.currentName=name;
-        ensureStudent(name);store.studentsMeta[name]={mobile:mobile,email:email};
+        store.profile={name:name,mobile:mobile,email:email,qc:qc};store.currentName=name;
+        ensureStudent(name);store.studentsMeta[name]={mobile:mobile,email:email,qc:qc};
         persist();return pull();
       }).then(function(){return checkAdmin();}).then(function(admin){
         if(admin){adminAuthed=true;showView(true);}else showView(false);
         toast("Save ஆச்சு ✓");
       }).catch(function(){toast("OTP wrong — மறுபடி check பண்ணுங்க");});
     }else{
-      pendingProfile={name:name,mobile:mobile,email:email};
+      pendingProfile={name:name,mobile:mobile,email:email,qc:qc};
       sendOtp(email).then(function(){showOtpRow("entry");
         toast("Email-க்கு OTP வந்திருக்கும் — code போட்டு Save பண்ணுங்க");})
         .catch(function(){toast("OTP அனுப்ப முடியல — email check பண்ணுங்க");});

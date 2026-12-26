@@ -198,6 +198,8 @@ section[id]{scroll-margin-top:92px}
       <input class="field" id="entryMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number">
       <label class="flabel" for="entryEmail">Email / மின்னஞ்சல்</label>
       <input class="field" id="entryEmail" type="email" autocomplete="email" inputmode="email" placeholder="Email address">
+      <label class="flabel" for="entryQc">QC Number</label>
+      <input class="field" id="entryQc" type="text" autocomplete="off" placeholder="QC Number">
       <div id="entryOtpRow" class="hidden"><label class="flabel" for="entryOtp">Email OTP Code</label><input class="field" id="entryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit OTP"></div>
       <button class="btn maroon" id="entrySave" type="button" style="margin-top:16px;width:100%" data-i18n="entryBtn">Save — உள்ளே போங்க</button>
       <button class="btn ghost hidden" id="entryCancel" type="button" style="margin-top:10px;width:100%" data-i18n="cancel">Cancel</button>
@@ -307,6 +309,7 @@ section[id]{scroll-margin-top:92px}
       <input class="field" id="newStuName" type="text" placeholder="Name / பேர்">
       <input class="field" id="newStuMobile" type="tel" inputmode="tel" placeholder="Mobile Number">
       <input class="field" id="newStuEmail" type="email" inputmode="email" placeholder="Email">
+      <input class="field" id="newStuQc" type="text" placeholder="QC Number">
       <button class="btn maroon" id="addStudentBtn" type="button" style="margin-top:12px;width:100%" data-i18n="addStudent">Add Student</button>
     </section>
 
@@ -613,7 +616,7 @@ function renderStudent(){
   var name=store.currentName||"";
   $("greetName").textContent=name||"Student";
   $("todayDate").textContent=fmtDate(todayStr());
-  var prof=store.profile||{};$("profileLine").textContent=[prof.mobile,prof.email].filter(Boolean).join(" • ");
+  var prof=store.profile||{};$("profileLine").textContent=[prof.qc?"QC: "+prof.qc:"",prof.mobile,prof.email].filter(Boolean).join(" • ");
   var student=name?ensureStudent(name):{days:{}};
   selectedDate=clampDate(selectedDate);
   var today=dayOf(student,selectedDate);
@@ -703,7 +706,7 @@ function renderAdmin(){
   $("admMonth").textContent=(monthPcts.length?Math.round(monthPcts.reduce(function(a,b){return a+b;},0)/monthPcts.length):0)+"%";
   $("studentList").innerHTML=rows.length?rows.map(function(r){
     var initial=esc(r.name.trim().charAt(0).toUpperCase()||"?");
-    var meta=metaOf(r.name),contact=[meta.mobile,meta.email].filter(Boolean).join(" • ");
+    var meta=metaOf(r.name),contact=[meta.qc?"QC: "+meta.qc:"",meta.mobile,meta.email].filter(Boolean).join(" • ");
     var html='<div class="stuwrap"><button type="button" class="stu" data-student="'+esc(r.name)+'">'
       +'<span class="avatar">'+initial+'</span>'
       +'<span class="who"><b>'+esc(r.name)+'</b><span>'+""+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st,adminDateSel)+(contact?"<br>"+esc(contact):"")+'</span></span>'
@@ -717,6 +720,7 @@ function renderAdmin(){
       +'<label class="flabel">Name / பேர்</label><input class="field" id="editStuName" value="'+esc(r.name)+'">'
       +'<label class="flabel">Mobile Number</label><input class="field" id="editStuMobile" type="tel" inputmode="tel" value="'+esc(meta.mobile||"")+'">'
       +'<label class="flabel">Email</label><input class="field" id="editStuEmail" type="email" inputmode="email" value="'+esc(meta.email||"")+'">'
+      +'<label class="flabel">QC Number</label><input class="field" id="editStuQc" type="text" value="'+esc(meta.qc||"")+'">'
       +'<label class="flabel">Fees Amount ₹</label><input class="field" id="editStuFee" type="number" min="0" value="'+f.amount+'">'
       +'<label class="checkrow"><input type="checkbox" id="editStuPaid"'+(f.paid?" checked":"")+'> Fees Paid ✓</label>'
       +'<div class="btnrow"><button type="button" class="btn maroon" data-stu-save="'+esc(r.name)+'">Save</button>'
@@ -736,7 +740,8 @@ function renderStudentDetail(map){
   if(!selectedStudent||!map[selectedStudent]){box.innerHTML="";return;}
   var st=map[selectedStudent],today=dayOf(st,adminDateSel);
   var labels=items().map(function(it){return it.ta;});
-  var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(adminDateSel))+' ('+esc(relLabel(adminDateSel))+')</h3>';
+  var dmeta=metaOf(selectedStudent);
+  var html='<div class="detail"><h3>'+esc(selectedStudent)+(dmeta.qc?' • QC: '+esc(dmeta.qc):'')+' — '+esc(fmtDate(adminDateSel))+' ('+esc(relLabel(adminDateSel))+')</h3>';
   labels.forEach(function(l,i){
     var v=today.thad[i];
     html+='<div class="minirow"><span>'+esc(l)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
@@ -792,6 +797,7 @@ function showEntry(){
   $("entryName").value=prof.name||store.currentName||"";
   $("entryMobile").value=prof.mobile||"";
   $("entryEmail").value=prof.email||"";
+  $("entryQc").value=prof.qc||"";
   $("entryCancel").classList.toggle("hidden",!store.profile);
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -822,11 +828,11 @@ $("editProfile").addEventListener("click",showEntry);
 $("entryCancel").addEventListener("click",function(){showView(false);});
 function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);}
 $("entrySave").addEventListener("click",function(){
-  var name=$("entryName").value.trim(),mobile=$("entryMobile").value.trim(),email=$("entryEmail").value.trim();
-  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)){toast(t("fill3"));return;}
-  store.profile={name:name,mobile:mobile,email:email};
+  var name=$("entryName").value.trim(),mobile=$("entryMobile").value.trim(),email=$("entryEmail").value.trim(),qc=$("entryQc").value.trim();
+  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)||!qc){toast("Name, Mobile, Email, QC Number — எல்லாம் போடுங்க");return;}
+  store.profile={name:name,mobile:mobile,email:email,qc:qc};
   store.currentName=name;ensureStudent(name);
-  store.studentsMeta[name]={mobile:mobile,email:email};
+  store.studentsMeta[name]={mobile:mobile,email:email,qc:qc};
   persist();
   if(isAdminEmail(email)){adminAuthed=true;showView(true);toast(t("adminWelcome"));}
   else{showView(false);toast(t("saved"));}
@@ -872,12 +878,12 @@ document.addEventListener("change",function(e){
   toast((f?featLabel(f):k)+" — "+(tg.checked?"ON ✓":"OFF"));
 });
 $("addStudentBtn").addEventListener("click",function(){
-  var name=$("newStuName").value.trim(),mobile=$("newStuMobile").value.trim(),email=$("newStuEmail").value.trim();
-  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)){toast(t("fill3"));return;}
+  var name=$("newStuName").value.trim(),mobile=$("newStuMobile").value.trim(),email=$("newStuEmail").value.trim(),qc=$("newStuQc").value.trim();
+  if(!name||mobile.replace(/\D/g,"").length<7||!validEmail(email)||!qc){toast("Name, Mobile, Email, QC Number — எல்லாம் போடுங்க");return;}
   if(store.students[name]){toast(t("stuExists"));return;}
-  ensureStudent(name);store.studentsMeta[name]={mobile:mobile,email:email};
+  ensureStudent(name);store.studentsMeta[name]={mobile:mobile,email:email,qc:qc};
   if(!store.fees[name])store.fees[name]={paid:false,amount:500,month:monthPrefix()};
-  persist();$("newStuName").value="";$("newStuMobile").value="";$("newStuEmail").value="";
+  persist();$("newStuName").value="";$("newStuMobile").value="";$("newStuEmail").value="";$("newStuQc").value="";
   renderAdmin();toast(t("stuAdded"));
 });
 
@@ -939,13 +945,13 @@ document.addEventListener("click",function(e){
     if(confirm(t("confirmDelete")+"\n"+dn)){deleteStudent(dn);renderStudent();renderAdmin();toast(t("stuDeleted"));}return;}
   var ssave=e.target.closest("[data-stu-save]");
   if(ssave){var on=ssave.getAttribute("data-stu-save");
-    var nn=$("editStuName").value.trim(),mm=$("editStuMobile").value.trim(),ee=$("editStuEmail").value.trim();
+    var nn=$("editStuName").value.trim(),mm=$("editStuMobile").value.trim(),ee=$("editStuEmail").value.trim(),qq=$("editStuQc").value.trim();
     if(!nn){toast(t("fill3"));return;}
     if(nn!==on&&store.students[nn]){toast(t("stuExists"));return;}
     renameStudent(on,nn);
     var oldMeta=metaOf(nn);
-    store.studentsMeta[nn]={mobile:mm,email:ee,demo:oldMeta.demo};
-    if(store.profile&&store.currentName===nn)store.profile={name:nn,mobile:mm,email:ee};
+    store.studentsMeta[nn]={mobile:mm,email:ee,qc:qq,demo:oldMeta.demo};
+    if(store.profile&&store.currentName===nn)store.profile={name:nn,mobile:mm,email:ee,qc:qq};
     setFee(nn,$("editStuPaid").checked,$("editStuFee").value);
     editingStudent="";persist();renderStudent();renderAdmin();toast(t("stuSaved"));return;}
   var stu=e.target.closest("[data-student]");
