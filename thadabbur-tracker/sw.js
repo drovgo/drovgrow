@@ -1,4 +1,4 @@
-const CACHE = "thadabbur-v3-white";
+const CACHE = "thadabbur-v4-kalima";
 const ASSETS = ["./", "./index.html", "./manifest.json?v=3", "./icon-white.svg?v=3"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
