@@ -1,538 +1,846 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5c0a14">
-<title>THADABBUR TRACKER</title>
-<style>
-:root{
-  --maroon:#5c0a14; --maroon2:#7a1220; --maroon3:#3d060d;
-  --gold:#d4af37; --gold2:#f1d27a; --cream:#fdf8ec; --bg:#f7f1e3;
-  --ink:#1c1512; --muted:#6f6259; --green:#16a34a; --greenbg:#dcfce7;
-  --red:#dc2626; --redbg:#fee2e2; --card:#ffffff; --line:#e8dcc3;
-  --shadow:0 10px 24px rgba(61,6,13,.14),0 2px 6px rgba(61,6,13,.10);
-  --shadow3d:0 6px 0 rgba(61,6,13,.18),0 14px 28px rgba(61,6,13,.16);
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DrovGrow — AI-Powered Website &amp; Growth Agency | Madhavaram, Perambur, Anna Nagar</title>
+<meta name="description" content="DrovGrow helps clinics, salons and local businesses in Madhavaram, Perambur and Anna Nagar get a fast mobile website, app, e-commerce store, Google Business setup and one-tap WhatsApp bookings — customized for their business. Packages from ₹8,000. Launch in 48–72 hours.">
+<meta name="robots" content="index,follow">
+<!-- Published 21 Dec 2026 on GitHub Pages; replace canonical with final domain later. WhatsApp number temporary. -->
+<link rel="canonical" href="https://drovgo.github.io/drovgrow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DrovGrow">
+<meta property="og:title" content="DrovGrow — AI-Powered Website &amp; Growth Agency">
+<meta property="og:description" content="Google search-ல இருந்து நேரடியா WhatsApp booking. Clinics, salons &amp; local businesses — Madhavaram · Perambur · Anna Nagar. From ₹8,000.">
+<meta property="og:url" content="https://drovgo.github.io/drovgrow/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://drovgo.github.io/drovgrow/icon.svg?v=grow3">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="DrovGrow — AI-Powered Website &amp; Growth Agency">
+<meta name="twitter:description" content="Fast mobile website + Google Business + WhatsApp booking for Chennai local businesses. From ₹8,000, launch in 48–72 hours.">
+<meta name="theme-color" content="#7C3AED">
+<link rel="icon" href="icon.svg?v=grow3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg?v=grow3">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DrovGrow">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "DrovGrow",
+  "slogan": "AI-Powered Website & Growth Agency",
+  "description": "Website, app, e-commerce store, Google Business Profile and WhatsApp booking setup for clinics, salons and local businesses in Chennai.",
+  "areaServed": ["Madhavaram", "Perambur", "Anna Nagar", "Chennai"],
+  "priceRange": "₹8,000–₹15,000",
+  "telephone": "+91-78068-85510",
+  "makesOffer": [
+    {"@type": "Offer", "name": "Starter Growth Pack", "price": "8000", "priceCurrency": "INR"},
+    {"@type": "Offer", "name": "Pro Clinic & Salon Pack", "price": "12500", "priceCurrency": "INR"},
+    {"@type": "Offer", "name": "Premium Brand Pack", "price": "15000", "priceCurrency": "INR"}
+  ]
 }
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;background:linear-gradient(180deg,#f3e8cf 0,#f7f1e3 220px,#f7f1e3 100%);color:var(--ink);min-height:100dvh}
-button{font:inherit;cursor:pointer}
-input,textarea,select{font:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
-/* Header */
-header{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,var(--maroon3));color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:sticky;top:0;z-index:30}
-.hd{max-width:560px;margin:0 auto;padding:14px 14px 12px;display:flex;align-items:center;gap:12px}
-.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#8a1a2b,var(--maroon3));border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(241,210,122,.45),0 6px 14px rgba(0,0,0,.35)}
-.logo svg{width:38px;height:38px}
-.htitle{flex:1;min-width:0}
-.htitle h1{margin:0;font-size:19px;letter-spacing:.14em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.htitle h1 .g{color:var(--gold2)}
-.htitle p{margin:3px 0 0;font-size:12.5px;color:#f3dfae}
-.langbtn{flex:0 0 auto;background:#fff;color:var(--ink);border:2px solid #111;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
-.langbtn:active{transform:translateY(2px);box-shadow:none}
-/* Role tabs */
-.roletabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
-.roletab{border:2px solid #111;border-radius:16px;padding:13px 8px;background:#fff;color:var(--ink);font-weight:900;font-size:15px;box-shadow:0 5px 0 rgba(61,6,13,.25)}
-.roletab small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
-.roletab.on{background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;border-color:var(--gold)}
-.roletab.on small{color:var(--gold2)}
-/* Cards */
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px;margin-top:14px}
-.card h2{margin:0 0 4px;font-size:17px}
-.card .sub{margin:0;color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(150deg,var(--maroon2),var(--maroon) 60%,var(--maroon3));color:#fff;border:2px solid var(--gold);border-radius:22px;box-shadow:var(--shadow3d);padding:18px;margin-top:14px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(212,175,55,.18)}
-.hero .hi{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.06em}
-.hero .name{font-size:25px;font-weight:900;margin:3px 0 2px;position:relative;z-index:1}
-.hero .date{font-size:13.5px;color:#f3dfae;position:relative;z-index:1}
-.namerow{display:flex;gap:9px;margin-top:14px;position:relative;z-index:1}
-.namerow input{flex:1;min-width:0;border:2px solid #111;border-radius:13px;padding:12px 13px;font-size:16px;background:#fff;color:var(--ink)}
-.btn{border:2px solid #111;border-radius:13px;padding:12px 16px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 4px 0 rgba(0,0,0,.4)}
-.btn:active{transform:translateY(3px);box-shadow:none}
-.btn.maroon{background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;border-color:var(--gold)}
-.btn.ghost{background:#fff;color:var(--ink)}
-/* Summary boxes */
-.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.sum{border-radius:18px;padding:13px 8px 11px;text-align:center;border:2px solid #111;box-shadow:0 5px 0 rgba(61,6,13,.22)}
-.sum .v{font-size:23px;font-weight:900;line-height:1.05}
-.sum .l{font-size:11.5px;font-weight:700;margin-top:4px}
-.sum.a{background:linear-gradient(165deg,#fff7dd,#f6e3ae);color:var(--ink)}
-.sum.b{background:linear-gradient(165deg,#e9f9ee,#c9f0d4);color:var(--ink)}
-.sum.c{background:linear-gradient(165deg,var(--maroon2),var(--maroon3));color:#fff;border-color:var(--gold)}
-.sum.c .l{color:var(--gold2)}
-.progress{height:12px;border-radius:99px;background:#efe3c8;border:1.5px solid #111;overflow:hidden;margin-top:12px}
-.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#b8860b);transition:width .35s}
-.proglabel{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:700}
-/* Checklist rows */
-.row{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--line);border-left:6px solid #d9c9a3;border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07)}
-.row.done{border-left-color:var(--green);background:linear-gradient(90deg,#f0fdf4,#fff 55%)}
-.row.missed{border-left-color:var(--red);background:linear-gradient(90deg,#fef2f2,#fff 55%)}
-.row .num{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--cream);border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:900;color:var(--maroon);font-size:14px}
-.row .txt{flex:1;min-width:0}
-.row .txt b{display:block;font-size:15.5px;line-height:1.35}
-.row .txt span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
-.mark{flex:0 0 auto;display:flex;gap:8px}
-.mbtn{width:46px;height:46px;border-radius:50%;border:2.5px solid #d8cdb4;background:#fff;font-size:21px;font-weight:900;display:grid;place-items:center;color:#b7a888;box-shadow:0 3px 0 rgba(61,6,13,.18)}
-.mbtn:active{transform:translateY(2px);box-shadow:none}
-.mbtn.tick.on{background:var(--green);border-color:#14532d;color:#fff}
-.mbtn.cross.on{background:var(--red);border-color:#7f1d1d;color:#fff}
-.scorechip{display:inline-block;background:var(--maroon);color:var(--gold2);border:1.5px solid var(--gold);border-radius:999px;padding:3px 11px;font-weight:900;font-size:13px;vertical-align:2px;margin-left:6px}
-/* Calendar */
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
-.cal .dow{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
-.cal .day{aspect-ratio:1;border-radius:11px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;position:relative}
-.cal .day.today{border-color:#111;border-width:2.5px}
-.cal .day.good{background:var(--greenbg);border-color:var(--green)}
-.cal .day.mid{background:#fef3c7;border-color:var(--gold)}
-.cal .day.low{background:var(--redbg);border-color:#fca5a5}
-.cal .day.empty{border:none;background:transparent}
-.histrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14px}
-.histrow:last-child{border-bottom:none}
-.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;border:1.5px solid #111;background:#fff}
-.pill.g{background:var(--greenbg)} .pill.r{background:var(--redbg)} .pill.y{background:#fef3c7}
-/* Announcements */
-.ann{border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:13px;margin-top:10px;background:linear-gradient(90deg,var(--cream),#fff 60%)}
-.ann b{font-size:15.5px}.ann p{margin:4px 0 0;font-size:14px;color:#3d332b;line-height:1.45}
-.ann .when{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:6px}
-.field{width:100%;border:2px solid #111;border-radius:13px;padding:12px 13px;font-size:16px;background:#fff;color:var(--ink);margin-top:10px}
-textarea.field{min-height:76px;resize:vertical}
-/* Admin */
-.stu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07);color:var(--ink)}
-.avatar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--maroon2),var(--maroon3));border:2px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:18px}
-.stu .who{flex:1;min-width:0}.stu .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stu .who span{font-size:12px;color:var(--muted);font-weight:700}
-.stu .nums{text-align:right;font-size:13px;font-weight:800;line-height:1.5}
-.detail{border:2px solid var(--gold);background:var(--cream);border-radius:18px;padding:14px;margin-top:12px}
-.detail h3{margin:0 0 8px;font-size:17px}
-.minirow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.minirow:last-child{border-bottom:none}
-.note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px}
-.hidden{display:none!important}
-footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-@media (max-width:380px){.htitle h1{font-size:16px}.sum .v{font-size:19px}.mbtn{width:42px;height:42px}}
+</script>
+<style>
+  :root{
+    --plum:#2E123B; --plum-deep:#1C0D26; --plum-soft:#3D1A4E;
+    --gold:#C9962E; --gold-light:#F5C451; --gold-pale:#FBF3DF;
+    --ink:#171321; --muted:#5B5568; --line:#E7E1EF;
+    --bg:#FFFFFF; --bg-soft:#E9E1FA; --violet:#7C3AED; --violet-light:#DDD0FA; --violet-mid:#B79CFC; --wa:#1FA855; --wa-dark:#178544;
+    --radius:18px; --shadow:0 10px 30px rgba(46,18,59,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans Tamil",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  .gold{color:var(--gold)}
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-mark{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(124,58,237,.35),inset 0 1px 0 rgba(255,255,255,.5);transform:perspective(300px) rotateX(6deg) rotateY(-8deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)} .brand:hover .brand-mark{transform:perspective(300px) rotateX(0) rotateY(0) translateY(-2px) scale(1.05)} .brand-mark svg,.brand-mark img{width:46px;height:46px;display:block;border-radius:13px}
+  .brand-name{font-weight:800;font-size:21px;letter-spacing:-.3px;line-height:1.1}
+  .brand-tag{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+  .nav-links{display:none;gap:26px;font-weight:600;font-size:15px}
+  .nav-links a:hover{color:var(--plum-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;border-radius:999px;padding:13px 24px;font-size:16px;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+  .btn{box-shadow:0 10px 24px rgba(46,18,59,.18)} .btn:hover{transform:perspective(600px) translateY(-3px) rotateX(4deg);box-shadow:0 18px 34px rgba(46,18,59,.24)} .btn:active{transform:translateY(0) scale(.98)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 8px 20px rgba(31,168,85,.28)}
+  .btn-wa:hover{background:var(--wa-dark)}
+  .btn-plum{background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:#fff;border-color:var(--gold)}
+  .btn-ghost{background:#fff;color:var(--plum);border-color:var(--line)}
+  .btn-sm{padding:10px 18px;font-size:15px}
+  .btn svg{width:19px;height:19px;flex:none}
+  /* Hero */
+  .hero{background:linear-gradient(145deg,#fff 0%,var(--violet-light) 40%,#C9B4F8 72%,#A78BFA 100%);color:var(--plum-deep);padding:64px 0 72px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-130px;top:-130px;width:380px;height:380px;border-radius:50%;border:2px solid rgba(245,196,81,.25)}
+  .hero::before{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:2px solid rgba(245,196,81,.18)}
+  .hero-inner{position:relative;z-index:1;max-width:780px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(124,58,237,.45);background:rgba(255,255,255,.75);color:#6D28D9;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:20px}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold-light)}
+  h1{font-size:clamp(32px,6vw,54px);line-height:1.14;letter-spacing:-.6px;font-weight:800}
+  h1 .gold{color:#7C3AED}
+  .hero-sub{margin-top:18px;font-size:clamp(16px,2.4vw,19px);color:#4C1D95;max-width:640px}
+  .hero-sub .ta{color:var(--plum-deep);font-weight:700}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+  .hero-points{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14.5px;color:#5B21B6;font-weight:700}
+  .hero-points span{display:inline-flex;align-items:center;gap:8px}
+  .hero-points svg{width:17px;height:17px;color:var(--gold-light);flex:none}
+  /* Sections */
+  section{padding:68px 0}
+  .soft{background:var(--bg-soft)}
+  .sec-head{max-width:680px;margin-bottom:40px}
+  .sec-kicker{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.5px;line-height:1.2;font-weight:800}
+  .sec-sub{color:var(--muted);margin-top:12px;font-size:16.5px}
+  .grid{display:grid;gap:18px}
+  .grid-3{grid-template-columns:1fr}
+  .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 2px 10px rgba(46,18,59,.04);position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .35s ease}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));opacity:0;transition:opacity .18s ease}
+  .card{transform-style:preserve-3d;will-change:transform} .card:hover,.card:active,.card:focus-within{border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light),0 24px 48px rgba(124,58,237,.22);box-shadow:0 24px 48px rgba(124,58,237,.22),0 4px 12px rgba(46,18,59,.08);transform:perspective(900px) translateY(-8px) rotateX(3deg) rotateY(-3deg) scale(1.015)} .grid{perspective:1200px}
+  .card:hover::before{opacity:1}
+  /* AI Solutions */
+  .ai{background:linear-gradient(165deg,#fff 0%,var(--violet-light) 50%,#C9B4F8 100%);color:var(--plum-deep);position:relative;overflow:hidden}
+  .ai::after{content:"";position:absolute;left:-140px;bottom:-180px;width:420px;height:420px;border-radius:50%;border:2px solid rgba(245,196,81,.16)}
+  .ai .wrap{position:relative;z-index:1}
+  .ai .sec-sub{color:#5B21B6}
+  .ai-card{background:rgba(255,255,255,.88);border:1.5px solid var(--violet-mid);box-shadow:0 14px 34px rgba(124,58,237,.14);transform-style:preserve-3d;border-radius:var(--radius);padding:28px;backdrop-filter:blur(4px);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+  .ai-card:hover,.ai-card:active,.ai-card:focus-within{transform:perspective(900px) translateY(-8px) rotateX(3deg) rotateY(3deg);border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light),0 26px 50px rgba(124,58,237,.24);background:#fff;box-shadow:0 26px 50px rgba(124,58,237,.24)}
+  .ai-card .icon{background:rgba(245,196,81,.14);border-color:rgba(245,196,81,.5)}
+  .ai-card .icon svg{color:var(--gold-light)}
+  .ai-card h3{font-size:18.5px;margin-bottom:8px;letter-spacing:-.2px;color:var(--plum-deep)}
+  .ai-card p{color:var(--muted);font-size:15px}
+  .ai-tag{display:inline-block;margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:#6D28D9;background:var(--violet-light);border:1px solid var(--violet-mid);border-radius:999px;padding:4px 11px}
+  .ai-note{margin-top:28px;border:1.5px solid var(--violet-mid);border-radius:14px;padding:18px 20px;color:var(--plum-deep);font-size:15px;background:rgba(255,255,255,.85)}
+  .ai-note b{color:#7C3AED}
+  .icon{width:50px;height:50px;border-radius:14px;background:var(--gold-pale);border:1.5px solid #EFDCAC;display:grid;place-items:center;margin-bottom:16px}
+  .icon svg{width:25px;height:25px;color:var(--plum)}
+  .card h3{font-size:18.5px;margin-bottom:8px;letter-spacing:-.2px}
+  .card p{color:var(--muted);font-size:15px}
+  /* Who */
+  .who{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 17px;font-weight:650;font-size:14.5px}
+  .chip b{color:var(--plum-soft)}
+
+  /* Models showcase */
+  .model-card{display:flex;flex-direction:column;background:linear-gradient(165deg,#fff,#F5F0FF)} .model-card:hover{transform:perspective(900px) translateY(-10px) rotateY(-4deg) rotateX(2deg) scale(1.02)}
+  .model-tag{display:inline-block;align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--plum-soft);background:var(--gold-pale);border:1px solid #EFDCAC;border-radius:999px;padding:4px 11px;margin-bottom:14px}
+  .model-list{list-style:none;display:grid;gap:8px;margin:14px 0 20px}
+  .model-list li{display:flex;gap:9px;font-size:14.5px;color:var(--muted);align-items:flex-start}
+  .model-list li svg{width:17px;height:17px;color:var(--wa);flex:none;margin-top:3px}
+  .model-card .btn{margin-top:auto;width:100%}
+  .customize{margin-top:30px;background:#fff;border:1.5px solid var(--gold);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .customize h3{font-size:20px;margin-bottom:8px}
+  .customize>p{color:var(--muted);font-size:15.5px;max-width:760px}
+  .customize-grid{display:grid;gap:14px;grid-template-columns:1fr;margin-top:20px}
+  .customize-item{border:1.5px solid var(--line);border-radius:14px;padding:16px;background:var(--bg-soft)}
+  .customize-item b{display:block;margin-bottom:4px;color:var(--plum-soft)}
+  .customize-item span{color:var(--muted);font-size:14.5px}
+  .trust-note{margin-top:22px;border-left:4px solid var(--gold);background:var(--gold-pale);border-radius:0 14px 14px 0;padding:16px 18px;color:var(--ink);font-size:15px}
+  .chip,.step,.customize-item,details{transition:border-color .2s ease,box-shadow .2s ease}
+  .chip:hover,.chip:active,.step:hover,.step:active,.customize-item:hover,.customize-item:active,details:hover,details[open]{border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light)}
+  .btn-ghost:hover,.btn-ghost:active{border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important} .card:hover,.ai-card:hover,.model-card:hover,.btn:hover{transform:none}}
+  @media(min-width:760px){.customize-grid{grid-template-columns:repeat(3,1fr)}}
+  /* Packages */
+  .pack{display:flex;flex-direction:column;position:relative}
+  .pack.pop{border:2px solid var(--gold);box-shadow:var(--shadow)}
+  .pop-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:var(--gold-light);font-size:12.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border:1.5px solid var(--gold);border-radius:999px;padding:5px 16px;white-space:nowrap}
+  .pack-name{font-weight:800;font-size:17px;color:var(--plum-soft);text-transform:uppercase;letter-spacing:.6px}
+  .pack-price{font-size:40px;font-weight:800;letter-spacing:-1px;margin:10px 0 2px}
+  .pack-price small{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:0}
+  .pack-for{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+  .pack ul{list-style:none;margin-bottom:24px;display:grid;gap:10px}
+  .pack li{display:flex;gap:10px;font-size:15px;align-items:flex-start}
+  .pack li svg{width:18px;height:18px;color:var(--wa);flex:none;margin-top:3px}
+  .pack .btn{margin-top:auto;width:100%}
+  .pack-note{text-align:center;color:var(--muted);font-size:14.5px;margin-top:24px}
+  /* Process */
+  .steps{display:grid;gap:18px;grid-template-columns:1fr}
+  .step{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;gap:18px}
+  .step-num{flex:none;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:var(--gold-light);border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:800;font-size:18px}
+  .step h3{font-size:17px;margin-bottom:5px}
+  .step p{color:var(--muted);font-size:15px}
+  /* FAQ */
+  details{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+  summary{font-weight:700;cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-weight:800;font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+  /* CTA / contact */
+  .cta{background:linear-gradient(160deg,var(--plum-deep),var(--plum-soft));color:#fff;border-radius:24px;padding:44px 28px;text-align:center;border:1.5px solid var(--gold)}
+  .cta h2{color:#fff}
+  .cta p{color:#E9E2F2;margin:14px auto 26px;max-width:560px}
+  .cta .areas{margin-top:22px;font-size:14px;color:#CDBFDF;font-weight:600;letter-spacing:.4px}
+  footer{border-top:1px solid var(--line);padding:34px 0 110px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+  .foot-links{display:flex;gap:20px;font-weight:600}
+  /* Sticky WhatsApp */
+  .sticky-wa{position:fixed;right:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:var(--wa);color:#fff;font-weight:800;font-size:15.5px;padding:14px 20px;border-radius:999px;box-shadow:0 12px 28px rgba(23,133,68,.4)}
+  .sticky-wa svg{width:22px;height:22px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important} .card:hover,.ai-card:hover,.model-card:hover,.btn:hover{transform:none}}
+  @media(min-width:760px){
+    .nav-links{display:flex}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    footer{padding-bottom:40px}
+  }
+  @media(min-width:1000px){ .steps{grid-template-columns:repeat(4,1fr)} .step{flex-direction:column} }
+
+  /* 2026 premium */
+  body{background-image:radial-gradient(rgba(201,150,46,.16) 1.2px,transparent 1.3px);background-size:26px 26px}
+  .hero,.ai,.soft{background-image:radial-gradient(rgba(245,196,81,.28) 1.4px,transparent 1.5px),linear-gradient(145deg,#fff,#DDD0FA 55%,#A78BFA);background-size:24px 24px,100% 100%}
+  @keyframes rise{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+  .card,.ai-card,.step,.customize-item{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .grid>*:nth-child(2){animation-delay:.08s}.grid>*:nth-child(3){animation-delay:.16s}.grid>*:nth-child(4){animation-delay:.24s}.grid>*:nth-child(5){animation-delay:.32s}.grid>*:nth-child(6){animation-delay:.4s}
+  .grid .card:nth-child(1),.grid .ai-card:nth-child(1){--a:#7C3AED;--b:#EDE9FE;border-radius:28px 10px 28px 10px}
+  .grid .card:nth-child(2),.grid .ai-card:nth-child(2){--a:#0F766E;--b:#CCFBF1;border-radius:10px 28px 10px 28px}
+  .grid .card:nth-child(3),.grid .ai-card:nth-child(3){--a:#B45309;--b:#FEF3C7;border-radius:24px}
+  .grid .card:nth-child(4),.grid .ai-card:nth-child(4){--a:#BE185D;--b:#FCE7F3;border-radius:10px 10px 28px 28px}
+  .grid .card:nth-child(5),.grid .ai-card:nth-child(5){--a:#1D4ED8;--b:#DBEAFE;border-radius:28px 28px 10px 10px}
+  .grid .card:nth-child(6),.grid .ai-card:nth-child(6){--a:#15803D;--b:#DCFCE7;border-radius:18px 28px 18px 28px}
+  .card,.ai-card{border-top:5px solid var(--a,#7C3AED);background:linear-gradient(165deg,#fff,var(--b,#EDE9FE))}
+  .card .icon,.ai-card .icon{background:var(--b,#EDE9FE);border-color:var(--a,#7C3AED);border-radius:16px 6px 16px 6px;transform:rotate(-3deg)}
+  .card .icon svg,.ai-card .icon svg{color:var(--a,#7C3AED)}
+  .card:hover,.ai-card:hover{transform:perspective(900px) translateY(-10px) translateX(4px) rotateX(3deg) rotateY(-3deg) scale(1.02)}
+  .model-tag{background:var(--b);border-color:var(--a);color:var(--a)}
+
+  /* Premium phone demo */
+  .demo-sec{background-image:radial-gradient(rgba(245,196,81,.35) 1.4px,transparent 1.5px),linear-gradient(150deg,#fff,#E9E1FA 45%,#C9B4F8);background-size:24px 24px,100% 100%;overflow:hidden}
+  .demo-grid{display:grid;gap:36px;align-items:center}
+  .demo-form{background:rgba(255,255,255,.92);border:1.5px solid var(--violet-mid);border-radius:28px 12px 28px 12px;padding:30px;box-shadow:0 24px 54px rgba(124,58,237,.20);backdrop-filter:blur(6px)}
+  .demo-form label{display:block;font-weight:800;font-size:14.5px;margin:18px 0 7px;color:var(--plum-deep)}
+  .demo-form label:first-of-type{margin-top:6px}
+  .demo-form input,.demo-form select{width:100%;font-size:16px;font-family:inherit;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+  .demo-form input:focus,.demo-form select:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(245,196,81,.45)}
+  .demo-hint{color:var(--muted);font-size:14px;margin-top:14px}
+  .demo-form .btn{width:100%;margin-top:20px}
+  .demo-random{width:100%;margin-bottom:8px;background:linear-gradient(145deg,#fff,var(--gold-pale));color:var(--plum-deep);border:2px dashed var(--gold);border-radius:999px;padding:13px 18px;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+  .demo-random:hover,.demo-random:active{transform:translateY(-2px);box-shadow:0 0 0 3px rgba(245,196,81,.5),0 14px 28px rgba(201,150,46,.22)}
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 8px 18px rgba(46,18,59,.18);cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .15s ease}
+  .swatch:hover{transform:translateY(-3px) scale(1.06)}
+  .swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold-light),0 12px 24px rgba(46,18,59,.25);transform:scale(1.1)}
+  .swatch-auto{background:conic-gradient(#7C3AED,#0F766E,#B45309,#BE185D,#1D4ED8,#15803D,#7C3AED);font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .phone-stage{position:relative;display:grid;place-items:center;padding:26px 0}
+  .phone-stage::before{content:"";position:absolute;width:340px;height:340px;max-width:90%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.55),rgba(124,58,237,.25) 55%,transparent 72%);filter:blur(6px)}
+  .phone{position:relative;width:min(350px,94vw);background:linear-gradient(145deg,#3a3a42,#050505 55%,#26262e);border-radius:52px;padding:11px;box-shadow:0 42px 82px rgba(28,13,38,.48),14px 18px 0 rgba(124,58,237,.14),inset 0 0 0 2px #55555f,inset 0 0 0 5px #000;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+  .phone:hover,.phone:active{transform:perspective(1100px) rotateY(-3deg) rotateX(1deg) translateY(-6px);box-shadow:0 48px 90px rgba(28,13,38,.52),18px 22px 0 rgba(245,196,81,.28),inset 0 0 0 2px #777782,inset 0 0 0 5px #000}
+  .phone::before,.phone::after{content:"";position:absolute;right:-3px;width:3px;border-radius:3px;background:#2c2c33}
+  .phone::before{top:150px;height:84px}.phone::after{top:248px;height:52px}
+  .phone-screen{position:relative;background:#fff;border-radius:42px;overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+  .phone-notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:104px;height:26px;background:#111;border-radius:999px;z-index:3}
+  .phone-status{display:flex;justify-content:space-between;padding:13px 24px 4px;font-size:12px;font-weight:700;color:#fff;position:relative;z-index:2}
+  .pv-hero{--pv:#7C3AED;--pv2:#2E123B;background:linear-gradient(155deg,var(--pv),var(--pv2));color:#fff;padding:8px 22px 26px;position:relative;overflow:hidden;transition:background .4s}
+  .pv-hero::after{content:"";position:absolute;right:-46px;bottom:-64px;width:150px;height:150px;border-radius:50%;border:2px solid rgba(245,196,81,.5)}
+  .pv-demo-tag{display:inline-block;margin-top:16px;font-size:10.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:#1C0D26;background:var(--gold-light);border-radius:999px;padding:3px 10px}
+  .pv-name{font-size:27px;font-weight:800;line-height:1.18;letter-spacing:-.4px;margin-top:12px;word-break:break-word}
+  .pv-tag{opacity:.92;font-size:14px;margin-top:7px}
+  .pv-body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1;background-image:radial-gradient(rgba(201,150,46,.14) 1.1px,transparent 1.2px);background-size:22px 22px}
+  .pv-card{background:#fff;border:1.5px solid var(--line);border-radius:18px 8px 18px 8px;padding:15px 16px;box-shadow:0 8px 20px rgba(46,18,59,.07)}
+  .pv-card b{display:block;font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+  .pv-services{list-style:none;display:grid;gap:7px;font-size:14.5px;font-weight:600}
+  .pv-services li{display:flex;gap:8px;align-items:center}
+  .pv-services li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-light);flex:none}
+  .pv-meta{font-size:14px;color:var(--muted);display:grid;gap:5px}
+  .pv-wa{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--wa);color:#fff;font-weight:800;border-radius:999px;padding:15px;font-size:15.5px;box-shadow:0 12px 26px rgba(31,168,85,.35)}
+  .pv-wa svg{width:20px;height:20px}
+  .pv-by{text-align:center;font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:.5px}
+  @media(min-width:900px){.demo-grid{grid-template-columns:1fr 1fr}}
+  /* Hero phone mockup */
+  .hero-grid{display:grid;gap:38px;align-items:center;position:relative;z-index:1}
+  .hero .hero-inner{max-width:680px}
+  .hero-phone-wrap{position:relative;display:grid;place-items:center;padding:10px 0 4px}
+  .hero-phone-wrap::before{content:"";position:absolute;width:360px;height:360px;max-width:92%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.6),rgba(124,58,237,.28) 55%,transparent 72%);filter:blur(6px)}
+  .hero-phone{width:min(352px,94vw)}
+  .hero-phone .phone-screen{min-height:492px}
+  .hero-phone .pv-hero{padding-bottom:20px}.hero-phone .pv-name{font-size:28px}.hero-phone .pv-body{padding:16px;gap:12px}
+  .hp-product{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+  .hp-product:hover,.hp-product:active{transform:translateY(-4px) scale(1.02);border-color:var(--gold-light);background:var(--gold-pale);box-shadow:0 0 0 2px var(--gold-light),0 16px 30px rgba(124,58,237,.20)}
+  .pv-card{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+  .pv-card:hover,.pv-card:active{transform:translateY(-3px);border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light),0 16px 30px rgba(124,58,237,.18)}
+  .hero-badge{position:absolute;z-index:4;background:#fff;border:1.5px solid var(--gold-light);box-shadow:0 16px 34px rgba(46,18,59,.22);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13.5px;color:var(--plum-deep)}
+  .hero-badge.b1{top:34px;left:2%}.hero-badge.b2{bottom:54px;right:0}.hero-badge.b3{bottom:8px;left:6%}
+  .hp-shop{--pv:#0F766E;--pv2:#042F2E}
+  .hp-products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hp-product{border:1.5px solid var(--line);border-radius:16px 7px 16px 7px;padding:12px;background:#fff;box-shadow:0 8px 18px rgba(46,18,59,.07)}
+  .hp-thumb{height:52px;border-radius:12px 5px 12px 5px;margin-bottom:9px;display:grid;place-items:center;color:#fff}
+  .hp-thumb svg{width:27px;height:27px}
+  .hp-product b{font-size:13.5px;display:block;line-height:1.3}
+  .hp-product span{font-size:13px;color:var(--muted);font-weight:700}
+  .hp-cart{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:#fff;border:1.5px solid var(--gold);font-weight:800;border-radius:999px;padding:14px;font-size:15px}
+  .hp-cart svg{width:20px;height:20px}
+  @media(min-width:960px){.hero-grid{grid-template-columns:1.15fr .85fr}.hero-badge.b1{left:-4%}.hero-badge.b2{right:-3%}}
+  .grid .card:nth-child(7),.grid .ai-card:nth-child(7){--a:#0F766E;--b:#CCFBF1;border-radius:28px 10px 28px 10px}
+  @media(prefers-reduced-motion:reduce){.phone,.phone:hover{transform:none}}
 </style>
 </head>
 <body>
+
 <header>
-  <div class="hd">
-    <div class="logo" aria-hidden="true">
-      <svg viewBox="0 0 64 64" fill="none"><path d="M46 14c-4-4-10-6-16-6C17 8 8 18 8 31c0 14 10 24 23 24 4 0 8-1 11-3l8 7c1 1 3 1 4 0 1-1 1-3 0-4l-7-6c5-4 8-10 8-17 0-7-3-14-9-18Z" stroke="#d4af37" stroke-width="4"/><path d="M40 20c-3-3-7-4-11-4-8 0-14 6-14 14s6 14 14 14c3 0 6-1 8-2" stroke="#f1d27a" stroke-width="4" stroke-linecap="round"/><path d="M34 27c-2-1-4-2-6-2-4 0-7 3-7 7s3 7 7 7" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="htitle">
-      <h1>THADABBUR <span class="g">TRACKER</span></h1>
-      <p id="tagline">தினமும் சிந்தனை • Daily Reflection</p>
-    </div>
-    <button class="langbtn" id="langBtn" type="button">EN</button>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="DrovGrow home">
+      <span class="brand-mark"><img src="icon.svg?v=grow3" alt="DrovGrow logo"></span>
+      <span>
+        <span class="brand-name">Drov<span class="gold">Grow</span></span><br>
+        <span class="brand-tag">Website &amp; Growth Agency</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#models">Models</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#ai-solutions">AI Solutions</a>
+      <a href="#packages">Packages</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-wa btn-sm wa-link" data-msg="Hello DrovGrow, I want a website for my business. Please share details." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+      WhatsApp
+    </a>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="roletabs" role="tablist">
-    <button class="roletab on" id="tabStudent" type="button"><span data-i18n="student">மாணவர்</span><small data-i18n="studentSub">Student view</small></button>
-    <button class="roletab" id="tabAdmin" type="button"><span data-i18n="admin">ஆசிரியர் / Admin</span><small data-i18n="adminSub">Teacher view</small></button>
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+     <div class="hero-inner">
+      <span class="eyebrow"><span class="dot"></span> Madhavaram · Perambur · Anna Nagar</span>
+      <h1>Website வேணுமா? App வேணுமா? <span class="gold">E-commerce store</span> வேணுமா?</h1>
+      <p class="hero-sub">Google search-ல இருந்து நேரடியா <span class="ta">WhatsApp booking / order</span> வர்ற மாதிரி — <span class="ta">உங்க clinic, salon, கடை இல்ல சொந்த பொருள் விக்கிற business-க்கு</span> website, app, e-commerce எல்லாம் <span class="ta">customize பண்ணி ready பண்ணி தரோம்.</span> Google Business setup-ம் சேர்த்து, <span class="ta">48–72 மணி நேரத்துல launch.</span></p>
+      <div class="hero-cta">
+        <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, en business-ku demo website paakkanum. Details sollunga." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20paakkanum.%20Details%20sollunga." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          Free demo கேளுங்க
+        </a>
+        <a class="btn btn-ghost" href="#packages">Packages பாருங்க</a>
+      </div>
+      <div class="hero-points">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ₹8,000-ல இருந்து ஆரம்பம்</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> மாச கட்டணம் இல்ல</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 48–72 மணி நேர launch</span>
+      </div>
+     </div>
+     <div class="hero-phone-wrap" aria-label="Phone mockup showing an e-commerce store demo">
+      <span class="hero-badge b1">Website + App</span>
+      <span class="hero-badge b2">WhatsApp order</span>
+      <span class="hero-badge b3">Customize பண்ணலாம்</span>
+      <div class="phone hero-phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="pv-hero hp-shop">
+            <div class="phone-status"><span>9:41</span><span>5G</span></div>
+            <span class="pv-demo-tag">E-commerce Demo</span>
+            <p class="pv-name">உங்க சொந்த Store</p>
+            <p class="pv-tag">பொருள் பாருங்க, WhatsApp-ல order பண்ணுங்க</p>
+          </div>
+          <div class="pv-body">
+            <div class="hp-products">
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#0F766E,#042F2E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><b>உங்க Product</b><span>Price இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#7C3AED,#2E123B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 12 3 4 7v10l8 4 8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg></div><b>Offer Product</b><span>Offer இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#B45309,#451A03)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>New Arrival</b><span>Details இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#BE185D,#500724)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div><b>Best Seller</b><span>உங்க rate இங்க</span></div>
+            </div>
+            <div class="hp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>Cart · Order பண்ணுங்க</div>
+            <a class="pv-wa wa-link" data-msg="Hello DrovGrow, enakku e-commerce website / app demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">WhatsApp-ல order கேளுங்க</a>
+            <p class="pv-by">STORE BY DROVGROW · DEMO</p>
+          </div>
+        </div>
+      </div>
+     </div>
+    </div>
   </div>
 
-  <!-- STUDENT -->
-  <main id="studentView">
-    <section class="hero">
-      <div class="hi" id="greetHi">Assalamu alaikum,</div>
-      <div class="name" id="greetName">Student</div>
-      <div class="date" id="todayDate"></div>
-      <div class="namerow">
-        <input id="nameInput" type="text" autocomplete="name" placeholder="உங்க பேர் / Your name">
-        <button class="btn" id="saveName" type="button" data-i18n="save">Save</button>
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Services</p>
+        <h2>Customer உங்களைக் கண்டுபிடிக்க, நம்ப, book பண்ண — மூணும் ஒரே இடத்துல</h2>
+        <p class="sec-sub">பெரிய agency மாதிரி சிக்கல் இல்ல. Local business-க்கு உண்மையா வேலை செய்றது மட்டும், தெளிவான விலையில.</p>
       </div>
-    </section>
-
-    <div class="sumgrid">
-      <div class="sum a"><div class="v" id="sumThad">0/6</div><div class="l" data-i18n="todayThad">இன்றைய Thadabbur</div></div>
-      <div class="sum b"><div class="v" id="sumPrayer">0/5</div><div class="l" data-i18n="todayPrayer">இன்றைய Salaah</div></div>
-      <div class="sum c"><div class="v" id="sumStreak">0</div><div class="l" data-i18n="streak">Streak நாட்கள் 🔥</div></div>
+      <div class="grid grid-3">
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+          <h3>E-commerce Website &amp; App</h3>
+          <p>உங்க சொந்த பொருளை விக்கிறீங்களா? Product, price, offer போட்டு online store ready பண்றோம் — website-ஆவும், app மாதிரியும், உங்களுக்கேத்த மாதிரி customize பண்ணி. Order enquiry நேரடியா WhatsApp-க்கு வரும்.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Fast Mobile Website</h3>
+          <p>Phone-ல மின்னல் வேகத்துல திறக்கும் 1-page website. Service, price, photo, timing — customer கேக்கிற எல்லாம் ஒரே page-ல.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></div>
+          <h3>Google Business Setup</h3>
+          <p>Google Maps-ல உங்க கடை சரியா தெரிய, photo, timing, service எல்லாம் ஒழுங்கு பண்ணுவோம். பக்கத்துல தேடுறவங்க உங்களைக் கண்டுபிடிக்க easy ஆகும்.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
+          <h3>WhatsApp Booking</h3>
+          <p>One tap — appointment message நேரடியா உங்க WhatsApp-க்கு. Call எடுக்க முடியாத நேரத்துலயும் booking தொலையாது.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div>
+          <h3>Google Review QR</h3>
+          <p>Counter-ல வைக்கிற QR stand. சந்தோஷமான customer scan பண்ணி review போடுவாங்க — நம்பிக்கை தானா வளரும்.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
+          <h3>Digital Menu / Catalog</h3>
+          <p>Price list, treatment menu, offer — WhatsApp-ல அனுப்புற மாதிரி neat catalog. Rate மாறினா update easy.</p>
+        </div>
+        <div class="card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></div>
+          <h3>Instagram Setup</h3>
+          <p>Business profile, bio, highlight, முதல் post design — salon, restaurant, boutique-க்கு ready-ஆ ஆரம்பிக்கலாம்.</p>
+        </div>
+      </div>
+      <div style="margin-top:34px">
+        <p style="font-weight:700;margin-bottom:14px">யாருக்கு இது சரி?</p>
+        <div class="who">
+          <span class="chip"><b>Dental</b> clinic</span>
+          <span class="chip"><b>Skin / Physio</b> clinic</span>
+          <span class="chip"><b>Unisex salon</b> &amp; spa</span>
+          <span class="chip"><b>Restaurant</b> &amp; cafe</span>
+          <span class="chip"><b>Gym</b> &amp; fitness</span>
+          <span class="chip"><b>Boutique</b> &amp; local shops</span>
+          <span class="chip"><b>E-commerce</b> sellers</span>
+        </div>
+      </div>
     </div>
-    <div class="card" style="padding:13px 16px">
-      <b data-i18n="monthProgress">இந்த மாத progress</b> <span class="scorechip" id="monthPct">0%</span>
-      <div class="progress"><i id="monthBar"></i></div>
-      <div class="proglabel" id="monthLabel"></div>
+  </section>
+
+  <!-- AI SOLUTIONS -->
+  <section id="ai-solutions" class="ai">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">AI Solutions</p>
+        <h2>AI வேலை செய்யும், முடிவு உங்க கையில தான்</h2>
+        <p class="sec-sub">தினமும் திரும்பத் திரும்ப வர்ற சின்ன வேலைகளை AI சுலபமாக்கும். Customer-க்கு போற எந்த message-ம் உங்க approval இல்லாம போகாது — நேர்மையான setup, பொய் guarantee இல்ல.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="ai-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></div>
+          <h3>WhatsApp Auto-Reply &amp; FAQ</h3>
+          <p>Timing, price, location, appointment — அடிக்கடி கேக்கிற கேள்விகளுக்கு உடனே பதில். நீங்க busy-ஆ இருந்தாலும் customer காத்திருக்க மாட்டாங்க.</p>
+          <span class="ai-tag">24×7 first reply</span>
+        </div>
+        <div class="ai-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div>
+          <h3>AI Review Reply Draft</h3>
+          <p>Google review வந்ததும் நன்றி சொல்ற பதில் draft ready. நீங்க பாத்து okay சொன்னா மட்டும் post ஆகும் — fake review கிடையாது.</p>
+          <span class="ai-tag">உங்க approval முதல்ல</span>
+        </div>
+        <div class="ai-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16M4 12h16M4 19h10"/></svg></div>
+          <h3>AI Menu / Catalog</h3>
+          <p>Price list-ஐ neat digital catalog-ஆ மாத்தி, rate மாறும் போது சீக்கிரம் update பண்ணலாம். WhatsApp-ல அனுப்ப ready.</p>
+          <span class="ai-tag">Rate update easy</span>
+        </div>
+        <div class="ai-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+          <h3>Appointment Reminder</h3>
+          <p>Appointment-க்கு முன்னாடி WhatsApp reminder draft — customer மறக்க மாட்டாங்க, no-show குறைய வாய்ப்பு இருக்கு. Guarantee சொல்ல மாட்டோம், உண்மையா சொல்றோம்.</p>
+          <span class="ai-tag">No-show குறைக்க உதவும்</span>
+        </div>
+        <div class="ai-card">
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 15c3-2 5 1 8-1s5 1 8-1V5c-3 2-5-1-8 1S7 5 4 7"/></svg></div>
+          <h3>Lead Follow-Up Tracker</h3>
+          <p>யார் enquiry பண்ணினாங்க, யாருக்கு follow-up பாக்கி — ஒரே sheet-ல தெளிவா. எந்த customer-ம் தொலைய மாட்டாங்க.</p>
+          <span class="ai-tag">Enquiry தொலையாது</span>
+        </div>
+      </div>
+      <p class="ai-note"><b>நேர்மையான வாக்கு:</b> AI setup பண்ணுவோம், ஆனா ranking, sales, booking guarantee கொடுக்க மாட்டோம். எந்த AI message-ம் உங்க பார்வை/approval இல்லாம customer-க்கு போகாத மாதிரி தான் setup பண்ணுவோம். AI Solutions package-ஓட சேர்த்தோ, தனியாவோ கேளுங்க — விலை முன்னாடியே தெளிவா சொல்வோம்.</p>
+      <div style="margin-top:24px">
+        <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, AI Solutions (WhatsApp auto-reply, review reply, reminder) pathi details venum." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20AI%20Solutions%20pathi%20details%20venum." target="_blank" rel="noopener">AI Solutions கேளுங்க</a>
+      </div>
     </div>
+  </section>
 
-    <section class="card">
-      <h2><span data-i18n="dailyThad">Daily Thadabbur</span><span class="scorechip" id="thadChip">0/6</span></h2>
-      <p class="sub" data-i18n="tickHint">செய்தா green ✓, செய்யலைனா red ✗ தொடுங்க</p>
-      <div id="thadList"></div>
-    </section>
 
-    <section class="card">
-      <h2><span data-i18n="prayerLogs">Prayer Logs — Salaah</span><span class="scorechip" id="prayerChip">0/5</span></h2>
-      <p class="sub" data-i18n="prayerHint">தொழுதா green ✓, தவறினா red ✗</p>
-      <div id="prayerList"></div>
-    </section>
+  <!-- MODELS SHOWCASE -->
+  <section id="models" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Ready Models · Showcase</p>
+        <h2>முதல்ல model பாருங்க. பிடிச்சா, உங்க business-க்கு customize பண்றோம்.</h2>
+        <p class="sec-sub">சும்மா பேச்சு இல்ல — ready-ஆ இருக்கிற 7 model concept-ல உங்களுக்கு சரியானதை தேர்ந்தெடுங்க. அதுல உங்க பேர், photo, price, timing வச்சா அது உங்க சொந்த website. <strong>See it first, then decide.</strong></p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card model-card">
+          <span class="model-tag">Model 01 · E-commerce</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg></div>
+          <h3>E-commerce Store Model</h3>
+          <p>சொந்த பொருள் விக்கிறவங்களுக்கு — product photo, price, offer neat-ஆ காட்டி, customer WhatsApp-ல order கேக்கலாம். Website-ஆவும் app மாதிரியும் customize பண்ணலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Product list + price + offer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cart / order enquiry on WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>உங்க colour, பேர், logo-வோட customize</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, E-commerce model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 02 · Clinic & Salon</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><rect x="4" y="4" width="16" height="16" rx="4"/></svg></div>
+          <h3>Clinic & Salon Model</h3>
+          <p>Dental, skin, physio clinic-க்கும் salon/spa-க்கும். Treatment/service பாத்து patient/customer நேரடியா appointment கேக்கலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Treatment / service + price list</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Doctor / stylist profile, timing</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp appointment + Review QR</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Clinic / Salon model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 03 · Restaurant</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v8M8 3v8M6 11v10M6 11H4m2 0h2"/><path d="M17 3c-2 2-2 6 0 8v10M17 3v18"/></svg></div>
+          <h3>Restaurant & Cafe Model</h3>
+          <p>Menu பாக்க, offer தெரிஞ்சுக்க, table/order enquiry WhatsApp-ல அனுப்ப — சின்ன restaurant-க்கும் premium look.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Digital menu + price, offer section</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Table booking / order enquiry</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Location, timing, Google Maps</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Restaurant model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 04 · Grocery & Shop</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>Grocery & Local Shop Model</h3>
+          <p>கடை பொருள், இன்னைக்கு rate, offer — customer வீட்டுல இருந்தே WhatsApp-ல order enquiry அனுப்பலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Product / price list, daily offer</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp order enquiry</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Delivery area + timing தெளிவா</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Grocery / Shop model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 05 · Cab & Travel</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16 6.5 8h11L19 16M4 16h16v4h-2.5M4 20h2.5"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/><path d="M9.1 18h5.8"/></svg></div>
+          <h3>Cab & Travel Model</h3>
+          <p>Airport trip, outstation, monthly package — rate பாத்து customer உடனே WhatsApp-ல booking கேக்கலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Airport / outstation package rates</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Vehicle type + trip details</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp booking enquiry</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Cab / Travel model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 06 · Real Estate</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg></div>
+          <h3>Real Estate Model</h3>
+          <p>வீடு/plot photo, price, area details neat-ஆ காட்டி, serious enquiry மட்டும் WhatsApp-க்கு வர வைக்கலாம்.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Property photo + price + area</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rent / sale listing sections</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp enquiry, site visit request</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, Real Estate model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div><div class="card model-card">
+          <span class="model-tag">Model 07 · School & Tuition</span>
+          <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v6"/></svg></div>
+          <h3>School & Tuition Model</h3>
+          <p>Admission enquiry, class/fees details, timing — parent-க்கு தேவையானது எல்லாம் ஒரே page-ல தெளிவா.</p>
+          <ul class="model-list"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Class / course + fees details</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Admission enquiry on WhatsApp</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Timing, location, teacher profile</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="Hello DrovGrow, School / Tuition model demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த model காட்டுங்க</a>
+        </div>
+      </div>
 
-    <section class="card">
-      <h2 data-i18n="history">History — இந்த மாதம்</h2>
-      <p class="sub" data-i18n="historyHint">Green = நல்ல நாள், Yellow = பாதி, Red = குறைவு</p>
-      <div class="cal" id="calendar"></div>
-      <div id="historyList" style="margin-top:10px"></div>
-    </section>
-
-    <section class="card">
-      <h2>📢 <span data-i18n="announcements">Announcements</span></h2>
-      <div id="annList"></div>
-    </section>
-  </main>
-
-  <!-- ADMIN -->
-  <main id="adminView" class="hidden">
-    <section class="hero">
-      <div class="hi">Assalamu alaikum,</div>
-      <div class="name" data-i18n="teacher">Teacher / Admin</div>
-      <div class="date" id="adminDate"></div>
-    </section>
-    <div class="sumgrid">
-      <div class="sum a"><div class="v" id="admStudents">0</div><div class="l" data-i18n="students">Students</div></div>
-      <div class="sum b"><div class="v" id="admToday">0%</div><div class="l" data-i18n="todayAvg">இன்று average</div></div>
-      <div class="sum c"><div class="v" id="admMonth">0%</div><div class="l" data-i18n="monthAvg">மாத average</div></div>
+      <div class="customize">
+        <p class="sec-kicker">Customize · உங்களுக்கேத்த மாதிரி</p>
+        <h3>Model அப்படியே copy இல்ல — உங்க business மாதிரி மாத்துவோம்</h3>
+        <p>நீங்க கொடுக்க வேண்டியது சின்ன details மட்டும் தான். மீதி எல்லாம் நாங்க ready பண்ணி, preview காட்டி, நீங்க okay சொன்ன பிறகு தான் launch.</p>
+        <div class="customize-grid">
+          <div class="customize-item"><b>1 · Model தேர்ந்தெடுங்க</b><span>E-commerce, clinic, salon, restaurant, கடை, cab, real estate, school — உங்க வேலைக்கு சரியான model.</span></div>
+          <div class="customize-item"><b>2 · Details அனுப்புங்க</b><span>Business பேர், service/price, timing, உங்க சொந்த photo, WhatsApp number, area.</span></div>
+          <div class="customize-item"><b>3 · Colour &amp; theme</b><span>உங்க brand colour, logo இருந்தா அதுக்கேத்த theme. இல்லன்னா premium colour நாங்க suggest பண்றோம்.</span></div>
+          <div class="customize-item"><b>4 · Preview பாருங்க</b><span>Launch-க்கு முன்னாடி முழு website-ஐயும் phone-ல பாருங்க. மாத்த வேண்டியதை சொல்லுங்க.</span></div>
+          <div class="customize-item"><b>5 · Google + WhatsApp</b><span>Google Maps/location, Review QR, one-tap WhatsApp booking — package படி setup.</span></div>
+          <div class="customize-item"><b>6 · உங்க domain-ல launch</b><span>Pro/Premium-ல உங்க சொந்த .IN domain. Website உங்களுக்கு சொந்தம், நம்பிக்கையோட share பண்ணலாம்.</span></div>
+        </div>
+        <p class="trust-note"><b>நம்பிக்கைக்காக தெளிவா சொல்றோம்:</b> இது ready model showcase — fake customer, fake review, fake rating எதுவும் இல்ல. Ranking/sales guarantee கொடுக்க மாட்டோம். Demo பாத்து, விலை தெரிஞ்சு, preview okay பண்ணின பிறகு தான் launch. <strong>No fake claims. Demo first, price upfront, launch only after your approval.</strong></p>
+        <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, enakku sariyaana model demo kaattunga. Business type: , Area: " href="https://wa.me/917806885510" target="_blank" rel="noopener">எனக்கு சரியான model காட்டுங்க</a>
+          <a class="btn btn-ghost" href="#packages">Packages &amp; விலை பாருங்க</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <section class="card">
-      <h2 data-i18n="allStudents">All Students — இன்றைய நிலை</h2>
-      <p class="sub" data-i18n="tapStudent">Student-ஐ தொட்டா full detail வரும்</p>
-      <div id="studentList"></div>
-      <div id="studentDetail"></div>
-      <p class="note" data-i18n="demoNote">Demo note: இது ஒரே phone/browser-ல save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) தேவை — அடுத்த step.</p>
-    </section>
 
-    <section class="card">
-      <h2>📢 <span data-i18n="addAnn">Add Announcement</span></h2>
-      <input class="field" id="annTitle" type="text" placeholder="Title / தலைப்பு">
-      <textarea class="field" id="annBody" placeholder="Message / செய்தி"></textarea>
-      <button class="btn maroon" id="addAnnBtn" type="button" style="margin-top:12px;width:100%" data-i18n="publishAnn">Publish Announcement</button>
-      <div id="annListAdmin"></div>
-    </section>
-  </main>
+  <!-- LIVE PHONE DEMO -->
+  <section id="demo" class="demo-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Live Demo · நீங்களே தொட்டு பாருங்க</p>
+        <h2>உங்க பேரை போடுங்க — உங்க website phone-ல எப்படி தெரியும்னு உடனே பாருங்க</h2>
+        <p class="sec-sub">Business பேர், phone number, business type போடுங்க — இல்லன்னா Random example button தொடுங்க, colour-ம் மாத்தி பாருங்க. Type பண்ண பண்ண பக்கத்துல இருக்கிற phone preview அப்படியே மாறும். <strong>இது demo preview தான்</strong> — உண்மையான website-ல உங்க photo, price, timing எல்லாம் சேரும்.</p>
+      </div>
+      <div class="demo-grid">
+        <div class="demo-form">
+          <button type="button" class="demo-random" id="demo-random">🎲 Random example காட்டுங்க — ஒரு touch போதும்</button>
+          <label for="demo-name">1 · Business பேர்</label>
+          <input id="demo-name" type="text" maxlength="42" placeholder="உதா: Apex Clinic" autocomplete="organization">
+          <label for="demo-phone">2 · WhatsApp phone number</label>
+          <input id="demo-phone" type="tel" inputmode="tel" maxlength="15" placeholder="உதா: 98765 43210" autocomplete="tel">
+          <label for="demo-type">3 · Business type</label>
+          <select id="demo-type">
+            <option value="ecommerce">E-commerce Store</option>
+            <option value="clinic">Clinic / Salon</option>
+            <option value="restaurant">Restaurant / Cafe</option>
+            <option value="grocery">Grocery / Local Shop</option>
+            <option value="cab">Cab / Travel</option>
+            <option value="realestate">Real Estate</option>
+            <option value="school">School / Tuition</option>
+          </select>
+          <label id="demo-colour-label">4 · Colour theme — தொட்டு மாத்துங்க</label>
+          <div class="swatches" role="group" aria-labelledby="demo-colour-label">
+            <button type="button" class="swatch swatch-auto" data-colour="auto" aria-pressed="true" title="Auto colour" aria-label="Auto colour">AUTO</button>
+            <button type="button" class="swatch" data-colour="violet" aria-pressed="false" title="Violet" aria-label="Violet colour" style="background:linear-gradient(145deg,#7C3AED,#2E123B)"></button>
+            <button type="button" class="swatch" data-colour="teal" aria-pressed="false" title="Teal" aria-label="Teal colour" style="background:linear-gradient(145deg,#0F766E,#042F2E)"></button>
+            <button type="button" class="swatch" data-colour="amber" aria-pressed="false" title="Amber" aria-label="Amber colour" style="background:linear-gradient(145deg,#B45309,#451A03)"></button>
+            <button type="button" class="swatch" data-colour="pink" aria-pressed="false" title="Pink" aria-label="Pink colour" style="background:linear-gradient(145deg,#BE185D,#500724)"></button>
+            <button type="button" class="swatch" data-colour="blue" aria-pressed="false" title="Blue" aria-label="Blue colour" style="background:linear-gradient(145deg,#1D4ED8,#172554)"></button>
+            <button type="button" class="swatch" data-colour="green" aria-pressed="false" title="Green" aria-label="Green colour" style="background:linear-gradient(145deg,#15803D,#052E16)"></button>
+          </div>
+          <p class="demo-hint">எதுவும் save ஆகாது, எங்கயும் அனுப்பப்படாது — preview உங்க phone-ல மட்டும் தான் மாறும். பிடிச்சிருந்தா கீழ button-ல WhatsApp-ல சொல்லுங்க, இதே மாதிரி உங்களுக்கு ready பண்றோம்.</p>
+          <a class="btn btn-wa" id="demo-send" href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த மாதிரி எனக்கும் வேணும்</a>
+        </div>
+        <div class="phone-stage" aria-label="Phone preview of your demo website">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-notch"></div>
+              <div class="pv-hero" id="pv-hero">
+                <div class="phone-status"><span>9:41</span><span>5G ▂▄▆</span></div>
+                <span class="pv-demo-tag">Demo Preview</span>
+                <p class="pv-name" id="pv-name">உங்க Business பேர்</p>
+                <p class="pv-tag" id="pv-tag">Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க</p>
+              </div>
+              <div class="pv-body">
+                <div class="pv-card"><b id="pv-services-title">Services</b><ul class="pv-services" id="pv-services"></ul></div>
+                <div class="pv-card"><b>Details</b><div class="pv-meta"><span id="pv-type-line">Clinic / Salon</span><span>🕘 Timing: உங்க நேரம் இங்க வரும்</span><span>📍 Location: Google Maps link இங்க வரும்</span></div></div>
+                <a class="pv-wa" id="pv-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span id="pv-wa-text">WhatsApp-ல book பண்ணுங்க</span></a>
+                <p class="pv-by">WEBSITE BY DROVGROW · DEMO</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <footer>THADABBUR TRACKER • Demo • <span data-i18n="footerNote">Data இந்த device-ல மட்டும் save ஆகும்</span></footer>
-</div>
-<div class="toast" id="toast"></div>
+  <!-- PACKAGES -->
+  <section id="packages">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Packages</p>
+        <h2>தெளிவான விலை. மறைஞ்ச செலவு இல்ல.</h2>
+        <p class="sec-sub">One-time payment. மாசா மாசம் கட்டணம் கிடையாது — அடுத்த வருஷம் domain renew மட்டும், அதுவும் Pro/Premium-ல.</p>
+      </div>
+      <div class="grid grid-3">
+        <div class="card pack">
+          <p class="pack-name">Starter Growth</p>
+          <p class="pack-price">₹8,000 <small>one-time</small></p>
+          <p class="pack-for">முதல் website ஆரம்பிக்கிறவங்களுக்கு</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1-page mobile-first website</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1-click WhatsApp appointment button</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Service / treatment showcase</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Google Maps embed</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Free fast cloud hosting</li>
+          </ul>
+          <a class="btn btn-plum wa-link" data-msg="Hello DrovGrow, Starter Growth Pack (₹8,000) pathi details venum." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20Starter%20Growth%20Pack%20(%E2%82%B98%2C000)%20pathi%20details%20venum." target="_blank" rel="noopener">Starter கேளுங்க</a>
+        </div>
+        <div class="card pack pop">
+          <span class="pop-tag">Most Popular</span>
+          <p class="pack-name">Pro Clinic &amp; Salon</p>
+          <p class="pack-price">₹12,500 <small>one-time</small></p>
+          <p class="pack-for">பெரும்பாலான clinic &amp; salon எடுக்கிறது இதுதான்</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Starter-ல உள்ள எல்லாம்</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>உங்க சொந்த .IN domain (1 வருஷம்)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Google Business Profile SEO setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Google Review QR stand</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Gallery &amp; doctor / stylist profile</li>
+          </ul>
+          <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, Pro Clinic & Salon Pack (₹12,500) pathi details venum. Demo kaattunga." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20Pro%20Clinic%20%26%20Salon%20Pack%20(%E2%82%B912%2C500)%20pathi%20details%20venum.%20Demo%20kaattunga." target="_blank" rel="noopener">Pro demo கேளுங்க</a>
+        </div>
+        <div class="card pack">
+          <p class="pack-name">Premium Brand</p>
+          <p class="pack-price">₹15,000 <small>one-time</small></p>
+          <p class="pack-for">முழு brand setup வேணும்னா</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pro-ல உள்ள எல்லாம்</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>WhatsApp Business auto-reply setup</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Digital price menu / treatment catalog</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>3 மாச priority updates &amp; Maps support</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ad campaign-ready landing page</li>
+          </ul>
+          <a class="btn btn-plum wa-link" data-msg="Hello DrovGrow, Premium Brand Pack (₹15,000) pathi details venum." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20Premium%20Brand%20Pack%20(%E2%82%B915%2C000)%20pathi%20details%20venum." target="_blank" rel="noopener">Premium கேளுங்க</a>
+        </div>
+      </div>
+      <p class="pack-note">முதல்ல demo பாருங்க — பிடிச்சாத்தான் பணம். Monthly care plan வேணும்னா WhatsApp-ல கேளுங்க.</p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">Process</p>
+        <h2>48–72 மணி நேரத்துல launch — இப்படித்தான்</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="step-num">1</span><div><h3>Demo பாருங்க</h3><p>உங்க கடை பேர்லயே சின்ன demo website தயார் பண்ணிக் காட்டுவோம். 2 நிமிஷம் பாத்தா போதும்.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><h3>Package தேர்ந்தெடுங்க</h3><p>Starter, Pro இல்ல Premium. விலை முன்னாடியே தெளிவு, பின்னாடி surprise இல்ல.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><h3>நாங்க build பண்றோம்</h3><p>Website, Google setup, WhatsApp button, QR — எல்லாம் நாங்க பாத்துக்கிறோம். நீங்க photo &amp; price மட்டும் கொடுங்க.</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><h3>Launch &amp; booking</h3><p>உங்க domain-ல live. Google-ல இருந்து WhatsApp booking வர ஆரம்பிக்கும்.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">FAQ</p>
+        <h2>அடிக்கடி கேக்கிற கேள்விகள்</h2>
+      </div>
+      <details>
+        <summary>எவ்வளவு நாள்ல website ready ஆகும்?</summary>
+        <p>Photo, price list கிடைச்சதும் 48–72 மணி நேரத்துல launch பண்ணிடலாம். Domain இருக்கிற package-ல domain setup நேரம் கொஞ்சம் சேரலாம்.</p>
+      </details>
+      <details>
+        <summary>மாசா மாசம் கட்டணம் இருக்கா?</summary>
+        <p>இல்ல. Package one-time தான். Pro/Premium-ல அடுத்த வருஷம் domain renew மட்டும். Monthly care plan வேணும்னா அது தனி, கட்டாயம் இல்ல.</p>
+      </details>
+      <details>
+        <summary>Google-ல முதல் இடத்துக்கு guarantee இருக்கா?</summary>
+        <p>Ranking guarantee யாராலயும் நேர்மையா கொடுக்க முடியாது. நாங்க பண்றது: Google profile சரியா setup, photo/timing/service ஒழுங்கு, review வர வழி — பக்கத்துல தேடுறவங்க உங்களைக் கண்டுபிடிக்க easy ஆகும்.</p>
+      </details>
+      <details>
+        <summary>எனக்கு computer தெரியாது, நான் எப்படி manage பண்றது?</summary>
+        <p>நீங்க எதுவும் manage பண்ண வேண்டாம். Booking உங்க WhatsApp-க்கு வரும், அவ்வளவுதான். Price/photo மாத்தணும்னா எங்களுக்கு WhatsApp பண்ணுங்க.</p>
+      </details>
+      <details>
+        <summary>Payment எப்படி?</summary>
+        <p>வேலை ஆரம்பிக்க முன்பணம், launch ஆனதும் மீதி. Demo பாத்து பிடிச்சாத்தான் ஆரம்பிப்போம்.</p>
+      </details>
+      <details>
+        <summary>AI Solutions தனியா எடுக்கலாமா?</summary>
+        <p>எடுக்கலாம். WhatsApp auto-reply/FAQ, review reply draft, appointment reminder, lead tracker — package-ஓட சேர்த்தோ தனியாவோ setup பண்ணலாம். Customer-க்கு போற message உங்க approval இல்லாம போகாது, sales/ranking guarantee கிடையாது.</p>
+      </details>
+      <details>
+        <summary>எந்த area-ல வேலை செய்றீங்க?</summary>
+        <p>Madhavaram, Perambur, Anna Nagar முதல்ல. Chennai மத்த area-னாலும் WhatsApp-ல கேளுங்க, முடிஞ்சா பண்ணித் தர்றோம்.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>உங்க கடைக்கே demo பாக்கலாமா?</h2>
+        <p>WhatsApp-ல உங்க business பேரும் area-வும் அனுப்புங்க. Demo ready பண்ணி link அனுப்புறோம் — பிடிச்சா மட்டும் அடுத்த step.</p>
+        <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, en business-ku demo website venum. Business name: , Area: " href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum.%20Business%20name%3A%20%2C%20Area%3A%20" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+          WhatsApp-ல demo கேளுங்க
+        </a>
+        <p class="areas">MADHAVARAM · PERAMBUR · ANNA NAGAR · CHENNAI</p>
+        <p class="areas"><a href="https://wa.me/917806885510" target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a> · <a href="mailto:drovgo@gmail.com">drovgo@gmail.com</a> · <a href="https://drovgo.in" target="_blank" rel="noopener">drovgo.in</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <strong style="color:var(--ink)">DrovGrow</strong> — AI-Powered Website &amp; Growth Agency<br>
+      Madhavaram, Chennai<br>
+      <a href="https://wa.me/917806885510" target="_blank" rel="noopener">+91 78068 85510</a> · <a href="mailto:drovgo@gmail.com">drovgo@gmail.com</a> · <a href="https://drovgo.in" target="_blank" rel="noopener">drovgo.in</a>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#models">Models</a>
+      <a href="#packages">Packages</a>
+      <a href="#faq">FAQ</a>
+      <a class="wa-link" data-msg="Hello DrovGrow, details venum." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20details%20venum." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="sticky-wa wa-link" data-msg="Hello DrovGrow, en business-ku demo website venum." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+  Demo கேளுங்க
+</a>
 
 <script>
-"use strict";
-/* ---------- Data ---------- */
-var THAD_TA=[
- "காலை 10 மணிக்கு சிந்தித்தேன்",
- "மதியம் 2 மணிக்கு சிந்தித்தேன்",
- "மாலை 6:00 மணிக்கு சிந்தித்தேன்",
- "பொய் புறம் அவதூறு பேசவில்லை",
- "நன்மை செய்தேன் நன்றி செலுத்தினேன்",
- "தீமை செய்தேன் பரிகாரம் செய்தேன்"
-];
-var THAD_EN=[
- "I reflected at 10:00 in the morning",
- "I reflected at 2:00 in the afternoon",
- "I reflected at 6:00 in the evening",
- "I did not lie, backbite or slander",
- "I did good and gave thanks",
- "I did wrong and made amends"
-];
-var THAD_SUB=["10:00 AM","2:00 PM","6:00 PM","Speech","Good deeds","Repentance"];
-var PRAYERS=[
- {en:"Fajr",ta:"Fajr — ஃபஜ்ர்"},
- {en:"Zuhar",ta:"Zuhar — ளுஹர்"},
- {en:"Asar",ta:"Asar — அஸர்"},
- {en:"Magrib",ta:"Magrib — மஃக்ரிப்"},
- {en:"Isha",ta:"Isha — இஷா"}
-];
-var I18N={
- ta:{student:"Student",studentSub:"மாணவர் view",admin:"Admin / Teacher",adminSub:"Teacher view",save:"Save",
-  todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
-  dailyThad:"Daily Thadabbur",tickHint:"செய்தா green ✓, செய்யலைனா red ✗ தொடுங்க",
-  prayerLogs:"Prayer Logs — Salaah",prayerHint:"தொழுதா green ✓, தவறினா red ✗",
-  history:"History — இந்த மாதம்",historyHint:"Green = நல்ல day, Yellow = பாதி, Red = குறைவு",
-  announcements:"Announcements",teacher:"Teacher / Admin",students:"Students",todayAvg:"இன்று average",monthAvg:"மாத average",
-  allStudents:"All Students — இன்றைய நிலை",tapStudent:"Student-ஐ தொட்டா full detail வரும்",
-  demoNote:"Demo note: இது ஒரே phone/browser-ல save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) தேவை — அடுத்த step.",
-  addAnn:"Add Announcement",publishAnn:"Publish Announcement",footerNote:"Data இந்த device-ல மட்டும் save ஆகும்",
-  tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
-  annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
-  monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"},
- en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
-  todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
-  dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
-  prayerLogs:"Prayer Logs — Salaah",prayerHint:"தொழுதா green ✓, miss ஆனா red ✗",
-  history:"History — இந்த மாதம்",historyHint:"Green = நல்ல day, Yellow = பாதி, Red = low",
-  announcements:"Announcements",teacher:"Teacher / Admin",students:"Students",todayAvg:"இன்று average",monthAvg:"மாத average",
-  allStudents:"All Students — இன்றைய நிலை",tapStudent:"Student-ஐ tap பண்ணினா full detail வரும்",
-  demoNote:"Demo note: data இந்த phone/browser-ல மட்டும் save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) next step.",
-  addAnn:"Add Announcement",publishAnn:"Publish Announcement",footerNote:"Data இந்த device-ல மட்டும் save ஆகும்",
-  tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
-  annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
-  monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"}
-};
-var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
-var SEED_ANN=[
- {title:"Todays revision",body:"இன்னைக்கு revision முடிச்சிட்டு Thadabbur tick பண்ணுங்க.",when:"Admin • Demo"},
- {title:"Announcement with Image",body:"Class photo / notice இங்க வரும். Parents-ம் பாக்கலாம்.",when:"Admin • Demo"},
- {title:"Daily Thadabbur reminder",body:"காலை 10, மதியம் 2, மாலை 6 — மூணு நேரமும் சிந்திங்க.",when:"Admin • Demo"}
-];
-
-/* ---------- Storage ---------- */
-var KEY="thadabbur_tracker_v1";
-var store={students:{},announcements:[],currentName:"",lang:"ta"};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
-function lang(){return store.lang==="en"?"en":"ta";}
-function t(k){return I18N[lang()][k];}
-
-/* ---------- Dates ---------- */
-function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
-function todayStr(){return dstr(new Date());}
-function addDays(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return dstr(d);}
-function fmtDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
-function monthPrefix(){return todayStr().slice(0,7);}
-
-/* ---------- Seed demo data (deterministic, not stored) ---------- */
-function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}return Math.abs(h);}
-function seedDay(name,date){
-  var thad=[],prayer=[],i,r;
-  for(i=0;i<6;i++){r=hashCode(name+date+"t"+i)%10;thad.push(r<7?true:(r<9?false:null));}
-  for(i=0;i<5;i++){r=hashCode(name+date+"p"+i)%10;prayer.push(r<8?true:(r<9?false:null));}
-  return{thad:thad,prayer:prayer};
-}
-function seedStudent(name){
-  var days={},now=new Date(),y=now.getFullYear(),m=now.getMonth();
-  for(var d=1;d<=now.getDate();d++){var s=dstr(new Date(y,m,d));days[s]=seedDay(name,s);}
-  // a few previous-month days for streak/history depth
-  for(var k=1;k<=7;k++){var s2=addDays(dstr(new Date(y,m,1)),-k);days[s2]=seedDay(name,s2);}
-  return{days:days,demo:true};
-}
-
-/* ---------- Student data access ---------- */
-function ensureStudent(name){
-  if(!store.students[name])store.students[name]={days:{}};
-  return store.students[name];
-}
-function dayOf(student,date){
-  var d=student.days[date];
-  if(!d)return{thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
-  return d;
-}
-function countTicks(arr){return arr.filter(function(x){return x===true;}).length;}
-function monthStats(student){
-  var pre=monthPrefix(),ticks=0,possible=0;
-  Object.keys(student.days).forEach(function(date){
-    if(date.slice(0,7)!==pre)return;
-    var d=student.days[date];
-    ticks+=countTicks(d.thad)+countTicks(d.prayer);
-    possible+=11;
+  // DrovGrow/DrovGo business WhatsApp: +91 78068 85510 (Mohamed confirmed 21 Dec 2026).
+  var WHATSAPP_NUMBER = "917806885510";
+  document.querySelectorAll(".wa-link").forEach(function (a) {
+    var msg = a.getAttribute("data-msg") || "Hello DrovGrow, details venum.";
+    a.href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
   });
-  // possible = recorded days this month x 11 (demo-friendly for new students)
-  if(possible===0)possible=11;
-  return{ticks:ticks,possible:possible,pct:possible?Math.round(ticks/possible*100):0};
-}
-function streakOf(student){
-  var streak=0,date=todayStr();
-  // today counts only if already strong; otherwise streak runs through yesterday
-  var td=dayOf(student,date);
-  if(countTicks(td.thad)>=5)streak++;
-  date=addDays(date,-1);
-  while(true){
-    var d=student.days[date];
-    if(!d||countTicks(d.thad)<5)break;
-    streak++;date=addDays(date,-1);
-    if(streak>366)break;
+  // Live phone demo preview (nothing saved or sent; random example + colour themes)
+  var DEMO_TYPES = {
+    ecommerce:{label:"E-commerce Store",tag:"பொருள் பாருங்க, WhatsApp-ல order பண்ணுங்க",title:"Products & Offers",services:["Product + price list","Offer & new arrival","Cart / order enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல order கேளுங்க"},
+    clinic:{label:"Clinic / Salon",tag:"Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க",title:"Treatments / Services",services:["Consultation / Haircut","Treatment & price list","Timing + doctor / stylist profile"],c1:"#7C3AED",c2:"#2E123B",cta:"WhatsApp-ல book பண்ணுங்க"},
+    restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B45309",c2:"#451A03",cta:"WhatsApp-ல order பண்ணுங்க"},
+    grocery:{label:"Grocery / Local Shop",tag:"வீட்டுல இருந்தே WhatsApp-ல order enquiry",title:"Products & Offers",services:["Daily rate / price list","Today offers","Delivery area & timing"],c1:"#15803D",c2:"#052E16",cta:"WhatsApp-ல order கேளுங்க"},
+    cab:{label:"Cab / Travel",tag:"Airport, outstation — WhatsApp-ல booking",title:"Trip Packages",services:["Airport package rates","Outstation / monthly package","Vehicle types"],c1:"#1D4ED8",c2:"#172554",cta:"WhatsApp-ல cab book பண்ணுங்க"},
+    realestate:{label:"Real Estate",tag:"வீடு / plot details பாருங்க, site visit book பண்ணுங்க",title:"Listings",services:["House / plot photo + price","Rent & sale listings","Site visit request"],c1:"#BE185D",c2:"#500724",cta:"WhatsApp-ல enquiry பண்ணுங்க"},
+    school:{label:"School / Tuition",tag:"Admission enquiry WhatsApp-ல easy-ஆ",title:"Classes & Fees",services:["Class / course details","Fees & timing","Admission enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல admission கேளுங்க"}
+  };
+  var DEMO_COLOURS = {
+    violet:{label:"Violet",c1:"#7C3AED",c2:"#2E123B"},
+    teal:{label:"Teal",c1:"#0F766E",c2:"#042F2E"},
+    amber:{label:"Amber",c1:"#B45309",c2:"#451A03"},
+    pink:{label:"Pink",c1:"#BE185D",c2:"#500724"},
+    blue:{label:"Blue",c1:"#1D4ED8",c2:"#172554"},
+    green:{label:"Green",c1:"#15803D",c2:"#052E16"}
+  };
+  var DEMO_EXAMPLES = [
+    {name:"Fresh Kart Online Store",type:"ecommerce"},{name:"Apex Clinic",type:"clinic"},{name:"Glow Studio Salon",type:"clinic"},
+    {name:"Spice Route Restaurant",type:"restaurant"},{name:"City Cafe & Snacks",type:"restaurant"},
+    {name:"Fresh Mart Grocery",type:"grocery"},{name:"Daily Needs Store",type:"grocery"},
+    {name:"Metro Cab Travels",type:"cab"},{name:"Airport Taxi Service",type:"cab"},
+    {name:"Prime Homes Realty",type:"realestate"},{name:"City Properties",type:"realestate"},
+    {name:"Bright Future Tuition",type:"school"},{name:"Little Stars Academy",type:"school"}
+  ];
+  var dName=document.getElementById("demo-name"),dPhone=document.getElementById("demo-phone"),dType=document.getElementById("demo-type");
+  var demoColour="auto",lastExample=-1;
+  function updateDemo(){
+    var t=DEMO_TYPES[dType.value]||DEMO_TYPES.clinic;
+    var col=DEMO_COLOURS[demoColour]||t;
+    var name=dName.value.trim();
+    document.getElementById("pv-name").textContent=name||"உங்க Business பேர்";
+    document.getElementById("pv-tag").textContent=t.tag;
+    document.getElementById("pv-services-title").textContent=t.title;
+    document.getElementById("pv-type-line").textContent=t.label;
+    document.getElementById("pv-wa-text").textContent=t.cta;
+    var hero=document.getElementById("pv-hero");
+    hero.style.setProperty("--pv",col.c1);hero.style.setProperty("--pv2",col.c2);
+    var ul=document.getElementById("pv-services");ul.innerHTML="";
+    t.services.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
+    var digits=dPhone.value.replace(/\D/g,"");
+    if(digits.length===10)digits="91"+digits;
+    document.getElementById("pv-wa").href="https://wa.me/"+(digits.length>=10?digits:"919876543210")+"?text="+encodeURIComponent("Hello "+(name||"")+", enquiry");
+    var colourLabel=demoColour==="auto"?"Auto":DEMO_COLOURS[demoColour].label;
+    var msg="Hello DrovGrow, indha demo maadhiri enakku website venum. Business name: "+(name||"-")+", Type: "+t.label+", Colour: "+colourLabel+(dPhone.value.trim()?", My WhatsApp: "+dPhone.value.trim():"");
+    document.getElementById("demo-send").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
   }
-  return streak;
-}
-function allStudents(){
-  var map={};
-  SEED_STUDENTS.forEach(function(n){map[n]=seedStudent(n);});
-  Object.keys(store.students).forEach(function(n){map[n]=store.students[n];});
-  return map;
-}
-
-/* ---------- UI helpers ---------- */
-function $(id){return document.getElementById(id);}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-var toastTimer=null;
-function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
-
-function markRow(kind,index,label,sub,value){
-  var cls=value===true?"done":(value===false?"missed":"");
-  return '<div class="row '+cls+'">'
-    +'<div class="num">'+(index+1)+'</div>'
-    +'<div class="txt"><b>'+esc(label)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>'
-    +'<div class="mark">'
-    +'<button type="button" class="mbtn tick'+(value===true?" on":"")+'" data-kind="'+kind+'" data-i="'+index+'" data-v="true" aria-label="Done">✓</button>'
-    +'<button type="button" class="mbtn cross'+(value===false?" on":"")+'" data-kind="'+kind+'" data-i="'+index+'" data-v="false" aria-label="Missed">✗</button>'
-    +'</div></div>';
-}
-
-function renderStudent(){
-  var name=store.currentName||"";
-  $("greetName").textContent=name||"Student";
-  $("todayDate").textContent=fmtDate(todayStr());
-  if(document.activeElement!==$("nameInput"))$("nameInput").value=name;
-  var student=name?ensureStudent(name):{days:{}};
-  var today=dayOf(student,todayStr());
-  var thadScore=countTicks(today.thad),prayerScore=countTicks(today.prayer);
-  $("sumThad").textContent=thadScore+"/6";
-  $("sumPrayer").textContent=prayerScore+"/5";
-  $("sumStreak").textContent=streakOf(student);
-  $("thadChip").textContent=thadScore+"/6";
-  $("prayerChip").textContent=prayerScore+"/5";
-  var ms=monthStats(student);
-  $("monthPct").textContent=ms.pct+"%";
-  $("monthBar").style.width=ms.pct+"%";
-  $("monthLabel").textContent=t("monthOf")(ms.ticks,ms.possible);
-
-  $("thadList").innerHTML=THAD_TA.map(function(l,i){return markRow("thad",i,l,lang()==="ta"?THAD_SUB[i]:(THAD_SUB[i]+" • "+THAD_EN[i]),today.thad[i]);}).join("");
-  $("prayerList").innerHTML=PRAYERS.map(function(p,i){return markRow("prayer",i,p.ta,"",today.prayer[i]);}).join("");
-
-  // Calendar
-  var now=new Date(),y=now.getFullYear(),m=now.getMonth();
-  var firstDow=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate();
-  var dows=lang()==="ta"?["ஞா","தி","செ","பு","வி","வெ","ச"] :["Su","Mo","Tu","We","Th","Fr","Sa"];
-  var cal=dows.map(function(d){return '<div class="dow">'+d+'</div>';}).join("");
-  for(var e=0;e<firstDow;e++)cal+='<div class="day empty"></div>';
-  for(var d=1;d<=daysInMonth;d++){
-    var s=dstr(new Date(y,m,d)),cls="day"+(s===todayStr()?" today":"");
-    var rec=student.days[s];
-    if(rec){var sc=countTicks(rec.thad)+countTicks(rec.prayer);cls+=sc>=9?" good":(sc>=5?" mid":" low");}
-    cal+='<div class="'+cls+'">'+d+'</div>';
+  function setColour(key){
+    demoColour=key;
+    document.querySelectorAll(".swatch").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-colour")===key?"true":"false");});
+    updateDemo();
   }
-  $("calendar").innerHTML=cal;
-
-  // History list (last 7 recorded days, newest first)
-  var dates=Object.keys(student.days).sort().reverse().slice(0,7);
-  $("historyList").innerHTML=dates.length?dates.map(function(s){
-    var rec=student.days[s];
-    return '<div class="histrow"><span>'+esc(fmtDate(s))+'</span><span>'
-      +'<span class="pill g">'+t("thadWord")+' '+countTicks(rec.thad)+'/6</span> '
-      +'<span class="pill y">'+t("salaahWord")+' '+countTicks(rec.prayer)+'/5</span></span></div>';
-  }).join(""):'<p class="note">'+esc(t("noHistory"))+'</p>';
-
-  renderAnnouncements();
-}
-function announcementsAll(){return store.announcements.concat(SEED_ANN);}
-function annHtml(a){return '<div class="ann"><b>'+esc(a.title)+'</b><p>'+esc(a.body)+'</p><div class="when">'+esc(a.when||"Admin")+'</div></div>';}
-function renderAnnouncements(){
-  var html=announcementsAll().map(annHtml).join("");
-  $("annList").innerHTML=html;
-  $("annListAdmin").innerHTML=html;
-}
-
-/* ---------- Admin ---------- */
-var selectedStudent="";
-function renderAdmin(){
-  $("adminDate").textContent=fmtDate(todayStr());
-  var map=allStudents(),names=Object.keys(map);
-  var todayPcts=[],monthPcts=[];
-  var rows=names.map(function(name){
-    var st=map[name],today=dayOf(st,todayStr());
-    var th=countTicks(today.thad),pr=countTicks(today.prayer);
-    var ms=monthStats(st);
-    todayPcts.push((th+pr)/11*100);monthPcts.push(ms.pct);
-    return{name:name,st:st,th:th,pr:pr,ms:ms};
-  }).sort(function(a,b){return (b.th+b.pr)-(a.th+a.pr);});
-  $("admStudents").textContent=names.length;
-  $("admToday").textContent=(todayPcts.length?Math.round(todayPcts.reduce(function(a,b){return a+b;},0)/todayPcts.length):0)+"%";
-  $("admMonth").textContent=(monthPcts.length?Math.round(monthPcts.reduce(function(a,b){return a+b;},0)/monthPcts.length):0)+"%";
-  $("studentList").innerHTML=rows.map(function(r){
-    var initial=esc(r.name.trim().charAt(0).toUpperCase()||"?");
-    return '<button type="button" class="stu" data-student="'+esc(r.name)+'">'
-      +'<span class="avatar">'+initial+'</span>'
-      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(r.st.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+'</span></span>'
-      +'<span class="nums">'+t("thadWord")+' '+r.th+'/6<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
-      +'</button>';
-  }).join("");
-  renderStudentDetail(map);
-  renderAnnouncements();
-}
-function renderStudentDetail(map){
-  var box=$("studentDetail");
-  if(!selectedStudent||!map[selectedStudent]){box.innerHTML="";return;}
-  var st=map[selectedStudent],today=dayOf(st,todayStr());
-  var labels=THAD_TA;
-  var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(todayStr()))+'</h3>';
-  labels.forEach(function(l,i){
-    var v=today.thad[i];
-    html+='<div class="minirow"><span>'+esc(l)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
+  document.querySelectorAll(".swatch").forEach(function(b){
+    b.addEventListener("click",function(){setColour(b.getAttribute("data-colour"));});
   });
-  PRAYERS.forEach(function(p,i){
-    var v=today.prayer[i];
-    html+='<div class="minirow"><span>'+esc(p.ta)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
+  document.getElementById("demo-random").addEventListener("click",function(){
+    var i;
+    do{i=Math.floor(Math.random()*DEMO_EXAMPLES.length);}while(DEMO_EXAMPLES.length>1&&i===lastExample);
+    lastExample=i;
+    var ex=DEMO_EXAMPLES[i];
+    var num="9"+String(Math.floor(100000000+Math.random()*900000000));
+    dName.value=ex.name;
+    dPhone.value=num.slice(0,5)+" "+num.slice(5);
+    dType.value=ex.type;
+    var keys=Object.keys(DEMO_COLOURS);
+    setColour(keys[Math.floor(Math.random()*keys.length)]);
   });
-  var ms=monthStats(st);
-  html+='<div class="minirow"><b>'+esc(t("monthProgress"))+'</b><b>'+ms.pct+'% ('+ms.ticks+'/'+ms.possible+')</b></div></div>';
-  box.innerHTML=html;
-}
+  [dName,dPhone,dType].forEach(function(el){el.addEventListener("input",updateDemo);el.addEventListener("change",updateDemo);});
+  updateDemo();
 
-/* ---------- Language ---------- */
-function applyLang(){
-  document.documentElement.lang=lang();
-  $("langBtn").textContent=lang()==="ta"?"EN":"தமிழ்";
-  $("tagline").textContent=t("tagline");
-  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
-  renderStudent();renderAdmin();
-}
-
-/* ---------- Events ---------- */
-$("langBtn").addEventListener("click",function(){
-  store.lang=lang()==="ta"?"en":"ta";persist();applyLang();
-});
-function showView(admin){
-  $("studentView").classList.toggle("hidden",admin);
-  $("adminView").classList.toggle("hidden",!admin);
-  $("tabStudent").classList.toggle("on",!admin);
-  $("tabAdmin").classList.toggle("on",admin);
-  if(admin)renderAdmin();else renderStudent();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-$("tabStudent").addEventListener("click",function(){showView(false);});
-$("tabAdmin").addEventListener("click",function(){showView(true);});
-
-$("saveName").addEventListener("click",function(){
-  var name=$("nameInput").value.trim();
-  if(!name){toast(t("nameFirst"));$("nameInput").focus();return;}
-  store.currentName=name;ensureStudent(name);persist();renderStudent();toast(t("saved"));
-});
-$("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("saveName").click();});
-
-document.addEventListener("click",function(e){
-  var btn=e.target.closest(".mbtn");
-  if(btn){
-    var name=store.currentName;
-    if(!name){toast(t("nameFirst"));$("nameInput").focus();window.scrollTo({top:0,behavior:"smooth"});return;}
-    var student=ensureStudent(name),date=todayStr();
-    if(!student.days[date])student.days[date]={thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
-    var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
-    // tapping the same mark again clears it
-    student.days[date][kind][i]=(student.days[date][kind][i]===v)?null:v;
-    persist();renderStudent();
-    return;
+</script>
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
   }
-  var stu=e.target.closest("[data-student]");
-  if(stu){
-    var n=stu.getAttribute("data-student");
-    selectedStudent=(selectedStudent===n)?"":n;
-    renderAdmin();
-    if(selectedStudent)$("studentDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
-  }
-});
-
-$("addAnnBtn").addEventListener("click",function(){
-  var title=$("annTitle").value.trim(),body=$("annBody").value.trim();
-  if(!title||!body){toast(t("fillAnn"));return;}
-  store.announcements.unshift({title:title,body:body,when:"Admin • "+fmtDate(todayStr())});
-  persist();$("annTitle").value="";$("annBody").value="";
-  renderAnnouncements();toast(t("annAdded"));
-});
-
-applyLang();
 </script>
 </body>
 </html>

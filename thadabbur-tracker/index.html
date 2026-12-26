@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5c0a14">
+<title>THADABBUR TRACKER</title>
+<style>
+:root{
+  --maroon:#5c0a14; --maroon2:#7a1220; --maroon3:#3d060d;
+  --gold:#d4af37; --gold2:#f1d27a; --cream:#fdf8ec; --bg:#f7f1e3;
+  --ink:#1c1512; --muted:#6f6259; --green:#16a34a; --greenbg:#dcfce7;
+  --red:#dc2626; --redbg:#fee2e2; --card:#ffffff; --line:#e8dcc3;
+  --shadow:0 10px 24px rgba(61,6,13,.14),0 2px 6px rgba(61,6,13,.10);
+  --shadow3d:0 6px 0 rgba(61,6,13,.18),0 14px 28px rgba(61,6,13,.16);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;background:linear-gradient(180deg,#f3e8cf 0,#f7f1e3 220px,#f7f1e3 100%);color:var(--ink);min-height:100dvh}
+button{font:inherit;cursor:pointer}
+input,textarea,select{font:inherit}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+/* Header */
+header{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,var(--maroon3));color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:sticky;top:0;z-index:30}
+.hd{max-width:560px;margin:0 auto;padding:14px 14px 12px;display:flex;align-items:center;gap:12px}
+.logo{width:54px;height:54px;flex:0 0 54px;border-radius:16px;background:radial-gradient(circle at 35% 30%,#8a1a2b,var(--maroon3));border:2px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 2px 6px rgba(241,210,122,.45),0 6px 14px rgba(0,0,0,.35)}
+.logo svg{width:38px;height:38px}
+.htitle{flex:1;min-width:0}
+.htitle h1{margin:0;font-size:19px;letter-spacing:.14em;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.htitle h1 .g{color:var(--gold2)}
+.htitle p{margin:3px 0 0;font-size:12.5px;color:#f3dfae}
+.langbtn{flex:0 0 auto;background:#fff;color:var(--ink);border:2px solid #111;border-radius:999px;padding:7px 13px;font-weight:800;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.langbtn:active{transform:translateY(2px);box-shadow:none}
+/* Role tabs */
+.roletabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.roletab{border:2px solid #111;border-radius:16px;padding:13px 8px;background:#fff;color:var(--ink);font-weight:900;font-size:15px;box-shadow:0 5px 0 rgba(61,6,13,.25)}
+.roletab small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:2px}
+.roletab.on{background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;border-color:var(--gold)}
+.roletab.on small{color:var(--gold2)}
+/* Cards */
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:16px;margin-top:14px}
+.card h2{margin:0 0 4px;font-size:17px}
+.card .sub{margin:0;color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(150deg,var(--maroon2),var(--maroon) 60%,var(--maroon3));color:#fff;border:2px solid var(--gold);border-radius:22px;box-shadow:var(--shadow3d);padding:18px;margin-top:14px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(212,175,55,.18)}
+.hero .hi{font-size:13px;color:var(--gold2);font-weight:700;letter-spacing:.06em}
+.hero .name{font-size:25px;font-weight:900;margin:3px 0 2px;position:relative;z-index:1}
+.hero .date{font-size:13.5px;color:#f3dfae;position:relative;z-index:1}
+.namerow{display:flex;gap:9px;margin-top:14px;position:relative;z-index:1}
+.namerow input{flex:1;min-width:0;border:2px solid #111;border-radius:13px;padding:12px 13px;font-size:16px;background:#fff;color:var(--ink)}
+.btn{border:2px solid #111;border-radius:13px;padding:12px 16px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.maroon{background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;border-color:var(--gold)}
+.btn.ghost{background:#fff;color:var(--ink)}
+/* Summary boxes */
+.sumgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.sum{border-radius:18px;padding:13px 8px 11px;text-align:center;border:2px solid #111;box-shadow:0 5px 0 rgba(61,6,13,.22)}
+.sum .v{font-size:23px;font-weight:900;line-height:1.05}
+.sum .l{font-size:11.5px;font-weight:700;margin-top:4px}
+.sum.a{background:linear-gradient(165deg,#fff7dd,#f6e3ae);color:var(--ink)}
+.sum.b{background:linear-gradient(165deg,#e9f9ee,#c9f0d4);color:var(--ink)}
+.sum.c{background:linear-gradient(165deg,var(--maroon2),var(--maroon3));color:#fff;border-color:var(--gold)}
+.sum.c .l{color:var(--gold2)}
+.progress{height:12px;border-radius:99px;background:#efe3c8;border:1.5px solid #111;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#b8860b);transition:width .35s}
+.proglabel{font-size:12.5px;color:var(--muted);margin-top:6px;font-weight:700}
+/* Checklist rows */
+.row{display:flex;align-items:center;gap:11px;background:#fff;border:1.5px solid var(--line);border-left:6px solid #d9c9a3;border-radius:16px;padding:12px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07)}
+.row.done{border-left-color:var(--green);background:linear-gradient(90deg,#f0fdf4,#fff 55%)}
+.row.missed{border-left-color:var(--red);background:linear-gradient(90deg,#fef2f2,#fff 55%)}
+.row .num{flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--cream);border:1.5px solid var(--gold);display:grid;place-items:center;font-weight:900;color:var(--maroon);font-size:14px}
+.row .txt{flex:1;min-width:0}
+.row .txt b{display:block;font-size:15.5px;line-height:1.35}
+.row .txt span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+.mark{flex:0 0 auto;display:flex;gap:8px}
+.mbtn{width:46px;height:46px;border-radius:50%;border:2.5px solid #d8cdb4;background:#fff;font-size:21px;font-weight:900;display:grid;place-items:center;color:#b7a888;box-shadow:0 3px 0 rgba(61,6,13,.18)}
+.mbtn:active{transform:translateY(2px);box-shadow:none}
+.mbtn.tick.on{background:var(--green);border-color:#14532d;color:#fff}
+.mbtn.cross.on{background:var(--red);border-color:#7f1d1d;color:#fff}
+.scorechip{display:inline-block;background:var(--maroon);color:var(--gold2);border:1.5px solid var(--gold);border-radius:999px;padding:3px 11px;font-weight:900;font-size:13px;vertical-align:2px;margin-left:6px}
+/* Calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.cal .dow{text-align:center;font-size:11px;font-weight:800;color:var(--muted)}
+.cal .day{aspect-ratio:1;border-radius:11px;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;position:relative}
+.cal .day.today{border-color:#111;border-width:2.5px}
+.cal .day.good{background:var(--greenbg);border-color:var(--green)}
+.cal .day.mid{background:#fef3c7;border-color:var(--gold)}
+.cal .day.low{background:var(--redbg);border-color:#fca5a5}
+.cal .day.empty{border:none;background:transparent}
+.histrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:14px}
+.histrow:last-child{border-bottom:none}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:800;font-size:12px;border:1.5px solid #111;background:#fff}
+.pill.g{background:var(--greenbg)} .pill.r{background:var(--redbg)} .pill.y{background:#fef3c7}
+/* Announcements */
+.ann{border:1.5px solid var(--line);border-left:6px solid var(--gold);border-radius:16px;padding:13px;margin-top:10px;background:linear-gradient(90deg,var(--cream),#fff 60%)}
+.ann b{font-size:15.5px}.ann p{margin:4px 0 0;font-size:14px;color:#3d332b;line-height:1.45}
+.ann .when{font-size:11.5px;color:var(--muted);font-weight:700;margin-top:6px}
+.field{width:100%;border:2px solid #111;border-radius:13px;padding:12px 13px;font-size:16px;background:#fff;color:var(--ink);margin-top:10px}
+textarea.field{min-height:76px;resize:vertical}
+/* Admin */
+.stu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:13px;margin-top:10px;box-shadow:0 4px 10px rgba(61,6,13,.07);color:var(--ink)}
+.avatar{flex:0 0 46px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--maroon2),var(--maroon3));border:2px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-weight:900;font-size:18px}
+.stu .who{flex:1;min-width:0}.stu .who b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stu .who span{font-size:12px;color:var(--muted);font-weight:700}
+.stu .nums{text-align:right;font-size:13px;font-weight:800;line-height:1.5}
+.detail{border:2px solid var(--gold);background:var(--cream);border-radius:18px;padding:14px;margin-top:12px}
+.detail h3{margin:0 0 8px;font-size:17px}
+.minirow{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.minirow:last-child{border-bottom:none}
+.note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px}
+.hidden{display:none!important}
+footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+@media (max-width:380px){.htitle h1{font-size:16px}.sum .v{font-size:19px}.mbtn{width:42px;height:42px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none"><path d="M46 14c-4-4-10-6-16-6C17 8 8 18 8 31c0 14 10 24 23 24 4 0 8-1 11-3l8 7c1 1 3 1 4 0 1-1 1-3 0-4l-7-6c5-4 8-10 8-17 0-7-3-14-9-18Z" stroke="#d4af37" stroke-width="4"/><path d="M40 20c-3-3-7-4-11-4-8 0-14 6-14 14s6 14 14 14c3 0 6-1 8-2" stroke="#f1d27a" stroke-width="4" stroke-linecap="round"/><path d="M34 27c-2-1-4-2-6-2-4 0-7 3-7 7s3 7 7 7" stroke="#d4af37" stroke-width="4" stroke-linecap="round"/></svg>
+    </div>
+    <div class="htitle">
+      <h1>THADABBUR <span class="g">TRACKER</span></h1>
+      <p id="tagline">தினமும் சிந்தனை • Daily Reflection</p>
+    </div>
+    <button class="langbtn" id="langBtn" type="button">EN</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="roletabs" role="tablist">
+    <button class="roletab on" id="tabStudent" type="button"><span data-i18n="student">மாணவர்</span><small data-i18n="studentSub">Student view</small></button>
+    <button class="roletab" id="tabAdmin" type="button"><span data-i18n="admin">ஆசிரியர் / Admin</span><small data-i18n="adminSub">Teacher view</small></button>
+  </div>
+
+  <!-- STUDENT -->
+  <main id="studentView">
+    <section class="hero">
+      <div class="hi" id="greetHi">Assalamu alaikum,</div>
+      <div class="name" id="greetName">Student</div>
+      <div class="date" id="todayDate"></div>
+      <div class="namerow">
+        <input id="nameInput" type="text" autocomplete="name" placeholder="உங்க பேர் / Your name">
+        <button class="btn" id="saveName" type="button" data-i18n="save">Save</button>
+      </div>
+    </section>
+
+    <div class="sumgrid">
+      <div class="sum a"><div class="v" id="sumThad">0/6</div><div class="l" data-i18n="todayThad">இன்றைய Thadabbur</div></div>
+      <div class="sum b"><div class="v" id="sumPrayer">0/5</div><div class="l" data-i18n="todayPrayer">இன்றைய Salaah</div></div>
+      <div class="sum c"><div class="v" id="sumStreak">0</div><div class="l" data-i18n="streak">Streak நாட்கள் 🔥</div></div>
+    </div>
+    <div class="card" style="padding:13px 16px">
+      <b data-i18n="monthProgress">இந்த மாத progress</b> <span class="scorechip" id="monthPct">0%</span>
+      <div class="progress"><i id="monthBar"></i></div>
+      <div class="proglabel" id="monthLabel"></div>
+    </div>
+
+    <section class="card">
+      <h2><span data-i18n="dailyThad">Daily Thadabbur</span><span class="scorechip" id="thadChip">0/6</span></h2>
+      <p class="sub" data-i18n="tickHint">செய்தா green ✓, செய்யலைனா red ✗ தொடுங்க</p>
+      <div id="thadList"></div>
+    </section>
+
+    <section class="card">
+      <h2><span data-i18n="prayerLogs">Prayer Logs — Salaah</span><span class="scorechip" id="prayerChip">0/5</span></h2>
+      <p class="sub" data-i18n="prayerHint">தொழுதா green ✓, தவறினா red ✗</p>
+      <div id="prayerList"></div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="history">History — இந்த மாதம்</h2>
+      <p class="sub" data-i18n="historyHint">Green = நல்ல நாள், Yellow = பாதி, Red = குறைவு</p>
+      <div class="cal" id="calendar"></div>
+      <div id="historyList" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card">
+      <h2>📢 <span data-i18n="announcements">Announcements</span></h2>
+      <div id="annList"></div>
+    </section>
+  </main>
+
+  <!-- ADMIN -->
+  <main id="adminView" class="hidden">
+    <section class="hero">
+      <div class="hi">Assalamu alaikum,</div>
+      <div class="name" data-i18n="teacher">Teacher / Admin</div>
+      <div class="date" id="adminDate"></div>
+    </section>
+    <div class="sumgrid">
+      <div class="sum a"><div class="v" id="admStudents">0</div><div class="l" data-i18n="students">Students</div></div>
+      <div class="sum b"><div class="v" id="admToday">0%</div><div class="l" data-i18n="todayAvg">இன்று average</div></div>
+      <div class="sum c"><div class="v" id="admMonth">0%</div><div class="l" data-i18n="monthAvg">மாத average</div></div>
+    </div>
+
+    <section class="card">
+      <h2 data-i18n="allStudents">All Students — இன்றைய நிலை</h2>
+      <p class="sub" data-i18n="tapStudent">Student-ஐ தொட்டா full detail வரும்</p>
+      <div id="studentList"></div>
+      <div id="studentDetail"></div>
+      <p class="note" data-i18n="demoNote">Demo note: இது ஒரே phone/browser-ல save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) தேவை — அடுத்த step.</p>
+    </section>
+
+    <section class="card">
+      <h2>📢 <span data-i18n="addAnn">Add Announcement</span></h2>
+      <input class="field" id="annTitle" type="text" placeholder="Title / தலைப்பு">
+      <textarea class="field" id="annBody" placeholder="Message / செய்தி"></textarea>
+      <button class="btn maroon" id="addAnnBtn" type="button" style="margin-top:12px;width:100%" data-i18n="publishAnn">Publish Announcement</button>
+      <div id="annListAdmin"></div>
+    </section>
+  </main>
+
+  <footer>THADABBUR TRACKER • Demo • <span data-i18n="footerNote">Data இந்த device-ல மட்டும் save ஆகும்</span></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- Data ---------- */
+var THAD_TA=[
+ "காலை 10 மணிக்கு சிந்தித்தேன்",
+ "மதியம் 2 மணிக்கு சிந்தித்தேன்",
+ "மாலை 6:00 மணிக்கு சிந்தித்தேன்",
+ "பொய் புறம் அவதூறு பேசவில்லை",
+ "நன்மை செய்தேன் நன்றி செலுத்தினேன்",
+ "தீமை செய்தேன் பரிகாரம் செய்தேன்"
+];
+var THAD_EN=[
+ "I reflected at 10:00 in the morning",
+ "I reflected at 2:00 in the afternoon",
+ "I reflected at 6:00 in the evening",
+ "I did not lie, backbite or slander",
+ "I did good and gave thanks",
+ "I did wrong and made amends"
+];
+var THAD_SUB=["10:00 AM","2:00 PM","6:00 PM","Speech","Good deeds","Repentance"];
+var PRAYERS=[
+ {en:"Fajr",ta:"Fajr — ஃபஜ்ர்"},
+ {en:"Zuhar",ta:"Zuhar — ளுஹர்"},
+ {en:"Asar",ta:"Asar — அஸர்"},
+ {en:"Magrib",ta:"Magrib — மஃக்ரிப்"},
+ {en:"Isha",ta:"Isha — இஷா"}
+];
+var I18N={
+ ta:{student:"Student",studentSub:"மாணவர் view",admin:"Admin / Teacher",adminSub:"Teacher view",save:"Save",
+  todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
+  dailyThad:"Daily Thadabbur",tickHint:"செய்தா green ✓, செய்யலைனா red ✗ தொடுங்க",
+  prayerLogs:"Prayer Logs — Salaah",prayerHint:"தொழுதா green ✓, தவறினா red ✗",
+  history:"History — இந்த மாதம்",historyHint:"Green = நல்ல day, Yellow = பாதி, Red = குறைவு",
+  announcements:"Announcements",teacher:"Teacher / Admin",students:"Students",todayAvg:"இன்று average",monthAvg:"மாத average",
+  allStudents:"All Students — இன்றைய நிலை",tapStudent:"Student-ஐ தொட்டா full detail வரும்",
+  demoNote:"Demo note: இது ஒரே phone/browser-ல save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) தேவை — அடுத்த step.",
+  addAnn:"Add Announcement",publishAnn:"Publish Announcement",footerNote:"Data இந்த device-ல மட்டும் save ஆகும்",
+  tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
+  annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
+  monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"},
+ en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
+  todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
+  dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
+  prayerLogs:"Prayer Logs — Salaah",prayerHint:"தொழுதா green ✓, miss ஆனா red ✗",
+  history:"History — இந்த மாதம்",historyHint:"Green = நல்ல day, Yellow = பாதி, Red = low",
+  announcements:"Announcements",teacher:"Teacher / Admin",students:"Students",todayAvg:"இன்று average",monthAvg:"மாத average",
+  allStudents:"All Students — இன்றைய நிலை",tapStudent:"Student-ஐ tap பண்ணினா full detail வரும்",
+  demoNote:"Demo note: data இந்த phone/browser-ல மட்டும் save ஆகும். எல்லா students phone-ல இருந்தும் admin பாக்கணும்னா backend (Supabase மாதிரி) next step.",
+  addAnn:"Add Announcement",publishAnn:"Publish Announcement",footerNote:"Data இந்த device-ல மட்டும் save ஆகும்",
+  tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
+  annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
+  monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak"}
+};
+var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
+var SEED_ANN=[
+ {title:"Todays revision",body:"இன்னைக்கு revision முடிச்சிட்டு Thadabbur tick பண்ணுங்க.",when:"Admin • Demo"},
+ {title:"Announcement with Image",body:"Class photo / notice இங்க வரும். Parents-ம் பாக்கலாம்.",when:"Admin • Demo"},
+ {title:"Daily Thadabbur reminder",body:"காலை 10, மதியம் 2, மாலை 6 — மூணு நேரமும் சிந்திங்க.",when:"Admin • Demo"}
+];
+
+/* ---------- Storage ---------- */
+var KEY="thadabbur_tracker_v1";
+var store={students:{},announcements:[],currentName:"",lang:"ta"};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function lang(){return store.lang==="en"?"en":"ta";}
+function t(k){return I18N[lang()][k];}
+
+/* ---------- Dates ---------- */
+function dstr(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function todayStr(){return dstr(new Date());}
+function addDays(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return dstr(d);}
+function fmtDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
+function monthPrefix(){return todayStr().slice(0,7);}
+
+/* ---------- Seed demo data (deterministic, not stored) ---------- */
+function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}return Math.abs(h);}
+function seedDay(name,date){
+  var thad=[],prayer=[],i,r;
+  for(i=0;i<6;i++){r=hashCode(name+date+"t"+i)%10;thad.push(r<7?true:(r<9?false:null));}
+  for(i=0;i<5;i++){r=hashCode(name+date+"p"+i)%10;prayer.push(r<8?true:(r<9?false:null));}
+  return{thad:thad,prayer:prayer};
+}
+function seedStudent(name){
+  var days={},now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  for(var d=1;d<=now.getDate();d++){var s=dstr(new Date(y,m,d));days[s]=seedDay(name,s);}
+  // a few previous-month days for streak/history depth
+  for(var k=1;k<=7;k++){var s2=addDays(dstr(new Date(y,m,1)),-k);days[s2]=seedDay(name,s2);}
+  return{days:days,demo:true};
+}
+
+/* ---------- Student data access ---------- */
+function ensureStudent(name){
+  if(!store.students[name])store.students[name]={days:{}};
+  return store.students[name];
+}
+function dayOf(student,date){
+  var d=student.days[date];
+  if(!d)return{thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
+  return d;
+}
+function countTicks(arr){return arr.filter(function(x){return x===true;}).length;}
+function monthStats(student){
+  var pre=monthPrefix(),ticks=0,possible=0;
+  Object.keys(student.days).forEach(function(date){
+    if(date.slice(0,7)!==pre)return;
+    var d=student.days[date];
+    ticks+=countTicks(d.thad)+countTicks(d.prayer);
+    possible+=11;
+  });
+  // possible = recorded days this month x 11 (demo-friendly for new students)
+  if(possible===0)possible=11;
+  return{ticks:ticks,possible:possible,pct:possible?Math.round(ticks/possible*100):0};
+}
+function streakOf(student){
+  var streak=0,date=todayStr();
+  // today counts only if already strong; otherwise streak runs through yesterday
+  var td=dayOf(student,date);
+  if(countTicks(td.thad)>=5)streak++;
+  date=addDays(date,-1);
+  while(true){
+    var d=student.days[date];
+    if(!d||countTicks(d.thad)<5)break;
+    streak++;date=addDays(date,-1);
+    if(streak>366)break;
+  }
+  return streak;
+}
+function allStudents(){
+  var map={};
+  SEED_STUDENTS.forEach(function(n){map[n]=seedStudent(n);});
+  Object.keys(store.students).forEach(function(n){map[n]=store.students[n];});
+  return map;
+}
+
+/* ---------- UI helpers ---------- */
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+
+function markRow(kind,index,label,sub,value){
+  var cls=value===true?"done":(value===false?"missed":"");
+  return '<div class="row '+cls+'">'
+    +'<div class="num">'+(index+1)+'</div>'
+    +'<div class="txt"><b>'+esc(label)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div>'
+    +'<div class="mark">'
+    +'<button type="button" class="mbtn tick'+(value===true?" on":"")+'" data-kind="'+kind+'" data-i="'+index+'" data-v="true" aria-label="Done">✓</button>'
+    +'<button type="button" class="mbtn cross'+(value===false?" on":"")+'" data-kind="'+kind+'" data-i="'+index+'" data-v="false" aria-label="Missed">✗</button>'
+    +'</div></div>';
+}
+
+function renderStudent(){
+  var name=store.currentName||"";
+  $("greetName").textContent=name||"Student";
+  $("todayDate").textContent=fmtDate(todayStr());
+  if(document.activeElement!==$("nameInput"))$("nameInput").value=name;
+  var student=name?ensureStudent(name):{days:{}};
+  var today=dayOf(student,todayStr());
+  var thadScore=countTicks(today.thad),prayerScore=countTicks(today.prayer);
+  $("sumThad").textContent=thadScore+"/6";
+  $("sumPrayer").textContent=prayerScore+"/5";
+  $("sumStreak").textContent=streakOf(student);
+  $("thadChip").textContent=thadScore+"/6";
+  $("prayerChip").textContent=prayerScore+"/5";
+  var ms=monthStats(student);
+  $("monthPct").textContent=ms.pct+"%";
+  $("monthBar").style.width=ms.pct+"%";
+  $("monthLabel").textContent=t("monthOf")(ms.ticks,ms.possible);
+
+  $("thadList").innerHTML=THAD_TA.map(function(l,i){return markRow("thad",i,l,lang()==="ta"?THAD_SUB[i]:(THAD_SUB[i]+" • "+THAD_EN[i]),today.thad[i]);}).join("");
+  $("prayerList").innerHTML=PRAYERS.map(function(p,i){return markRow("prayer",i,p.ta,"",today.prayer[i]);}).join("");
+
+  // Calendar
+  var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  var firstDow=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate();
+  var dows=lang()==="ta"?["ஞா","தி","செ","பு","வி","வெ","ச"] :["Su","Mo","Tu","We","Th","Fr","Sa"];
+  var cal=dows.map(function(d){return '<div class="dow">'+d+'</div>';}).join("");
+  for(var e=0;e<firstDow;e++)cal+='<div class="day empty"></div>';
+  for(var d=1;d<=daysInMonth;d++){
+    var s=dstr(new Date(y,m,d)),cls="day"+(s===todayStr()?" today":"");
+    var rec=student.days[s];
+    if(rec){var sc=countTicks(rec.thad)+countTicks(rec.prayer);cls+=sc>=9?" good":(sc>=5?" mid":" low");}
+    cal+='<div class="'+cls+'">'+d+'</div>';
+  }
+  $("calendar").innerHTML=cal;
+
+  // History list (last 7 recorded days, newest first)
+  var dates=Object.keys(student.days).sort().reverse().slice(0,7);
+  $("historyList").innerHTML=dates.length?dates.map(function(s){
+    var rec=student.days[s];
+    return '<div class="histrow"><span>'+esc(fmtDate(s))+'</span><span>'
+      +'<span class="pill g">'+t("thadWord")+' '+countTicks(rec.thad)+'/6</span> '
+      +'<span class="pill y">'+t("salaahWord")+' '+countTicks(rec.prayer)+'/5</span></span></div>';
+  }).join(""):'<p class="note">'+esc(t("noHistory"))+'</p>';
+
+  renderAnnouncements();
+}
+function announcementsAll(){return store.announcements.concat(SEED_ANN);}
+function annHtml(a){return '<div class="ann"><b>'+esc(a.title)+'</b><p>'+esc(a.body)+'</p><div class="when">'+esc(a.when||"Admin")+'</div></div>';}
+function renderAnnouncements(){
+  var html=announcementsAll().map(annHtml).join("");
+  $("annList").innerHTML=html;
+  $("annListAdmin").innerHTML=html;
+}
+
+/* ---------- Admin ---------- */
+var selectedStudent="";
+function renderAdmin(){
+  $("adminDate").textContent=fmtDate(todayStr());
+  var map=allStudents(),names=Object.keys(map);
+  var todayPcts=[],monthPcts=[];
+  var rows=names.map(function(name){
+    var st=map[name],today=dayOf(st,todayStr());
+    var th=countTicks(today.thad),pr=countTicks(today.prayer);
+    var ms=monthStats(st);
+    todayPcts.push((th+pr)/11*100);monthPcts.push(ms.pct);
+    return{name:name,st:st,th:th,pr:pr,ms:ms};
+  }).sort(function(a,b){return (b.th+b.pr)-(a.th+a.pr);});
+  $("admStudents").textContent=names.length;
+  $("admToday").textContent=(todayPcts.length?Math.round(todayPcts.reduce(function(a,b){return a+b;},0)/todayPcts.length):0)+"%";
+  $("admMonth").textContent=(monthPcts.length?Math.round(monthPcts.reduce(function(a,b){return a+b;},0)/monthPcts.length):0)+"%";
+  $("studentList").innerHTML=rows.map(function(r){
+    var initial=esc(r.name.trim().charAt(0).toUpperCase()||"?");
+    return '<button type="button" class="stu" data-student="'+esc(r.name)+'">'
+      +'<span class="avatar">'+initial+'</span>'
+      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(r.st.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+'</span></span>'
+      +'<span class="nums">'+t("thadWord")+' '+r.th+'/6<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
+      +'</button>';
+  }).join("");
+  renderStudentDetail(map);
+  renderAnnouncements();
+}
+function renderStudentDetail(map){
+  var box=$("studentDetail");
+  if(!selectedStudent||!map[selectedStudent]){box.innerHTML="";return;}
+  var st=map[selectedStudent],today=dayOf(st,todayStr());
+  var labels=THAD_TA;
+  var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(todayStr()))+'</h3>';
+  labels.forEach(function(l,i){
+    var v=today.thad[i];
+    html+='<div class="minirow"><span>'+esc(l)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
+  });
+  PRAYERS.forEach(function(p,i){
+    var v=today.prayer[i];
+    html+='<div class="minirow"><span>'+esc(p.ta)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
+  });
+  var ms=monthStats(st);
+  html+='<div class="minirow"><b>'+esc(t("monthProgress"))+'</b><b>'+ms.pct+'% ('+ms.ticks+'/'+ms.possible+')</b></div></div>';
+  box.innerHTML=html;
+}
+
+/* ---------- Language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang();
+  $("langBtn").textContent=lang()==="ta"?"EN":"தமிழ்";
+  $("tagline").textContent=t("tagline");
+  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.getAttribute("data-i18n"));});
+  renderStudent();renderAdmin();
+}
+
+/* ---------- Events ---------- */
+$("langBtn").addEventListener("click",function(){
+  store.lang=lang()==="ta"?"en":"ta";persist();applyLang();
+});
+function showView(admin){
+  $("studentView").classList.toggle("hidden",admin);
+  $("adminView").classList.toggle("hidden",!admin);
+  $("tabStudent").classList.toggle("on",!admin);
+  $("tabAdmin").classList.toggle("on",admin);
+  if(admin)renderAdmin();else renderStudent();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("tabStudent").addEventListener("click",function(){showView(false);});
+$("tabAdmin").addEventListener("click",function(){showView(true);});
+
+$("saveName").addEventListener("click",function(){
+  var name=$("nameInput").value.trim();
+  if(!name){toast(t("nameFirst"));$("nameInput").focus();return;}
+  store.currentName=name;ensureStudent(name);persist();renderStudent();toast(t("saved"));
+});
+$("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("saveName").click();});
+
+document.addEventListener("click",function(e){
+  var btn=e.target.closest(".mbtn");
+  if(btn){
+    var name=store.currentName;
+    if(!name){toast(t("nameFirst"));$("nameInput").focus();window.scrollTo({top:0,behavior:"smooth"});return;}
+    var student=ensureStudent(name),date=todayStr();
+    if(!student.days[date])student.days[date]={thad:[null,null,null,null,null,null],prayer:[null,null,null,null,null]};
+    var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
+    // tapping the same mark again clears it
+    student.days[date][kind][i]=(student.days[date][kind][i]===v)?null:v;
+    persist();renderStudent();
+    return;
+  }
+  var stu=e.target.closest("[data-student]");
+  if(stu){
+    var n=stu.getAttribute("data-student");
+    selectedStudent=(selectedStudent===n)?"":n;
+    renderAdmin();
+    if(selectedStudent)$("studentDetail").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+});
+
+$("addAnnBtn").addEventListener("click",function(){
+  var title=$("annTitle").value.trim(),body=$("annBody").value.trim();
+  if(!title||!body){toast(t("fillAnn"));return;}
+  store.announcements.unshift({title:title,body:body,when:"Admin • "+fmtDate(todayStr())});
+  persist();$("annTitle").value="";$("annBody").value="";
+  renderAnnouncements();toast(t("annAdded"));
+});
+
+applyLang();
+</script>
+</body>
+</html>
