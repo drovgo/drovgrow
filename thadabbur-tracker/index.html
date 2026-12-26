@@ -19,7 +19,7 @@ html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Tamil",sans-serif;background:linear-gradient(180deg,#f3e8cf 0,#f7f1e3 220px,#f7f1e3 100%);color:var(--ink);min-height:100dvh}
 button{font:inherit;cursor:pointer}
 input,textarea,select{font:inherit}
-.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px calc(118px + env(safe-area-inset-bottom))}
 /* Header */
 header{background:linear-gradient(160deg,var(--maroon2),var(--maroon) 55%,var(--maroon3));color:#fff;border-bottom:3px solid var(--gold);box-shadow:var(--shadow);position:sticky;top:0;z-index:30}
 .hd{max-width:560px;margin:0 auto;padding:12px 12px 11px;display:flex;align-items:center;gap:9px}
@@ -113,7 +113,7 @@ textarea.field{min-height:76px;resize:vertical}
 .note{font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:12px}
 .hidden{display:none!important}
 footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translate(-50%,80px);background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:11px 20px;font-weight:800;font-size:14px;box-shadow:var(--shadow);transition:transform .3s;z-index:60;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 @media (max-width:430px){.htitle h1{font-size:15px;letter-spacing:.08em}.htitle p{font-size:11px}.logo{width:42px;height:42px;flex-basis:42px}.langbtn{font-size:12.5px;padding:4px 5px}.langbtn .lopt{padding:3px 6px}}
 @media (max-width:380px){.htitle h1{font-size:14px}.sum .v{font-size:19px}.mbtn{width:39px;height:39px}}
@@ -127,6 +127,11 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
 .profileline{font-size:13px;color:#f3dfae;margin-top:6px;position:relative;z-index:1;word-break:break-word}
 .stuwrap{margin-top:10px}.stuwrap .stu{margin-top:0}.stuedit{margin-top:8px}
 .checkrow{display:flex;align-items:center;gap:10px;font-weight:800;margin-top:12px}.checkrow input{width:22px;height:22px}
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(532px,calc(100vw - 20px));z-index:50;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:linear-gradient(160deg,var(--maroon2),var(--maroon3));border:2px solid var(--gold);border-radius:22px;padding:7px;box-shadow:0 14px 30px rgba(61,6,13,.35)}
+.bottomnav button{border:none;background:transparent;color:#f3dfae;border-radius:16px;padding:7px 2px 6px;font-size:11px;font-weight:800;line-height:1.25}
+.bottomnav button .ic{display:block;font-size:20px;line-height:1.1}
+.bottomnav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+section[id]{scroll-margin-top:92px}
 </style>
 </head>
 <body>
@@ -207,19 +212,19 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
       <div class="proglabel" id="monthLabel"></div>
     </div>
 
-    <section class="card">
+    <section class="card" id="secThad">
       <h2><span data-i18n="dailyThad">Daily Thadabbur</span><span class="scorechip" id="thadChip">0/6</span></h2>
       <p class="sub" data-i18n="tickHint">செய்தா green ✓, செய்யலைனா red ✗ தொடுங்க</p>
       <div id="thadList"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="secPrayer">
       <h2><span data-i18n="prayerLogs">Prayer Logs — Salaah</span><span class="scorechip" id="prayerChip">0/5</span></h2>
       <p class="sub" data-i18n="prayerHint">தொழுதா green ✓, தவறினா red ✗</p>
       <div id="prayerList"></div>
     </section>
 
-    <section class="card">
+    <section class="card" id="secHistory">
       <h2 data-i18n="history">History — இந்த மாதம்</h2>
       <p class="sub" data-i18n="historyHint">Green = நல்ல நாள், Yellow = பாதி, Red = குறைவு</p>
       <div class="cal" id="calendar"></div>
@@ -304,6 +309,12 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
 
   <footer>THADABBUR TRACKER • Demo • <span data-i18n="footerNote">Data இந்த device-ல மட்டும் save ஆகும்</span></footer>
 </div>
+<nav class="bottomnav" id="bottomNav" aria-label="Bottom navigation">
+  <button type="button" data-nav="home" class="on"><span class="ic">🏠</span><span data-i18n="navHome">Home</span></button>
+  <button type="button" data-nav="thad"><span class="ic">🤲</span><span data-i18n="navThad">Thadabbur</span></button>
+  <button type="button" data-nav="history"><span class="ic">📅</span><span data-i18n="navHistory">History</span></button>
+  <button type="button" data-nav="admin"><span class="ic">👤</span><span data-i18n="navAdmin">Admin</span></button>
+</nav>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -346,7 +357,7 @@ var I18N={
   tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது."},
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",navHome:"Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"},
  en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
   todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
   dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
@@ -359,7 +370,7 @@ var I18N={
   tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது."}
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",navHome:"Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"}
 };
 var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
 var SEED_ANN=[
@@ -669,9 +680,10 @@ function applyLang(){
 $("langBtn").addEventListener("click",function(){
   store.lang=lang()==="ta"?"en":"ta";persist();applyLang();
 });
+function setNav(key){document.querySelectorAll("#bottomNav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-nav")===key);});}
 function hideAll(){$("entryView").classList.add("hidden");$("adminGate").classList.add("hidden");$("studentView").classList.add("hidden");$("adminView").classList.add("hidden");}
 function showEntry(){
-  hideAll();$("entryView").classList.remove("hidden");
+  setNav("home");hideAll();$("entryView").classList.remove("hidden");
   var prof=store.profile||{};
   $("entryName").value=prof.name||store.currentName||"";
   $("entryMobile").value=prof.mobile||"";
@@ -689,10 +701,21 @@ function showView(admin){
     $("adminView").classList.toggle("hidden",!admin);
     if(admin)renderAdmin();else renderStudent();
   }
+  setNav(admin?"admin":"home");
   $("tabStudent").classList.toggle("on",!admin);
   $("tabAdmin").classList.toggle("on",admin);
   window.scrollTo({top:0,behavior:"smooth"});
 }
+document.querySelectorAll("#bottomNav button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=b.getAttribute("data-nav");
+    if(k==="admin"){showView(true);return;}
+    if(!store.profile){showEntry();return;}
+    showView(false);setNav(k);
+    if(k==="thad")setTimeout(function(){$("secThad").scrollIntoView({behavior:"smooth"});},60);
+    if(k==="history")setTimeout(function(){$("secHistory").scrollIntoView({behavior:"smooth"});},60);
+  });
+});
 $("tabStudent").addEventListener("click",function(){if(store.profile)showView(false);else showEntry();});
 $("tabAdmin").addEventListener("click",function(){showView(true);});
 $("editProfile").addEventListener("click",showEntry);
