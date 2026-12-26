@@ -198,6 +198,7 @@ section[id]{scroll-margin-top:92px}
       <input class="field" id="entryMobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number">
       <label class="flabel" for="entryEmail">Email / மின்னஞ்சல்</label>
       <input class="field" id="entryEmail" type="email" autocomplete="email" inputmode="email" placeholder="Email address">
+      <div id="entryOtpRow" class="hidden"><label class="flabel" for="entryOtp">Email OTP Code</label><input class="field" id="entryOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit OTP"></div>
       <button class="btn maroon" id="entrySave" type="button" style="margin-top:16px;width:100%" data-i18n="entryBtn">Save — உள்ளே போங்க</button>
       <button class="btn ghost hidden" id="entryCancel" type="button" style="margin-top:10px;width:100%" data-i18n="cancel">Cancel</button>
     </section>
@@ -214,6 +215,7 @@ section[id]{scroll-margin-top:92px}
       <h2>🔐 Admin Email ID</h2>
       <label class="flabel" for="adminEmailInput">Admin Email</label>
       <input class="field" id="adminEmailInput" type="email" autocomplete="email" inputmode="email" value="admin@thadabbur.demo">
+      <div id="adminOtpRow" class="hidden"><label class="flabel" for="adminOtp">Email OTP Code</label><input class="field" id="adminOtp" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit OTP"></div>
       <button class="btn maroon" id="adminGateBtn" type="button" style="margin-top:16px;width:100%" data-i18n="adminOpen">Admin Open பண்ணுங்க</button>
     </section>
   </main>
@@ -374,7 +376,7 @@ var THAD_EN=[
 var THAD_SUB=["10:00 AM","2:00 PM","6:00 PM","Speech","Good deeds","Repentance"];
 var PRAYERS=[
  {en:"Fajr",ta:"Fajr — ஃபஜ்ர்"},
- {en:"Zuhar",ta:"Zuhar — ளுஹர்"},
+ {en:"Dhuhr (லுஹர்)",ta:"Dhuhr (லுஹர்)"},
  {en:"Asar",ta:"Asar — அஸர்"},
  {en:"Magrib",ta:"Magrib — மஃக்ரிப்"},
  {en:"Isha",ta:"Isha — இஷா"}
@@ -419,7 +421,7 @@ var KEY="thadabbur_tracker_v1";
 var DEFAULT_ITEMS=THAD_TA.map(function(l,i){return{ta:l,en:THAD_EN[i],sub:THAD_SUB[i]};});
 var store={students:{},announcements:[],currentName:"",lang:"ta",items:null,fees:{},annInit:false,profile:null,studentsMeta:{},deletedStudents:[],adminEmail:"admin@thadabbur.demo",seeded:false,features:{fees:true,announcements:true,prayer:true,history:true,editItems:true},featureMeta:{},deletedFeatures:[]};
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object")store=Object.assign(store,p);}}catch(e){}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}if(window.ThadabburBackend&&window.ThadabburBackend.enabled)window.ThadabburBackend.queueSync();}
 if(!store.items||!store.items.length)store.items=JSON.parse(JSON.stringify(DEFAULT_ITEMS));
 if(!store.fees)store.fees={};
 if(!store.studentsMeta)store.studentsMeta={};
@@ -979,6 +981,8 @@ $("addAnnBtn").addEventListener("click",function(){
 applyLang();
 if(store.profile&&store.profile.name){store.currentName=store.profile.name;showView(isAdminEmail(store.profile.email)&&adminAuthed);}else{showEntry();}
 </script>
+<script>window.THADABBUR_BACKEND={supabaseUrl:"",supabaseAnonKey:""};</script>
+<script src="backend.js"></script>
 <script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
 </body>
 </html>
