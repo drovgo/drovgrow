@@ -111,7 +111,8 @@ textarea.field{min-height:76px;resize:vertical}
 .hidden{display:none!important}
 footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-size:12px;color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(132px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;visibility:hidden;pointer-events:none;background:var(--maroon3);color:#fff;border:2px solid var(--gold);border-radius:999px;padding:8px 16px;font-weight:800;font-size:13px;line-height:1.3;box-shadow:var(--shadow);transition:transform .3s,opacity .3s,visibility .3s;z-index:60;max-width:min(86vw,420px);text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;cursor:pointer;animation:toastLife 2.2s ease forwards}
+@keyframes toastLife{0%,82%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 @media (max-width:430px){.htitle h1{font-size:15px;letter-spacing:.08em}.htitle p{font-size:11px}.logo{width:42px;height:42px;flex-basis:42px}.langbtn{font-size:12.5px;padding:4px 5px}.langbtn .lopt{padding:3px 6px}}
 @media (max-width:380px){.htitle h1{font-size:14px}.sum .v{font-size:19px}.mbtn{width:39px;height:39px}}
 .editrow{border:1.5px solid var(--line);border-radius:16px;padding:11px;margin-top:10px;background:var(--cream)}
@@ -505,7 +506,9 @@ function setFee(name,paid,amount){store.fees[name]={paid:paid,amount:Number(amou
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 var toastTimer=null;
-function toast(msg){var el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+function hideToast(){var el=$("toast");clearTimeout(toastTimer);toastTimer=null;el.classList.remove("show");}
+function toast(msg){var el=$("toast");clearTimeout(toastTimer);el.classList.remove("show");void el.offsetWidth;el.textContent=msg;el.classList.add("show");toastTimer=setTimeout(hideToast,2000);}
+$("toast").addEventListener("click",hideToast);
 
 function markRow(kind,index,label,sub,value){
   var cls=value===true?"done":(value===false?"missed":"");
