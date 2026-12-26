@@ -27,9 +27,9 @@
 /* App Colour themes: Maroon / Green / Violet x Dark / Light (light = half intensity) */
 html[data-theme-color="green"]{--maroon:#0b4d2e;--maroon2:#14663d;--maroon3:#06331e;--shade:6,51,30;--cream:#f2fbf4;--bg:#eef7f0;--bgtop:#d9efdf;--line:#cfe6d4}
 html[data-theme-color="violet"]{--maroon:#3f1473;--maroon2:#5a239e;--maroon3:#28094d;--shade:40,9,77;--cream:#f8f3ff;--bg:#f3eefc;--bgtop:#e4d7f7;--line:#ddd0f2}
-html[data-theme-color="maroon"][data-theme-mode="light"]{--maroon:#a4132c;--maroon2:#c12742;--maroon3:#7d0d20;--shade:125,13,32;--cream:#fff5f2;--bg:#fdeeea;--bgtop:#f8d7d2;--line:#e8b8b0}
-html[data-theme-color="green"][data-theme-mode="light"]{--maroon:#12805a;--maroon2:#1a9e6e;--maroon3:#0b5f42;--shade:11,95,66;--cream:#f2fcf6;--bg:#e8f7ee;--bgtop:#c9ecd8;--line:#a9dcc0}
-html[data-theme-color="violet"][data-theme-mode="light"]{--maroon:#6d28b8;--maroon2:#8438d6;--maroon3:#4f1a8a;--shade:79,26,138;--cream:#faf5ff;--bg:#f1e9fd;--bgtop:#ddc8f7;--line:#c4a6ea}
+html[data-theme-color="maroon"][data-theme-mode="light"]{--maroon:#9c5a62;--maroon2:#b0757d;--maroon3:#7d454e;--shade:125,69,78;--cream:#fff8f6;--bg:#fdf3f1;--bgtop:#f7e3df;--line:#ecd5d0}
+html[data-theme-color="green"][data-theme-mode="light"]{--maroon:#5f9a7d;--maroon2:#77ad8f;--maroon3:#4a7d64;--shade:74,125,100;--cream:#f6fcf7;--bg:#f0f8f2;--bgtop:#e0f0e5;--line:#d5e8da}
+html[data-theme-color="violet"][data-theme-mode="light"]{--maroon:#8a6bb5;--maroon2:#9d82c4;--maroon3:#6f5296;--shade:111,82,150;--cream:#fbf8ff;--bg:#f6f1fd;--bgtop:#ece1fa;--line:#e2d6f3}
 /* Theme picker */
 .themepick{margin-top:16px;background:var(--cream);border:1.5px solid var(--line);border-radius:16px;padding:12px 13px}
 .themepick .tp-title{font-weight:900;font-size:14px}
@@ -188,7 +188,7 @@ section[id]{scroll-margin-top:92px}
 
 /* Light rotating dhikr watermark — behind all screens, never over text */
 #dhikrBg{position:fixed;inset:0;z-index:0;display:grid;place-items:center;overflow:hidden;pointer-events:none;user-select:none}
-#dhikrWord{font-size:min(17vw,118px);font-weight:700;line-height:1.25;color:rgba(154,114,0,.15);white-space:nowrap;transform:rotate(-7deg);transition:opacity 1.1s ease;text-align:center}
+#dhikrWord{font-size:min(17vw,118px);font-weight:700;line-height:1.25;color:rgba(154,114,0,.30);white-space:nowrap;transform:rotate(-7deg);transition:opacity 1.1s ease;text-align:center}
 #dhikrWord.fade{opacity:0}
 @media (prefers-reduced-motion:reduce){#dhikrWord{transition:none}}
 #splash{position:fixed;inset:0;z-index:999;background:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease}
