@@ -144,6 +144,10 @@ section[id]{scroll-margin-top:92px}
 .cal .day.future{opacity:.32;cursor:not-allowed}
 .histrow[data-date]{cursor:pointer;width:100%;background:none;border:none;border-bottom:1px dashed var(--line);text-align:left;color:var(--ink);font:inherit}
 .histrow.seldate{background:var(--cream);border-radius:10px}
+.datebar{flex-wrap:wrap}
+.datepick{flex:1 1 100%;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--gold);border-radius:14px;padding:7px 10px;box-shadow:inset 0 2px 5px rgba(61,6,13,.12)}
+.datepick label{font-size:12px;font-weight:900;color:var(--maroon);white-space:nowrap}
+.datepick input[type=date]{flex:1;min-width:0;border:none;outline:none;background:transparent;font:inherit;font-weight:900;font-size:16px;color:var(--ink);color-scheme:light}
 .datenote{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px;text-align:center}
 </style>
 </head>
@@ -215,6 +219,7 @@ section[id]{scroll-margin-top:92px}
       <div class="dmid"><div class="drel" id="dateRel">இன்று / Today</div><div class="ddate" id="dateDisplay"></div></div>
       <button type="button" class="dnav" id="dateNext" aria-label="Next day">›</button>
       <button type="button" class="dtoday" id="dateToday">இன்று / Today</button>
+      <div class="datepick"><label for="dateInput">📅 Year / Month / Day</label><input type="date" id="dateInput" aria-label="Select year month day"></div>
     </div>
     <div class="datenote" id="dateNote"></div>
 
@@ -272,6 +277,7 @@ section[id]{scroll-margin-top:92px}
       <div class="dmid"><div class="drel" id="admDateRel">இன்று / Today</div><div class="ddate" id="admDateDisplay"></div></div>
       <button type="button" class="dnav" id="admDateNext" aria-label="Next day">›</button>
       <button type="button" class="dtoday" id="admDateToday">இன்று / Today</button>
+      <div class="datepick"><label for="admDateInput">📅 Year / Month / Day</label><input type="date" id="admDateInput" aria-label="Admin select year month day"></div>
     </div>
     <div class="datenote" id="admDateNote"></div>
     <div class="sumgrid">
@@ -571,6 +577,7 @@ function renderStudent(){
   $("dateNext").disabled=selectedDate>=todayStr();
   $("dateToday").disabled=selectedDate===todayStr();
   $("dateToday").textContent=t("dateToday");
+  var di=$("dateInput");di.max=todayStr();if(document.activeElement!==di)di.value=selectedDate;
   $("sumThadLabel").textContent=relShort(selectedDate)+" Thadabbur";
   $("sumPrayerLabel").textContent=relShort(selectedDate)+" Salaah";
   $("sumThad").textContent=thadScore+"/"+items().length;
@@ -633,6 +640,7 @@ function renderAdmin(){
   $("admDateNext").disabled=adminDateSel>=todayStr();
   $("admDateToday").disabled=adminDateSel===todayStr();
   $("admDateToday").textContent=t("dateToday");
+  var adi=$("admDateInput");adi.max=todayStr();if(document.activeElement!==adi)adi.value=adminDateSel;
   $("admTodayLabel").textContent=relShort(adminDateSel)+" "+t("dayAvg");
   $("allStudentsTitle").textContent=t("allStudentsOn")+shortDate(adminDateSel)+" — "+relLabel(adminDateSel);
   var map=allStudents(),names=Object.keys(map);
@@ -812,6 +820,8 @@ $("dateToday").addEventListener("click",function(){setSelectedDate(todayStr());}
 $("admDatePrev").addEventListener("click",function(){setAdminDate(addDays(adminDateSel,-1));});
 $("admDateNext").addEventListener("click",function(){setAdminDate(addDays(adminDateSel,1));});
 $("admDateToday").addEventListener("click",function(){setAdminDate(todayStr());});
+$("dateInput").addEventListener("change",function(){if(this.value)setSelectedDate(this.value);this.value=selectedDate;});
+$("admDateInput").addEventListener("change",function(){if(this.value)setAdminDate(this.value);this.value=adminDateSel;});
 
 document.addEventListener("click",function(e){
   var dEl=e.target.closest("[data-date]");
