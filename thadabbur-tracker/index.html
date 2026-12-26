@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#5c0a14">
-<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json?v=3">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -170,9 +170,9 @@ section[id]{scroll-margin-top:92px}
 
 #splash{position:fixed;inset:0;z-index:999;background:#fff;display:grid;place-items:center;overflow:hidden;transition:opacity .5s ease}
 #splash.hide{opacity:0;pointer-events:none}
-#splash .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:min(22vw,150px);font-weight:700;color:rgba(92,10,20,.06);white-space:nowrap;user-select:none;letter-spacing:.02em}
-#splash .wm2{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:28px;color:rgba(184,134,11,.14);white-space:nowrap;user-select:none}
-#splash .wm3{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:28px;color:rgba(184,134,11,.14);white-space:nowrap;user-select:none}
+#splash .wm{position:absolute;inset:0;display:grid;place-items:center;font-size:min(22vw,150px);font-weight:700;color:rgba(92,10,20,.13);white-space:nowrap;user-select:none;letter-spacing:.02em}
+#splash .wm2{position:absolute;top:12%;left:50%;transform:translateX(-50%);font-size:28px;color:rgba(184,134,11,.30);white-space:nowrap;user-select:none}
+#splash .wm3{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:28px;color:rgba(184,134,11,.30);white-space:nowrap;user-select:none}
 #splash .inner{position:relative;text-align:center}
 #splash img{width:190px;height:190px;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(184,134,11,.35))}
 #splash h1{margin-top:18px;font-size:26px;letter-spacing:.14em;color:var(--maroon)}
@@ -1009,6 +1009,6 @@ if(store.profile&&store.profile.name){store.currentName=store.profile.name;showV
 </script>
 <script>window.THADABBUR_BACKEND={supabaseUrl:"https://ccngagjfdahtknanvwsx.supabase.co",supabaseAnonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjbmdhZ2pmZGFodGtuYW52d3N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDI5NDYsImV4cCI6MjExMzg3ODk0Nn0.CzYP_Aieea4wOtOFpiXW3QxjMffBwmppHy-JVygD4es"};</script>
 <script src="backend.js"></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=3").catch(function(){});});}</script>
 </body>
 </html>
