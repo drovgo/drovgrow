@@ -130,6 +130,21 @@ footer{max-width:560px;margin:22px auto 0;padding:0 14px;text-align:center;font-
 .bottomnav button .ic{display:block;font-size:20px;line-height:1.1}
 .bottomnav button.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 section[id]{scroll-margin-top:92px}
+.datebar{display:flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(160deg,var(--maroon2),var(--maroon3));border:2px solid var(--gold);border-radius:20px;box-shadow:var(--shadow3d);padding:10px;color:#fff}
+.datebar .dnav{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff;color:var(--maroon);font-size:22px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.datebar .dnav:active{transform:translateY(2px);box-shadow:none}
+.datebar .dnav:disabled{opacity:.35;cursor:not-allowed}
+.datebar .dmid{flex:1;min-width:0;text-align:center}
+.datebar .drel{font-size:12px;font-weight:900;color:var(--gold2);letter-spacing:.05em}
+.datebar .ddate{font-size:15.5px;font-weight:900;line-height:1.3}
+.datebar .dtoday{flex:0 0 auto;border:2px solid #111;border-radius:999px;padding:9px 12px;font-weight:900;font-size:13px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.datebar .dtoday:disabled{opacity:.45;cursor:not-allowed}
+.cal button.day{font:inherit;cursor:pointer;color:var(--ink);padding:0}
+.cal .day.selected{outline:3px solid var(--gold);outline-offset:1px;background:linear-gradient(165deg,#fff7dd,#f6e3ae);font-weight:900}
+.cal .day.future{opacity:.32;cursor:not-allowed}
+.histrow[data-date]{cursor:pointer;width:100%;background:none;border:none;border-bottom:1px dashed var(--line);text-align:left;color:var(--ink);font:inherit}
+.histrow.seldate{background:var(--cream);border-radius:10px}
+.datenote{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:8px;text-align:center}
 </style>
 </head>
 <body>
@@ -195,9 +210,17 @@ section[id]{scroll-margin-top:92px}
       <div class="namerow"><button class="btn" id="editProfile" type="button" data-i18n="editProfile">✏️ Edit Profile</button></div>
     </section>
 
+    <div class="datebar" aria-label="Date selector">
+      <button type="button" class="dnav" id="datePrev" aria-label="Previous day">‹</button>
+      <div class="dmid"><div class="drel" id="dateRel">இன்று / Today</div><div class="ddate" id="dateDisplay"></div></div>
+      <button type="button" class="dnav" id="dateNext" aria-label="Next day">›</button>
+      <button type="button" class="dtoday" id="dateToday">இன்று / Today</button>
+    </div>
+    <div class="datenote" id="dateNote"></div>
+
     <div class="sumgrid">
-      <div class="sum a"><div class="v" id="sumThad">0/6</div><div class="l" data-i18n="todayThad">இன்றைய Thadabbur</div></div>
-      <div class="sum b"><div class="v" id="sumPrayer">0/5</div><div class="l" data-i18n="todayPrayer">இன்றைய Salaah</div></div>
+      <div class="sum a"><div class="v" id="sumThad">0/6</div><div class="l" id="sumThadLabel">இன்றைய Thadabbur</div></div>
+      <div class="sum b"><div class="v" id="sumPrayer">0/5</div><div class="l" id="sumPrayerLabel">இன்றைய Salaah</div></div>
       <div class="sum c"><div class="v" id="sumStreak">0</div><div class="l" data-i18n="streak">Streak நாட்கள் 🔥</div></div>
     </div>
     <div class="card" style="padding:13px 16px">
@@ -244,14 +267,21 @@ section[id]{scroll-margin-top:92px}
       <div class="name" data-i18n="teacher">Teacher / Admin</div>
       <div class="date" id="adminDate"></div>
     </section>
+    <div class="datebar" aria-label="Admin date selector">
+      <button type="button" class="dnav" id="admDatePrev" aria-label="Previous day">‹</button>
+      <div class="dmid"><div class="drel" id="admDateRel">இன்று / Today</div><div class="ddate" id="admDateDisplay"></div></div>
+      <button type="button" class="dnav" id="admDateNext" aria-label="Next day">›</button>
+      <button type="button" class="dtoday" id="admDateToday">இன்று / Today</button>
+    </div>
+    <div class="datenote" id="admDateNote"></div>
     <div class="sumgrid">
       <div class="sum a"><div class="v" id="admStudents">0</div><div class="l" data-i18n="students">Students</div></div>
-      <div class="sum b"><div class="v" id="admToday">0%</div><div class="l" data-i18n="todayAvg">இன்று average</div></div>
+      <div class="sum b"><div class="v" id="admToday">0%</div><div class="l" id="admTodayLabel">இன்று average</div></div>
       <div class="sum c"><div class="v" id="admMonth">0%</div><div class="l" data-i18n="monthAvg">மாத average</div></div>
     </div>
 
     <section class="card">
-      <h2 data-i18n="allStudents">All Students — இன்றைய நிலை</h2>
+      <h2 id="allStudentsTitle">All Students — இன்றைய நிலை</h2>
       <p class="sub" data-i18n="tapStudent">Student-ஐ தொட்டா full detail வரும்</p>
       <div id="studentList"></div>
       <div id="studentDetail"></div>
@@ -351,7 +381,7 @@ var I18N={
   tagline:"தினமும் சிந்தனை • Daily Reflection",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண ஆரம்பிங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",navHome:"முகப்பு Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"},
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees நிலை இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், புது item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",dateToday:"இன்று / Today",dateYesterday:"நேற்று / Yesterday",datePast:"Past date — tick பண்ணலாம்",futureBlocked:"Future date tick பண்ண முடியாது — இன்று வரை மட்டும்",dateHint:"‹ › date மாத்துங்க — பழைய நாள் tick-ம் இங்க பண்ணலாம்",admDateHint:"Date மாத்தினா எல்லா students அந்த நாள் detail தெரியும்",selThad:"Thadabbur",selPrayer:"Salaah",dayAvg:"average",allStudentsOn:"All Students — ",navHome:"முகப்பு Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"},
  en:{student:"Student",studentSub:"Student view",admin:"Teacher / Admin",adminSub:"Teacher view",save:"Save",
   todayThad:"இன்றைய Thadabbur",todayPrayer:"இன்றைய Salaah",streak:"Streak நாட்கள் 🔥",monthProgress:"இந்த மாத progress",
   dailyThad:"Daily Thadabbur",tickHint:"Done-னா green ✓, miss-னா red ✗ tap பண்ணுங்க",
@@ -364,7 +394,7 @@ var I18N={
   tagline:"Daily Reflection • தினமும் சிந்தனை",saved:"Save ஆச்சு ✓",nameFirst:"முதல்ல உங்க பேர் போடுங்க / Enter your name",
   annAdded:"Announcement publish ஆச்சு ✓",fillAnn:"Title + message ரெண்டும் போடுங்க",demo:"Demo",
   monthOf:function(a,b){return "இந்த மாதம் "+a+" / "+b+" tick";},noHistory:"இன்னும் history இல்ல — இன்னைக்கு tick பண்ண start பண்ணுங்க",
-  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",navHome:"முகப்பு Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"}
+  thadWord:"Thadabbur",salaahWord:"Salaah",monthWord:"மாதம்",streakWord:"Streak",fees:"Fees — கட்டணம்",feesHint:"இந்த மாத fees status இங்க தெரியும்",editItems:"Edit Daily Thadabbur Items",editItemsHint:"Time / text மாத்தலாம், new item add பண்ணலாம் — students-க்கு உடனே தெரியும்",addItem:"Add Item",feesAdmin:"Fees — Collect பண்ணியாச்சா?",paid:"Paid ✓ கட்டியாச்சு",pending:"Pending — கட்டல",markPaid:"Paid ஆச்சு",markPending:"Pending ஆக்கு",edit:"Edit",del:"Delete",itemSaved:"Item save ஆச்சு ✓",itemAdded:"Item add ஆச்சு ✓",itemDeleted:"Item delete ஆச்சு",annSaved:"Announcement update ஆச்சு ✓",annDeleted:"Announcement delete ஆச்சு",feeSaved:"Fees update ஆச்சு ✓",totalCollected:"Total collected",thisMonth:"இந்த மாதம்",entryHint:"முதல்ல இந்த 3 detail மட்டும் போடுங்க — போதும்",entryTitle:"Entry — உங்க detail",entryBtn:"Save — உள்ளே போங்க",cancel:"Cancel",otpNote:"Real version-ல இந்த email-க்கு OTP வரும், அத வச்சு login. இப்ப demo — detail இந்த phone-ல save ஆகும்.",editProfile:"✏️ Edit Profile",adminGateHint:"Admin Email ID போடுங்க — அந்த email தான் admin open பண்ணும்",adminOpen:"Admin Open பண்ணுங்க",adminGateNote:"Demo admin email: admin@thadabbur.demo — real version-ல OMJ / Altaf admin email set பண்ணுவோம். அதே email எந்த phone-ல போட்டாலும் admin open ஆகும்.",addStudent:"Add Student",addStudentHint:"புது student — Name, Mobile, Email மட்டும் போதும்",adminSettings:"Admin Settings",adminSettingsHint:"Main admin email — இந்த email போட்டா தான் admin open ஆகும்",lockAdmin:"Lock Admin",fill3:"Name, Mobile, Email — 3-ம் சரியா போடுங்க",stuAdded:"Student add ஆச்சு ✓",stuSaved:"Student save ஆச்சு ✓",stuDeleted:"Student delete ஆச்சு",stuExists:"இந்த பேர் ஏற்கனவே இருக்கு",adminWelcome:"Admin open ஆச்சு ✓",adminWrong:"இது admin email இல்ல",adminEmailSaved:"Admin email save ஆச்சு ✓",confirmDelete:"Delete பண்ணவா? மறுபடி வராது.",dateToday:"இன்று / Today",dateYesterday:"நேற்று / Yesterday",datePast:"Past date — tick பண்ணலாம்",futureBlocked:"Future date tick பண்ண முடியாது — இன்று வரை மட்டும்",dateHint:"‹ › date மாத்துங்க — பழைய நாள் tick-ம் இங்க பண்ணலாம்",admDateHint:"Date மாத்தினா எல்லா students அந்த நாள் detail தெரியும்",selThad:"Thadabbur",selPrayer:"Salaah",dayAvg:"average",allStudentsOn:"All Students — ",navHome:"முகப்பு Home",navThad:"Thadabbur",navHistory:"History",navAdmin:"Admin"}
 };
 var SEED_STUDENTS=["Muhammad Umar","Aisha Fathima","Bilal Ahmed","Maryam Noor","Yusuf Ibrahim","Khadija Bee"];
 var SEED_ANN=[
@@ -395,6 +425,11 @@ function todayStr(){return dstr(new Date());}
 function addDays(s,n){var d=new Date(s+"T12:00:00");d.setDate(d.getDate()+n);return dstr(d);}
 function fmtDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}
 function monthPrefix(){return todayStr().slice(0,7);}
+var selectedDate=todayStr();var adminDateSel=todayStr();
+function relLabel(s){if(s===todayStr())return t("dateToday");if(s===addDays(todayStr(),-1))return t("dateYesterday");return t("datePast");}
+function relShort(s){if(s===todayStr())return "இன்று";if(s===addDays(todayStr(),-1))return "நேற்று";return shortDate(s);}
+function shortDate(s){var d=new Date(s+"T12:00:00");return d.toLocaleDateString(lang()==="ta"?"ta-IN":"en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});}
+function clampDate(s){return s>todayStr()?todayStr():s;}
 
 /* ---------- Seed demo data (deterministic, not stored) ---------- */
 function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0;}return Math.abs(h);}
@@ -458,8 +493,8 @@ function dayOf(student,date){
   return d;
 }
 function countTicks(arr){return arr.filter(function(x){return x===true;}).length;}
-function monthStats(student){
-  var pre=monthPrefix(),ticks=0,possible=0;
+function monthStats(student,ref){
+  var pre=(ref||todayStr()).slice(0,7),ticks=0,possible=0;
   Object.keys(student.days).forEach(function(date){
     if(date.slice(0,7)!==pre)return;
     var d=student.days[date];
@@ -470,9 +505,9 @@ function monthStats(student){
   if(possible===0)possible=items().length+5;
   return{ticks:ticks,possible:possible,pct:possible?Math.round(ticks/possible*100):0};
 }
-function streakOf(student){
-  var streak=0,date=todayStr();
-  // today counts only if already strong; otherwise streak runs through yesterday
+function streakOf(student,ref){
+  var streak=0,date=ref||todayStr();
+  // selected day counts only if already strong; otherwise streak runs through previous day
   var td=dayOf(student,date);
   if(countTicks(td.thad)>=Math.max(1,items().length-1))streak++;
   date=addDays(date,-1);
@@ -527,14 +562,23 @@ function renderStudent(){
   $("todayDate").textContent=fmtDate(todayStr());
   var prof=store.profile||{};$("profileLine").textContent=[prof.mobile,prof.email].filter(Boolean).join(" • ");
   var student=name?ensureStudent(name):{days:{}};
-  var today=dayOf(student,todayStr());
+  selectedDate=clampDate(selectedDate);
+  var today=dayOf(student,selectedDate);
   var thadScore=countTicks(today.thad),prayerScore=countTicks(today.prayer);
+  $("dateRel").textContent=relLabel(selectedDate);
+  $("dateDisplay").textContent=fmtDate(selectedDate);
+  $("dateNote").textContent=t("dateHint");
+  $("dateNext").disabled=selectedDate>=todayStr();
+  $("dateToday").disabled=selectedDate===todayStr();
+  $("dateToday").textContent=t("dateToday");
+  $("sumThadLabel").textContent=relShort(selectedDate)+" Thadabbur";
+  $("sumPrayerLabel").textContent=relShort(selectedDate)+" Salaah";
   $("sumThad").textContent=thadScore+"/"+items().length;
   $("sumPrayer").textContent=prayerScore+"/5";
-  $("sumStreak").textContent=streakOf(student);
+  $("sumStreak").textContent=streakOf(student,selectedDate);
   $("thadChip").textContent=thadScore+"/"+items().length;
   $("prayerChip").textContent=prayerScore+"/5";
-  var ms=monthStats(student);
+  var ms=monthStats(student,selectedDate);
   $("monthPct").textContent=ms.pct+"%";
   $("monthBar").style.width=ms.pct+"%";
   $("monthLabel").textContent=t("monthOf")(ms.ticks,ms.possible);
@@ -545,26 +589,26 @@ function renderStudent(){
   $("prayerList").innerHTML=PRAYERS.map(function(p,i){return markRow("prayer",i,p.ta,"",today.prayer[i]);}).join("");
 
   // Calendar
-  var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+  var now=new Date(selectedDate+"T12:00:00"),y=now.getFullYear(),m=now.getMonth();
   var firstDow=new Date(y,m,1).getDay(),daysInMonth=new Date(y,m+1,0).getDate();
   var dows=lang()==="ta"?["ஞா","தி","செ","பு","வி","வெ","ச"] :["Su","Mo","Tu","We","Th","Fr","Sa"];
   var cal=dows.map(function(d){return '<div class="dow">'+d+'</div>';}).join("");
   for(var e=0;e<firstDow;e++)cal+='<div class="day empty"></div>';
   for(var d=1;d<=daysInMonth;d++){
-    var s=dstr(new Date(y,m,d)),cls="day"+(s===todayStr()?" today":"");
+    var s=dstr(new Date(y,m,d)),cls="day"+(s===todayStr()?" today":"")+(s===selectedDate?" selected":"")+(s>todayStr()?" future":"");
     var rec=student.days[s];
     if(rec){var sc=countTicks(rec.thad)+countTicks(rec.prayer);cls+=sc>=9?" good":(sc>=5?" mid":" low");}
-    cal+='<div class="'+cls+'">'+d+'</div>';
+    cal+='<button type="button" class="'+cls+'" data-date="'+s+'"'+(s>todayStr()?" disabled":"")+' aria-label="'+esc(fmtDate(s))+'">'+d+'</button>';
   }
   $("calendar").innerHTML=cal;
 
   // History list (last 7 recorded days, newest first)
-  var dates=Object.keys(student.days).sort().reverse().slice(0,7);
+  var dates=Object.keys(student.days).filter(function(x){return x<=todayStr();}).sort().reverse().slice(0,14);
   $("historyList").innerHTML=dates.length?dates.map(function(s){
     var rec=student.days[s];
-    return '<div class="histrow"><span>'+esc(fmtDate(s))+'</span><span>'
-      +'<span class="pill g">'+t("thadWord")+' '+countTicks(rec.thad)+'/6</span> '
-      +'<span class="pill y">'+t("salaahWord")+' '+countTicks(rec.prayer)+'/5</span></span></div>';
+    return '<button type="button" class="histrow'+(s===selectedDate?" seldate":"")+'" data-date="'+s+'"><span>'+esc(fmtDate(s))+'<br><small>'+esc(relLabel(s))+'</small></span><span>'
+      +'<span class="pill g">'+t("thadWord")+' '+countTicks(rec.thad)+'/'+items().length+'</span> '
+      +'<span class="pill y">'+t("salaahWord")+' '+countTicks(rec.prayer)+'/5</span></span></button>';
   }).join(""):'<p class="note">'+esc(t("noHistory"))+'</p>';
 
   renderAnnouncements();
@@ -581,13 +625,22 @@ function renderAnnouncements(){
 /* ---------- Admin ---------- */
 var selectedStudent="";var editingStudent="";var adminAuthed=false;
 function renderAdmin(){
+  adminDateSel=clampDate(adminDateSel);
   $("adminDate").textContent=fmtDate(todayStr());
+  $("admDateRel").textContent=relLabel(adminDateSel);
+  $("admDateDisplay").textContent=fmtDate(adminDateSel);
+  $("admDateNote").textContent=t("admDateHint");
+  $("admDateNext").disabled=adminDateSel>=todayStr();
+  $("admDateToday").disabled=adminDateSel===todayStr();
+  $("admDateToday").textContent=t("dateToday");
+  $("admTodayLabel").textContent=relShort(adminDateSel)+" "+t("dayAvg");
+  $("allStudentsTitle").textContent=t("allStudentsOn")+shortDate(adminDateSel)+" — "+relLabel(adminDateSel);
   var map=allStudents(),names=Object.keys(map);
   var todayPcts=[],monthPcts=[];
   var rows=names.map(function(name){
-    var st=map[name],today=dayOf(st,todayStr());
+    var st=map[name],today=dayOf(st,adminDateSel);
     var th=countTicks(today.thad),pr=countTicks(today.prayer);
-    var ms=monthStats(st);
+    var ms=monthStats(st,adminDateSel);
     todayPcts.push((th+pr)/(items().length+5)*100);monthPcts.push(ms.pct);
     return{name:name,st:st,th:th,pr:pr,ms:ms};
   }).sort(function(a,b){return (b.th+b.pr)-(a.th+a.pr);});
@@ -599,7 +652,7 @@ function renderAdmin(){
     var meta=metaOf(r.name),contact=[meta.mobile,meta.email].filter(Boolean).join(" • ");
     var html='<div class="stuwrap"><button type="button" class="stu" data-student="'+esc(r.name)+'">'
       +'<span class="avatar">'+initial+'</span>'
-      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(meta.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st)+(contact?"<br>"+esc(contact):"")+'</span></span>'
+      +'<span class="who"><b>'+esc(r.name)+'</b><span>'+(meta.demo?esc(t("demo"))+" • ":"")+t("monthWord")+' '+r.ms.pct+'% • '+t("streakWord")+' '+streakOf(r.st,adminDateSel)+(contact?"<br>"+esc(contact):"")+'</span></span>'
       +'<span class="nums">'+t("thadWord")+' '+r.th+'/'+items().length+'<br>'+t("salaahWord")+' '+r.pr+'/5</span>'
       +'</button>'
       +'<div class="btnrow"><button type="button" class="btn ghost" data-stu-edit="'+esc(r.name)+'">✏️ '+esc(t("edit"))+'</button>'
@@ -626,9 +679,9 @@ function renderAdmin(){
 function renderStudentDetail(map){
   var box=$("studentDetail");
   if(!selectedStudent||!map[selectedStudent]){box.innerHTML="";return;}
-  var st=map[selectedStudent],today=dayOf(st,todayStr());
+  var st=map[selectedStudent],today=dayOf(st,adminDateSel);
   var labels=items().map(function(it){return it.ta;});
-  var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(todayStr()))+'</h3>';
+  var html='<div class="detail"><h3>'+esc(selectedStudent)+' — '+esc(fmtDate(adminDateSel))+' ('+esc(relLabel(adminDateSel))+')</h3>';
   labels.forEach(function(l,i){
     var v=today.thad[i];
     html+='<div class="minirow"><span>'+esc(l)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
@@ -637,7 +690,7 @@ function renderStudentDetail(map){
     var v=today.prayer[i];
     html+='<div class="minirow"><span>'+esc(p.ta)+'</span><span class="pill '+(v===true?"g":(v===false?"r":"y"))+'">'+(v===true?"✓":(v===false?"✗":"—"))+'</span></div>';
   });
-  var ms=monthStats(st);
+  var ms=monthStats(st,adminDateSel);
   html+='<div class="minirow"><b>'+esc(t("monthProgress"))+'</b><b>'+ms.pct+'% ('+ms.ticks+'/'+ms.possible+')</b></div></div>';
   box.innerHTML=html;
 }
@@ -744,12 +797,31 @@ $("addStudentBtn").addEventListener("click",function(){
   renderAdmin();toast(t("stuAdded"));
 });
 
+function setSelectedDate(s,scroll){
+  if(s>todayStr()){toast(t("futureBlocked"));return;}
+  selectedDate=s;renderStudent();
+  if(scroll)$("secThad").scrollIntoView({behavior:"smooth"});
+}
+function setAdminDate(s){
+  if(s>todayStr()){toast(t("futureBlocked"));return;}
+  adminDateSel=s;renderAdmin();
+}
+$("datePrev").addEventListener("click",function(){setSelectedDate(addDays(selectedDate,-1));});
+$("dateNext").addEventListener("click",function(){setSelectedDate(addDays(selectedDate,1));});
+$("dateToday").addEventListener("click",function(){setSelectedDate(todayStr());});
+$("admDatePrev").addEventListener("click",function(){setAdminDate(addDays(adminDateSel,-1));});
+$("admDateNext").addEventListener("click",function(){setAdminDate(addDays(adminDateSel,1));});
+$("admDateToday").addEventListener("click",function(){setAdminDate(todayStr());});
+
 document.addEventListener("click",function(e){
+  var dEl=e.target.closest("[data-date]");
+  if(dEl){setSelectedDate(dEl.getAttribute("data-date"),true);return;}
   var btn=e.target.closest(".mbtn");
   if(btn){
     var name=store.currentName;
     if(!name){toast(t("nameFirst"));showEntry();return;}
-    var student=ensureStudent(name),date=todayStr();
+    if(selectedDate>todayStr()){toast(t("futureBlocked"));return;}
+    var student=ensureStudent(name),date=selectedDate;
     if(!student.days[date])student.days[date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
     var kind=btn.getAttribute("data-kind"),i=Number(btn.getAttribute("data-i")),v=btn.getAttribute("data-v")==="true";
     // tapping the same mark again clears it
