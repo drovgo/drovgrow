@@ -1,5 +1,5 @@
-const CACHE = "thadabbur-v11-maroon-icon";
-const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=5", "./icon.svg?v=4"];
+const CACHE = "thadabbur-v12-fast-en";
+const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=5", "./icon.svg?v=4", "./icon-320.svg?v=1"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -8,11 +8,15 @@ self.addEventListener("activate", e => {
 });
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const url = new URL(e.request.url);
+  if (url.origin !== location.origin) return; // never cache Supabase/API responses
   e.respondWith(
     fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+      }
       return res;
-    }).catch(() => caches.match(e.request).then(r => r || caches.match("./index.html")))
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./index.html")))
   );
 });
