@@ -443,6 +443,65 @@
   html[data-mode="dark"] .hp-product{background:#fff;color:#171321}
   html[data-mode="dark"] .hp-product span{color:#5B5568}
   @media(prefers-reduced-motion:reduce){body,header{transition:none}}
+
+  /* ===== Live Apps showcase: DrovGo + DrovVault (premium proof) ===== */
+  .showcase{background:radial-gradient(900px 480px at 15% 0%,rgba(245,196,81,.28),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(124,58,237,.45),transparent 60%),linear-gradient(160deg,#1C0D26,#2E123B 55%,#120A1E);color:#fff;position:relative;overflow:hidden}
+  .showcase .sec-kicker{color:var(--gold-light)}
+  .showcase h2{color:#fff}.showcase .sec-sub{color:#E9DFF5}
+  .show-grid{display:grid;gap:28px;margin-top:36px}
+  @media(min-width:900px){.show-grid{grid-template-columns:1fr 1fr}}
+  .show-card{background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.04));border:1.5px solid rgba(245,196,81,.55);border-radius:30px;padding:28px 24px 26px;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25);position:relative;overflow:hidden}
+  .show-card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none}
+  .show-card:hover::before{transform:translateX(120%)}
+  .show-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .show-logo{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#fff;border:1.5px solid var(--gold-light);box-shadow:0 12px 26px rgba(0,0,0,.4)}
+  .show-logo.go{background:linear-gradient(145deg,#7A3FA3,#2E123B)}
+  .show-logo.vault{background:linear-gradient(145deg,#0E7A4A,#052E22)}
+  .show-head h3{font-size:26px;letter-spacing:-.4px}
+  .show-head h3 .g{color:var(--gold-light)}
+  .live-pill{margin-left:auto;flex:none;background:linear-gradient(145deg,#16A34A,#052E22);color:#fff;font-size:12px;font-weight:900;letter-spacing:.8px;padding:6px 13px;border-radius:999px;border:1.5px solid #86EFAC;box-shadow:0 8px 20px rgba(22,163,74,.45)}
+  .show-card>p{color:#E9DFF5;font-size:15.5px;margin:8px 0 18px}
+  .show-phone{display:block;text-decoration:none;color:#171321;max-width:330px;margin:0 auto;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .show-phone:hover,.show-phone:active{transform:perspective(1100px) rotateY(-4deg) rotateX(1deg) translateY(-8px) scale(1.015)}
+  .show-phone .phone{width:100%}
+  .mini{padding:44px 18px 16px;display:flex;flex-direction:column;gap:12px;flex:1;background:linear-gradient(170deg,#fff,#F6F1FA)}
+  .mini-top{display:flex;align-items:center;justify-content:space-between;font-weight:900;font-size:19px}
+  .mini-top .g{color:#B8860B}.mini-top .v{color:#0E7A4A}
+  .mini-toggle{font-size:11px;font-weight:800;border:1.5px solid #171321;border-radius:999px;padding:4px 10px;background:#fff}
+  .mini-hi{font-weight:800;font-size:15px}
+  .mini-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1.5px solid #E7DFF2;border-radius:18px;padding:6px}
+  .mini-seg span{text-align:center;font-weight:900;font-size:14px;padding:12px 4px;border-radius:13px;color:#5B5568}
+  .mini-seg .on-ride{background:linear-gradient(145deg,#7A3FA3,#2E123B);color:#fff;box-shadow:0 8px 18px rgba(46,18,59,.35)}
+  .mini-seg .on-food{background:linear-gradient(145deg,#16A34A,#052E22);color:#fff}
+  .mini-box{background:#fff;border:1.5px solid #E7DFF2;border-radius:18px;padding:14px;box-shadow:0 10px 24px rgba(46,18,59,.08)}
+  .mini-box small{display:block;color:#8A8199;font-weight:800;letter-spacing:.8px;font-size:10.5px}
+  .mini-box b{font-size:16px}
+  .mini-map{height:96px;border-radius:18px;border:1.5px solid #E7DFF2;background:linear-gradient(135deg,#E8F5E9 0 40%,#FFF8E1 40% 65%,#EDE7F6 65%);position:relative;overflow:hidden}
+  .mini-map::after{content:"";position:absolute;left:18%;top:62%;width:14px;height:14px;border-radius:50%;background:#16A34A;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+  .mini-map::before{content:"";position:absolute;left:24%;top:58%;width:58%;height:3px;background:repeating-linear-gradient(90deg,#7A3FA3 0 10px,transparent 10px 18px);transform:rotate(-18deg);transform-origin:left}
+  .mini-task{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#fff;border:2px solid #111;border-radius:22px;padding:7px;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+  .mini-task span{text-align:center;font-size:11.5px;font-weight:900;color:#fff;background:linear-gradient(145deg,#7A3FA3,#2E123B);border-radius:15px;padding:10px 2px}
+  .mini-task .sel{outline:2.5px solid #F5C451;outline-offset:1px}
+  .mini-task .food{background:linear-gradient(145deg,#16A34A,#052E22)}
+  .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mini-tile{background:#fff;border:1.5px solid #E7DFF2;border-radius:18px;padding:14px;box-shadow:0 10px 24px rgba(46,18,59,.08)}
+  .mini-tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:8px}
+  .mini-tile b{display:block;font-size:14.5px}.mini-tile span{font-size:12px;color:#5B5568;font-weight:700}
+  .show-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 18px}
+  .show-chips span{font-size:12.5px;font-weight:800;color:#FFF3D6;background:rgba(245,196,81,.14);border:1px solid rgba(245,196,81,.6);padding:6px 12px;border-radius:999px}
+  .show-cta{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(145deg,var(--gold-light),#B8860B);color:#241040;font-weight:900;font-size:16.5px;padding:16px;border-radius:999px;text-decoration:none;border:1.5px solid #FFE27A;box-shadow:0 18px 38px rgba(184,134,11,.45);transition:transform .2s ease}
+  .show-cta:hover{transform:translateY(-3px)}
+  .show-note{text-align:center;color:#C9BEDD;font-size:13px;margin-top:12px;font-weight:700}
+  .proof-bar{display:grid;gap:12px;margin-top:30px}
+  @media(min-width:760px){.proof-bar{grid-template-columns:repeat(4,1fr)}}
+  .proof{background:rgba(255,255,255,.07);border:1px solid rgba(245,196,81,.45);border-radius:20px;padding:18px;text-align:center}
+  .proof b{display:block;font-size:24px;color:var(--gold-light)}
+  .proof span{font-size:13.5px;color:#E9DFF5;font-weight:700}
+  /* Top colour picker (header) + bottom picker both stay */
+  .dg-picker-top{position:static;box-shadow:none;padding:6px 8px;gap:6px}
+  .dg-picker-top .dg-accent-btn{width:22px;height:22px}
+  .dg-picker-top .dg-mode-btn{padding:4px 8px;font-size:11.5px}
+  @media(max-width:640px){.dg-picker-top .dg-mode{display:none}.dg-picker-top{padding:5px 7px}}
 </style>
 </head>
 <body>
@@ -457,6 +516,7 @@
       </span>
     </a>
     <nav class="nav-links" aria-label="Main">
+      <a href="#live-apps">Live Apps</a>
       <a href="#services">Services</a>
       <a href="#models">Models</a>
       <a href="#demo">Live Demo</a>
@@ -465,6 +525,15 @@
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </nav>
+    <div class="dg-picker dg-picker-top" role="group" aria-label="App Colour">
+      <button type="button" class="dg-accent-btn dg-accent-maroon" data-dg-accent="maroon" aria-pressed="false" title="Maroon" aria-label="Maroon app colour"></button>
+      <button type="button" class="dg-accent-btn dg-accent-green" data-dg-accent="green" aria-pressed="false" title="Green" aria-label="Green app colour"></button>
+      <button type="button" class="dg-accent-btn dg-accent-violet" data-dg-accent="violet" aria-pressed="true" title="Violet" aria-label="Violet app colour"></button>
+      <span class="dg-mode" role="group" aria-label="Dark or light mode">
+        <button type="button" class="dg-mode-btn" data-dg-mode="dark" aria-pressed="false">Dark</button>
+        <button type="button" class="dg-mode-btn" data-dg-mode="light" aria-pressed="true">Light</button>
+      </span>
+    </div>
     <a class="btn btn-wa btn-sm wa-link" data-msg="Hello DrovGrow, I want a website for my business. Please share details." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20I%20want%20a%20website%20for%20my%20business.%20Please%20share%20details." target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
       WhatsApp
@@ -522,6 +591,68 @@
      </div>
     </div>
   </div>
+
+
+  <!-- LIVE APPS SHOWCASE -->
+  <section id="live-apps" class="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="sec-kicker">✦ Our Own Live Apps · நாங்களே build பண்ணினது</p>
+        <h2>சொல்றது மட்டும் இல்ல — live app-ஐ தொட்டு, நீங்களே try பண்ணி பாருங்க</h2>
+        <p class="sec-sub">Phone-ஐ tap பண்ணினா உண்மையான app open ஆகும். இதே premium quality-ல உங்க business app / website-ம் ready பண்ணி தரோம்.</p>
+      </div>
+      <div class="show-grid">
+        <article class="show-card">
+          <div class="show-head"><span class="show-logo go">D</span><h3>Drov<span class="g">Go</span></h3><span class="live-pill">● LIVE APP</span></div>
+          <p>Ride + Food super-app — customer, driver, store, admin எல்லாம் ஒரே app-ல. Ledger, OTP, Tamil / EN, premium taskbar எல்லாம் உள்ள இருக்கு.</p>
+          <a class="show-phone" href="https://drovgo.in" target="_blank" rel="noopener" aria-label="Open DrovGo live app">
+            <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+              <div class="mini">
+                <div class="mini-top"><span>Drov<span class="g">Go</span></span><span class="mini-toggle">தமிழ் / EN</span></div>
+                <div class="mini-hi">Hi, Riders 👋</div>
+                <div class="mini-seg"><span class="on-ride">🚗 Ride · Auto &amp; Cab</span><span>🍔 Food &amp; More</span></div>
+                <div class="mini-box"><small>PICKUP LOCATION</small><b>Adirampattinam Town</b><small style="margin-top:8px">WHERE TO?</small><b>Bus stand, hospital…</b></div>
+                <div class="mini-map"></div>
+                <div class="mini-task"><span class="sel">🚗<br>Ride</span><span class="food">🍔<br>Food</span><span>🧑‍✈️<br>Driver</span><span>🛡️<br>Admin</span></div>
+              </div>
+            </div></div>
+          </a>
+          <div class="show-chips"><span>🚗 Ride Booking</span><span>🍔 Food Delivery</span><span>🧑‍✈️ Driver App</span><span>🛡️ Admin Panel</span><span>📒 Ledger</span><span>🎨 App Colour</span></div>
+          <a class="show-cta" href="https://drovgo.in" target="_blank" rel="noopener">▶ DrovGo Live Try பண்ணுங்க</a>
+          <p class="show-note">drovgo.in · Phone-ல install பண்ணியும் use பண்ணலாம்</p>
+        </article>
+        <article class="show-card">
+          <div class="show-head"><span class="show-logo vault">V</span><h3>Drov<span class="g">Vault</span></h3><span class="live-pill">● LIVE APP</span></div>
+          <p>Personal life-vault — Aadhaar, cards, bills, notes எல்லாம் PIN lock-ஓட safe-ஆ, cloud sync-ஓட. Family எல்லாருக்கும் easy.</p>
+          <a class="show-phone" href="https://drovgo.github.io/DrovVault/" target="_blank" rel="noopener" aria-label="Open DrovVault live app">
+            <div class="phone"><div class="phone-screen"><div class="phone-notch"></div>
+              <div class="mini">
+                <div class="mini-top"><span>Drov<span class="v">Vault</span></span><span class="mini-toggle">தமிழ் / EN</span></div>
+                <div class="mini-hi">Hi 👋 Your Vault</div>
+                <div class="mini-grid">
+                  <div class="mini-tile"><span class="ic" style="background:#EDE7F6">🪪</span><b>Govt Proofs</b><span>Aadhaar, PAN, RC…</span></div>
+                  <div class="mini-tile"><span class="ic" style="background:#E0F2F1">💳</span><b>Cards</b><span>CVV masked, safe</span></div>
+                  <div class="mini-tile"><span class="ic" style="background:#FFF8E1">🧾</span><b>Bills &amp; Warranty</b><span>Expiry reminder</span></div>
+                  <div class="mini-tile"><span class="ic" style="background:#FCE4EC">🔐</span><b>Passwords</b><span>PIN lock protection</span></div>
+                </div>
+                <div class="mini-box"><small>CLOUD SYNC</small><b>☁️ Saved &amp; synced</b></div>
+                <div class="mini-task"><span class="sel">🏠<br>Home</span><span>🗄️<br>Vault</span><span>📝<br>Notes</span><span>⚙️<br>Settings</span></div>
+              </div>
+            </div></div>
+          </a>
+          <div class="show-chips"><span>🔐 PIN Lock</span><span>☁️ Cloud Sync</span><span>📸 Photo Crop</span><span>📝 Notes</span><span>🎨 App Colour</span><span>📱 Installable</span></div>
+          <a class="show-cta" href="https://drovgo.github.io/DrovVault/" target="_blank" rel="noopener">▶ DrovVault Live Try பண்ணுங்க</a>
+          <p class="show-note">Free-ஆ open பண்ணி, உங்க phone-லயே check பண்ணுங்க</p>
+        </article>
+      </div>
+      <div class="proof-bar">
+        <div class="proof"><b>2</b><span>Live apps, நாங்களே build பண்ணினது</span></div>
+        <div class="proof"><b>Tamil / EN</b><span>ரெண்டு language-ம் ready</span></div>
+        <div class="proof"><b>48–72 hrs</b><span>உங்க website / app launch</span></div>
+        <div class="proof"><b>₹8,000+</b><span>மாச கட்டணம் இல்லாம ஆரம்பம்</span></div>
+      </div>
+    </div>
+  </section>
 
   <!-- SERVICES -->
   <section id="services">
@@ -908,6 +1039,7 @@
       <a href="https://wa.me/917806885510" target="_blank" rel="noopener">+91 78068 85510</a> · <a href="mailto:drovgo@gmail.com">drovgo@gmail.com</a> · <a href="https://drovgo.in" target="_blank" rel="noopener">drovgo.in</a>
     </div>
     <nav class="foot-links" aria-label="Footer">
+      <a href="#live-apps">Live Apps</a>
       <a href="#services">Services</a>
       <a href="#models">Models</a>
       <a href="#packages">Packages</a>
@@ -1055,7 +1187,7 @@
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=5").catch(function () {});
+      navigator.serviceWorker.register("sw.js?v=6").catch(function () {});
     });
   }
 </script>
