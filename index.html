@@ -36,7 +36,8 @@
     if (meta && tc) meta.setAttribute("content", tc);
   })();
 </script>
-<link rel="icon" href="icon.svg?v=grow3" type="image/svg+xml">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="icon" href="icon-192.svg?v=grow3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.svg?v=grow3">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
@@ -449,7 +450,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="DrovGrow home">
-      <span class="brand-mark"><img src="icon.svg?v=grow3" alt="DrovGrow logo"></span>
+      <span class="brand-mark"><img src="icon-192.svg?v=grow3" alt="DrovGrow logo" width="46" height="46" decoding="async" fetchpriority="high"></span>
       <span>
         <span class="brand-name">Drov<span class="gold">Grow</span></span><br>
         <span class="brand-tag">Website &amp; Growth Agency</span>
@@ -1054,7 +1055,7 @@
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () {});
+      navigator.serviceWorker.register("sw.js?v=5").catch(function () {});
     });
   }
 </script>
