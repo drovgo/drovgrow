@@ -1,5 +1,5 @@
-const CACHE = "thadabbur-v10-small-dhikr";
-const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=4", "./icon-white.svg?v=3"];
+const CACHE = "thadabbur-v11-maroon-icon";
+const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=5", "./icon.svg?v=4"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
