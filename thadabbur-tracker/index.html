@@ -227,6 +227,36 @@ header{background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transpa
 #splash h1{margin-top:18px;font-size:26px;letter-spacing:.14em;color:var(--maroon)}
 #splash h1 span{color:#b8860b}
 #splash p{margin-top:6px;color:#8a7a5a;font-weight:700;font-size:13px;letter-spacing:.08em}
+
+/* drov-ai-assistant-v14: Drov AI Assistant premium robot chat (local answers, session-only) */
+#drovAiFab{position:fixed;right:max(14px,calc((100vw - 532px)/2));bottom:calc(98px + env(safe-area-inset-bottom));z-index:55;width:60px;height:60px;border-radius:50%;border:2.5px solid var(--gold);background:radial-gradient(circle at 32% 26%,#ffffff,#eef0f3 55%,#cfd6df);box-shadow:0 5px 0 rgba(var(--shade),.35),0 14px 28px rgba(var(--shade),.30),inset 0 2px 5px #fff;display:grid;place-items:center;padding:0}
+#drovAiFab:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(var(--shade),.35),0 8px 18px rgba(var(--shade),.30)}
+#drovAiFab svg{width:42px;height:42px;display:block}
+#drovAiFab .ai-dot{position:absolute;top:1px;right:1px;width:15px;height:15px;border-radius:50%;background:linear-gradient(180deg,var(--gold2),var(--gold));border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+#drovAiPanel{position:fixed;right:max(12px,calc((100vw - 532px)/2));bottom:calc(168px + env(safe-area-inset-bottom));z-index:56;width:min(384px,calc(100vw - 24px));max-height:min(580px,calc(100dvh - 196px));display:none;flex-direction:column;overflow:hidden;border-radius:24px;border:2.5px solid var(--gold);background-color:#fff;background-image:radial-gradient(circle,rgba(var(--shade),.09) 1px,transparent 1.5px),radial-gradient(circle,rgba(184,134,11,.14) 1px,transparent 1.5px),linear-gradient(180deg,#fffdf6,#fff);background-size:22px 22px,22px 22px,auto;background-position:0 0,11px 11px,0 0;box-shadow:0 8px 0 rgba(var(--shade),.22),0 24px 48px rgba(var(--shade),.35);color:var(--ink)}
+#drovAiPanel.open{display:flex}
+.dai-head{display:flex;align-items:center;gap:10px;padding:12px 13px;color:#fff;border-bottom:3px solid var(--gold);background-image:radial-gradient(circle,rgba(255,255,255,.09) 1px,transparent 1.5px),radial-gradient(circle,rgba(241,210,122,.13) 1px,transparent 1.5px),linear-gradient(160deg,var(--maroon2),var(--maroon) 58%,var(--maroon3));background-size:22px 22px,22px 22px,auto;background-position:0 0,11px 11px,0 0}
+.dai-head .dai-bot{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 32% 26%,#fff,#eef0f3 55%,#cfd6df);display:grid;place-items:center}
+.dai-head .dai-bot svg{width:32px;height:32px}
+.dai-head h3{margin:0;font-size:16px;letter-spacing:.02em}
+.dai-head h3 span{color:var(--gold2)}
+.dai-head p{margin:2px 0 0;font-size:11.5px;color:#f3dfae;font-weight:700}
+.dai-close{margin-left:auto;flex:0 0 36px;width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.12);color:#fff;font-size:17px;font-weight:900;line-height:1}
+#drovAiMsgs{flex:1;overflow-y:auto;padding:13px 12px 6px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.dai-msg{max-width:88%;padding:10px 12px;border-radius:17px;font-size:14px;line-height:1.55;white-space:pre-line;word-break:break-word}
+.dai-msg.bot{align-self:flex-start;background:#fff;border:1.5px solid var(--line);border-bottom-left-radius:5px;box-shadow:0 4px 10px rgba(var(--shade),.08)}
+.dai-msg.me{align-self:flex-end;background:linear-gradient(160deg,var(--maroon2),var(--maroon));color:#fff;border:1.5px solid var(--gold);border-bottom-right-radius:5px}
+.dai-quick{display:flex;flex-wrap:wrap;gap:7px;padding:8px 12px 4px}
+.dai-quick button{border:1.5px solid var(--gold);background:linear-gradient(180deg,#fffdf4,#fdf3d7);color:var(--maroon);border-radius:999px;padding:7px 11px;font-size:12.5px;font-weight:800;box-shadow:0 2px 0 rgba(var(--shade),.18)}
+.dai-quick button:active{transform:translateY(2px);box-shadow:none}
+.dai-comp{display:flex;align-items:center;gap:8px;padding:10px 11px calc(11px + env(safe-area-inset-bottom)*0);border-top:1.5px solid var(--line);background:rgba(255,255,255,.92)}
+#drovAiInput{flex:1;min-width:0;border:2px solid #111;border-radius:999px;padding:11px 14px;font-size:15px;background:#fff;color:var(--ink);outline:none}
+#drovAiInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.30)}
+.dai-mic,.dai-send{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 0 rgba(0,0,0,.35);padding:0}
+.dai-mic{background:#fff;color:var(--maroon)}
+.dai-mic.listening{background:linear-gradient(180deg,#fecaca,#fca5a5);color:#7f1d1d;animation:daiPulse 1s ease-in-out infinite}
+.dai-send{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;font-weight:900}
+@keyframes daiPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 </style>
 </head>
 <body>
@@ -407,6 +437,14 @@ header{background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transpa
   <button type="button" data-nav="admin"><span class="ic">👤</span><span data-i18n="navAdmin">Admin</span></button>
 </nav>
 <div class="toast" id="toast"></div>
+<button type="button" id="drovAiFab" aria-label="Drov AI Assistant" aria-expanded="false"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="15" stroke="#9aa7b5" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#d4af37" stroke="#b8860b" stroke-width="1.5"/><rect x="9" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="49" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="14" y="14" width="36" height="34" rx="13" fill="#ffffff" stroke="#aeb9c6" stroke-width="2.5"/><rect x="19" y="20" width="26" height="20" rx="9" fill="#fdf8ec" stroke="#e3d3a8" stroke-width="1.5"/><circle cx="26" cy="29" r="3.4" fill="#5c0a14"/><circle cx="38" cy="29" r="3.4" fill="#5c0a14"/><circle cx="27.2" cy="27.8" r="1.1" fill="#f1d27a"/><circle cx="39.2" cy="27.8" r="1.1" fill="#f1d27a"/><path d="M26 35.5 Q32 39.5 38 35.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><rect x="24" y="50" width="16" height="6" rx="3" fill="#d7dee7" stroke="#aeb9c6" stroke-width="1.5"/><circle cx="32" cy="53" r="1.8" fill="#d4af37"/></svg><span class="ai-dot"></span></button>
+<div id="drovAiPanel" role="dialog" aria-label="Drov AI Assistant">
+  <div class="dai-head"><span class="dai-bot"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="15" stroke="#9aa7b5" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#d4af37" stroke="#b8860b" stroke-width="1.5"/><rect x="9" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="49" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="14" y="14" width="36" height="34" rx="13" fill="#ffffff" stroke="#aeb9c6" stroke-width="2.5"/><rect x="19" y="20" width="26" height="20" rx="9" fill="#fdf8ec" stroke="#e3d3a8" stroke-width="1.5"/><circle cx="26" cy="29" r="3.4" fill="#5c0a14"/><circle cx="38" cy="29" r="3.4" fill="#5c0a14"/><circle cx="27.2" cy="27.8" r="1.1" fill="#f1d27a"/><circle cx="39.2" cy="27.8" r="1.1" fill="#f1d27a"/><path d="M26 35.5 Q32 39.5 38 35.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><rect x="24" y="50" width="16" height="6" rx="3" fill="#d7dee7" stroke="#aeb9c6" stroke-width="1.5"/><circle cx="32" cy="53" r="1.8" fill="#d4af37"/></svg></span><div><h3>Drov <span>AI Assistant</span></h3><p>Assalamu alaikum • Session only • Local answers</p></div><button type="button" class="dai-close" id="drovAiClose" aria-label="Close">✕</button></div>
+  <div id="drovAiMsgs"></div>
+  <div class="dai-quick" id="drovAiQuick"></div>
+  <div class="dai-comp"><button type="button" class="dai-mic" id="drovAiMic" aria-label="Voice input Tamil">🎤</button><input id="drovAiInput" type="text" placeholder="Ask anything… / கேளுங்க…" autocomplete="off"><button type="button" class="dai-send" id="drovAiSend" aria-label="Send">➤</button></div>
+</div>
+
 
 <script>
 "use strict";
@@ -1024,6 +1062,100 @@ if(store.profile&&store.profile.name){store.currentName=store.profile.name;showV
 </script>
 <script>window.THADABBUR_BACKEND={supabaseUrl:"https://ccngagjfdahtknanvwsx.supabase.co",supabaseAnonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNjbmdhZ2pmZGFodGtuYW52d3N4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzMDI5NDYsImV4cCI6MjExMzg3ODk0Nn0.CzYP_Aieea4wOtOFpiXW3QxjMffBwmppHy-JVygD4es"};</script>
 <script src="backend.js?v=5"></script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=7").catch(function(){});});}</script>
+
+<script>
+/* Drov AI Assistant — local answers only, no API key, session-only (nothing stored) */
+(function(){
+"use strict";
+var fab=document.getElementById("drovAiFab"),panel=document.getElementById("drovAiPanel"),
+msgs=document.getElementById("drovAiMsgs"),quick=document.getElementById("drovAiQuick"),
+input=document.getElementById("drovAiInput"),mic=document.getElementById("drovAiMic"),greeted=false;
+function isTa(){try{return typeof lang==="function"&&lang()==="ta";}catch(e){return false;}}
+var QUICK=[
+ {en:"How to tick Thadabbur?",ta:"Thadabbur tick எப்படி?",key:"tick"},
+ {en:"Prayer logs",ta:"தொழுகை log",key:"prayer"},
+ {en:"History / date",ta:"History / தேதி",key:"history"},
+ {en:"Announcements",ta:"அறிவிப்புகள்",key:"ann"},
+ {en:"Edit profile / QC",ta:"Profile / QC மாற்ற",key:"profile"}
+];
+var ANS={
+ tick:{en:"Assalamu alaikum! To tick Thadabbur:\n1) Open the Thadabbur tab below (🤲).\n2) Check today's date on top.\n3) For each of the 6 items, tap ✓ when done, or ✕ if missed.\nYour score updates automatically. You can also pick a past date and tick that day.",
+       ta:"Assalamu alaikum! Thadabbur tick பண்ண:\n1) கீழே Thadabbur tab (🤲) open பண்ணுங்க.\n2) மேலே இன்றைய தேதி check பண்ணுங்க.\n3) 6 items-க்கும் முடிஞ்சா ✓, miss ஆனா ✕ tap பண்ணுங்க.\nScore தானா update ஆகும். பழைய தேதி select பண்ணி அந்த நாளும் tick பண்ணலாம்."},
+ prayer:{en:"For prayer logs: open the Thadabbur tab and scroll to the Prayer section. Tap ✓ for each of the 5 prayers you prayed (Fajr, Dhuhr, Asr, Maghrib, Isha), or ✕ if missed. It is saved for that date.",
+       ta:"தொழுகை log-க்கு: Thadabbur tab open பண்ணி Prayer section-க்கு scroll பண்ணுங்க. 5 தொழுகைக்கும் (Fajr, Dhuhr, Asr, Maghrib, Isha) தொழுதா ✓, miss ஆனா ✕ tap பண்ணுங்க. அந்த தேதிக்கு save ஆகும்."},
+ history:{en:"History / date: tap the History tab (📅) below. Use ‹ › arrows or the date picker on top to change the day — past days can be ticked too. Future dates cannot be ticked. The calendar colours show good / mid / low days.",
+       ta:"History / தேதி: கீழே History tab (📅) tap பண்ணுங்க. மேலே ‹ › arrow அல்லது date picker வச்சு நாள் மாற்றலாம் — பழைய நாளும் tick பண்ணலாம். Future தேதி tick பண்ண முடியாது. Calendar colour நல்ல / நடு / குறைந்த நாளை காட்டும்."},
+ ann:{en:"Announcements from the institute appear on the Home tab. Open Home (🏠) and scroll to the Announcements section to read the latest message.",
+       ta:"Institute அறிவிப்புகள் Home tab-ல வரும். Home (🏠) open பண்ணி Announcements section-க்கு scroll பண்ணி படிங்க."},
+ profile:{en:"To edit profile / QC: your Name, Mobile, Email and QC Number are entered on the first screen. If something is wrong, tell your Admin — Admin can edit your details from the Admin tab. Keep your QC Number correct, it identifies you.",
+       ta:"Profile / QC மாற்ற: Name, Mobile, Email, QC Number முதல் screen-ல போடுவீங்க. தப்பு இருந்தா Admin-கிட்ட சொல்லுங்க — Admin tab-ல இருந்து அவங்க மாற்றுவாங்க. QC Number சரியா வைங்க, அது தான் உங்க அடையாளம்."},
+ admin:{en:"Admin is for the institute team: students, announcements, items and feature ON/OFF are managed there. Students only need Home, Thadabbur and History.",
+       ta:"Admin institute team-க்கு: students, announcements, items, feature ON/OFF அங்க manage பண்ணுவாங்க. Students-க்கு Home, Thadabbur, History போதும்."},
+ language:{en:"Language: use the தமிழ் / EN button at the top of the page. The app opens in English by default; Tamil is used only when you choose it.",
+       ta:"மொழி: page மேலே இருக்க தமிழ் / EN button use பண்ணுங்க. App English-ல தான் open ஆகும்; நீங்க choose பண்ணா மட்டும் தமிழ் வரும்."},
+ colour:{en:"App colour: in the Home/profile area use App Colour — Maroon, Green or Violet, with Dark / Light mode. It is saved on your phone.",
+       ta:"App colour: Home/profile பகுதில App Colour — Maroon, Green, Violet, Dark / Light mode இருக்கு. உங்க phone-ல save ஆகும்."},
+ install:{en:"To install: open this page in your browser, tap Share / ⋮ menu, then 'Add to Home Screen'. Then open Thadabbur Tracker from your home screen like an app.",
+       ta:"Install பண்ண: இந்த page browser-ல open பண்ணி, Share / ⋮ menu-ல 'Add to Home Screen' tap பண்ணுங்க. அப்புறம் home screen-ல இருந்து app மாதிரி open பண்ணலாம்."},
+ score:{en:"Your score counts the ✓ ticks for the selected date (Thadabbur items + prayers). Tick honestly every day — small daily progress is the goal, In Sha Allah.",
+       ta:"Score அந்த தேதியோட ✓ ticks-ஐ count பண்ணும் (Thadabbur items + தொழுகை). தினமும் உண்மையா tick பண்ணுங்க — சின்ன daily progress தான் goal, In Sha Allah."},
+ salam:{en:"Wa alaikum assalam! Ask me about Thadabbur ticking, prayer logs, history/date, announcements, or profile/QC.",
+       ta:"Wa alaikum assalam! Thadabbur tick, தொழுகை log, history/தேதி, அறிவிப்பு, profile/QC பத்தி கேளுங்க."},
+ fallback:{en:"Assalamu alaikum! I can help with:\n• How to tick Thadabbur\n• Prayer logs\n• History / date\n• Announcements\n• Edit profile / QC\nTap a question below or type in Tamil / English.",
+       ta:"Assalamu alaikum! நான் இதுல help பண்ணுவேன்:\n• Thadabbur tick எப்படி\n• தொழுகை log\n• History / தேதி\n• அறிவிப்புகள்\n• Profile / QC மாற்ற\nகீழே question tap பண்ணுங்க, அல்லது தமிழ் / English-ல type பண்ணுங்க."}
+};
+function addMsg(text,who){var d=document.createElement("div");d.className="dai-msg "+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;}
+function answer(key){addMsg(ANS[key][isTa()?"ta":"en"],"bot");}
+function detect(q){
+ q=q.toLowerCase();
+ if(/salam|assalam|ஸலாம்|hello|hi\b|வணக்கம்/.test(q))return "salam";
+ if(/tick|thadabbur|checklist|டிக்|ததப்புர்|item/.test(q))return "tick";
+ if(/prayer|namaz|salah|தொழுகை|fajr|maghrib|isha/.test(q))return "prayer";
+ if(/history|date|calendar|past|வரலாறு|தேதி|நாள்/.test(q))return "history";
+ if(/announce|news|message|அறிவிப்பு|செய்தி/.test(q))return "ann";
+ if(/profile|qc|edit|name|mobile|email|ப்ரொபைல்|பெயர்/.test(q))return "profile";
+ if(/admin|student/.test(q))return "admin";
+ if(/language|tamil|english|மொழி|தமிழ்/.test(q))return "language";
+ if(/colour|color|theme|maroon|green|violet|நிறம்/.test(q))return "colour";
+ if(/install|home screen|app/.test(q))return "install";
+ if(/score|progress|percent/.test(q))return "score";
+ return "fallback";
+}
+function renderQuick(){
+ quick.innerHTML="";
+ QUICK.forEach(function(item){
+  var b=document.createElement("button");b.type="button";b.textContent=isTa()?item.ta:item.en;
+  b.addEventListener("click",function(){addMsg(b.textContent,"me");setTimeout(function(){answer(item.key);},250);});
+  quick.appendChild(b);
+ });
+}
+function toggle(open){
+ var willOpen=typeof open==="boolean"?open:!panel.classList.contains("open");
+ panel.classList.toggle("open",willOpen);fab.setAttribute("aria-expanded",willOpen?"true":"false");
+ if(willOpen){renderQuick();if(!greeted){greeted=true;answer("fallback");}setTimeout(function(){msgs.scrollTop=msgs.scrollHeight;},30);}
+}
+fab.addEventListener("click",function(){toggle();});
+document.getElementById("drovAiClose").addEventListener("click",function(){toggle(false);});
+function send(){
+ var q=input.value.trim();if(!q)return;
+ addMsg(q,"me");input.value="";
+ setTimeout(function(){answer(detect(q));},250);
+}
+document.getElementById("drovAiSend").addEventListener("click",send);
+input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send();}});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null;
+mic.addEventListener("click",function(){
+ if(!SR){addMsg(isTa()?"இந்த browser-ல voice input இல்ல. Type பண்ணுங்க.":"Voice input is not available in this browser. Please type.","bot");return;}
+ if(rec){try{rec.stop();}catch(e){}return;}
+ rec=new SR();rec.lang="ta-IN";rec.interimResults=true;rec.maxAlternatives=1;
+ mic.classList.add("listening");
+ rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;input.value=t;};
+ rec.onend=function(){mic.classList.remove("listening");rec=null;if(input.value.trim())input.focus();};
+ rec.onerror=function(){mic.classList.remove("listening");rec=null;};
+ try{rec.start();}catch(e){mic.classList.remove("listening");rec=null;}
+});
+})();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js?v=8").catch(function(){});});}</script>
 </body>
 </html>
