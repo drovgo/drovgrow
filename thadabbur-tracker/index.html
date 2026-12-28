@@ -254,7 +254,35 @@ header{background-image:radial-gradient(circle,rgba(255,255,255,.08) 1px,transpa
 #drovAiInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.30)}
 .dai-mic,.dai-send{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:2px solid #111;display:grid;place-items:center;font-size:19px;box-shadow:0 3px 0 rgba(0,0,0,.35);padding:0}
 .dai-mic{background:#fff;color:var(--plum)}
-.dai-mic.listening{background:linear-gradient(180deg,#fecaca,#fca5a5);color:#7f1d1d;animation:daiPulse 1s ease-in-out infinite}
+/* Mic premium sound-wave listening state: bars + rings, in-flow status (no overlap) */
+.dai-mic{position:relative;overflow:visible}
+.dai-mic .dai-wave{display:none;align-items:center;justify-content:center;gap:2.5px;height:20px}
+.dai-mic .dai-wave i{display:block;width:3.5px;height:6px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.dai-mic.listening{background:radial-gradient(circle at 35% 28%,#fff,#fdf3d7 58%,#f1d27a);color:#7f1d1d;border-color:var(--gold);animation:daiPulse 1.2s ease-in-out infinite}
+.dai-mic.listening .dai-mic-ic{display:none}
+.dai-mic.listening .dai-wave{display:flex}
+.dai-mic.listening .dai-wave i{animation:daiWave .9s ease-in-out infinite}
+.dai-mic.listening .dai-wave i:nth-child(2){animation-delay:.12s}
+.dai-mic.listening .dai-wave i:nth-child(3){animation-delay:.24s}
+.dai-mic.listening .dai-wave i:nth-child(4){animation-delay:.36s}
+.dai-mic.listening .dai-wave i:nth-child(5){animation-delay:.48s}
+.dai-mic.listening::before,.dai-mic.listening::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(212,175,55,.75);pointer-events:none;animation:daiRing 1.6s ease-out infinite}
+.dai-mic.listening::after{animation-delay:.8s}
+@keyframes daiWave{0%,100%{height:6px}50%{height:19px}}
+@keyframes daiRing{0%{transform:scale(1);opacity:.85}100%{transform:scale(1.55);opacity:0}}
+#drovAiListen{display:none;align-items:center;gap:8px;margin:0 12px 2px;padding:8px 12px;border:1.5px solid var(--gold);border-radius:999px;background:linear-gradient(180deg,#fffdf4,#fdf3d7);color:var(--plum);font-size:13px;font-weight:800;box-shadow:0 2px 0 rgba(var(--shade),.15)}
+#drovAiListen.on{display:flex}
+#drovAiListen .dai-lwave{display:flex;align-items:center;gap:2.5px;height:16px;flex:0 0 auto}
+#drovAiListen .dai-lwave i{display:block;width:3.5px;height:5px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--gold));animation:daiWave .9s ease-in-out infinite}
+#drovAiListen .dai-lwave i:nth-child(2){animation-delay:.12s}
+#drovAiListen .dai-lwave i:nth-child(3){animation-delay:.24s}
+#drovAiListen .dai-lwave i:nth-child(4){animation-delay:.36s}
+#drovAiListen .dai-lwave i:nth-child(5){animation-delay:.48s}
+@media (prefers-reduced-motion:reduce){
+.dai-mic.listening,.dai-mic.listening .dai-wave i,.dai-mic.listening::before,.dai-mic.listening::after,#drovAiListen .dai-lwave i{animation:none!important}
+.dai-mic.listening .dai-wave i,#drovAiListen .dai-lwave i{height:12px}
+.dai-mic.listening::before,.dai-mic.listening::after{opacity:.45;transform:scale(1.18)}
+}
 .dai-send{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;font-weight:900}
 @keyframes daiPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
 
@@ -481,7 +509,8 @@ p,li,.ann p,.detail h3,.hero .name,.card h2{overflow-wrap:break-word}
   <div class="dai-head"><span class="dai-bot"><svg viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="15" stroke="#9aa7b5" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#d4af37" stroke="#b8860b" stroke-width="1.5"/><rect x="9" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="49" y="24" width="6" height="14" rx="3" fill="#c3ccd7" stroke="#93a2b3" stroke-width="1.5"/><rect x="14" y="14" width="36" height="34" rx="13" fill="#ffffff" stroke="#aeb9c6" stroke-width="2.5"/><rect x="19" y="20" width="26" height="20" rx="9" fill="#fdf8ec" stroke="#e3d3a8" stroke-width="1.5"/><circle cx="26" cy="29" r="3.4" fill="#571536"/><circle cx="38" cy="29" r="3.4" fill="#571536"/><circle cx="27.2" cy="27.8" r="1.1" fill="#f1d27a"/><circle cx="39.2" cy="27.8" r="1.1" fill="#f1d27a"/><path d="M26 35.5 Q32 39.5 38 35.5" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linecap="round"/><rect x="24" y="50" width="16" height="6" rx="3" fill="#d7dee7" stroke="#aeb9c6" stroke-width="1.5"/><circle cx="32" cy="53" r="1.8" fill="#d4af37"/></svg></span><div><h3>Drov <span>AI Assistant</span></h3><p>Assalamu alaikum • Session only • Local answers</p></div><button type="button" class="dai-close" id="drovAiClose" aria-label="Close">✕</button></div>
   <div id="drovAiMsgs"></div>
   <div class="dai-quick" id="drovAiQuick"></div>
-  <div class="dai-comp"><button type="button" class="dai-mic" id="drovAiMic" aria-label="Voice input Tamil">🎤</button><input id="drovAiInput" type="text" placeholder="Ask anything… / கேளுங்க…" autocomplete="off"><button type="button" class="dai-send" id="drovAiSend" aria-label="Send">➤</button></div>
+  <div id="drovAiListen" role="status" aria-live="polite"><span class="dai-lwave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span id="drovAiListenText">கேட்கிறேன்… தமிழில் பேசுங்கள்</span></div>
+  <div class="dai-comp"><button type="button" class="dai-mic" id="drovAiMic" aria-label="Voice input Tamil" aria-pressed="false"><span class="dai-mic-ic" aria-hidden="true">🎤</span><span class="dai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><input id="drovAiInput" type="text" placeholder="Ask anything… / கேளுங்க…" autocomplete="off"><button type="button" class="dai-send" id="drovAiSend" aria-label="Send">➤</button></div>
 </div>
 
 
@@ -1246,10 +1275,17 @@ mic.addEventListener("click",function(){
   if(!SR){addMsg(appTa()?"📌 குரல் உள்ளீடு இந்த உலாவியில் இல்லை.\n⚠️ குறிப்பு: தயவுசெய்து எழுதிக் கேளுங்கள்.":"📌 Voice input is not available in this browser.\n⚠️ Note: please type your question.","bot");return;}
   if(rec){try{rec.stop();}catch(e){}return;}
   rec=new SR();rec.lang="ta-IN";rec.interimResults=true;rec.maxAlternatives=1;
-  mic.classList.add("listening");
+  var listenBox=document.getElementById("drovAiListen"),listenText=document.getElementById("drovAiListenText");
+  function setListening(on){
+    mic.classList.toggle("listening",on);mic.setAttribute("aria-pressed",on?"true":"false");
+    mic.setAttribute("aria-label",on?"Stop listening / கேட்பதை நிறுத்து":"Voice input Tamil");
+    if(listenBox)listenBox.classList.toggle("on",on);
+    if(on&&listenText)listenText.textContent=appTa()?"கேட்கிறேன்… தமிழில் பேசுங்கள்":"கேட்கிறேன்… Listening, please speak in Tamil";
+  }
+  setListening(true);
   rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;input.value=t;};
-  rec.onend=function(){mic.classList.remove("listening");rec=null;if(input.value.trim())input.focus();};
-  rec.onerror=function(){mic.classList.remove("listening");rec=null;};
+  rec.onend=function(){setListening(false);rec=null;if(input.value.trim())input.focus();};
+  rec.onerror=function(){setListening(false);rec=null;};
   try{rec.start();}catch(e){mic.classList.remove("listening");rec=null;}
 });
 })();
@@ -1257,13 +1293,13 @@ mic.addEventListener("click",function(){
 <script>/* Force-update: newest SW wins, old caches deleted by SW activate, reload once (loop-guarded) */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){
   var reloaded=false;
-  try{reloaded=sessionStorage.getItem("thad_sw_reloaded_v17")==="1";}catch(e){}
+  try{reloaded=sessionStorage.getItem("thad_sw_reloaded_v18")==="1";}catch(e){}
   navigator.serviceWorker.addEventListener("controllerchange",function(){
     if(reloaded)return;reloaded=true;
-    try{sessionStorage.setItem("thad_sw_reloaded_v17","1");}catch(e){}
+    try{sessionStorage.setItem("thad_sw_reloaded_v18","1");}catch(e){}
     window.location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=17").then(function(reg){
+  navigator.serviceWorker.register("sw.js?v=18").then(function(reg){
     if(reg.update)reg.update().catch(function(){});
   }).catch(function(){});
 });}</script>
