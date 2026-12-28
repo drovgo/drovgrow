@@ -672,6 +672,12 @@
   .dg-ai-wave i:nth-child(4){height:18px;background:linear-gradient(180deg,#16A34A,#0E7A4A);animation-delay:.42s}
   .dg-ai-wave i:nth-child(5){height:10px;animation-delay:.56s}
   @keyframes dgAiWave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  /* Premium stop badge (29 Dec 2026): glass disc + plum rounded square,
+     bottom-right of the mic while the wave runs — tap mic to stop. */
+  .dg-ai-stop{display:none;position:absolute;right:-3px;bottom:-3px;width:19px;height:19px;border-radius:50%;place-items:center;background:linear-gradient(145deg,#fff,#FFEEc2);border:1.5px solid #E8B93E;box-shadow:0 5px 13px rgba(28,13,38,.32),inset 0 1px 0 #fff;z-index:2;pointer-events:none;animation:dgAiStopIn .28s cubic-bezier(.2,.9,.3,1.35)}
+  .dg-ai-stop::before{content:"";width:7.5px;height:7.5px;border-radius:2.5px;background:linear-gradient(145deg,#2E123B,#7C3AED);box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+  .dg-ai-mic.listening .dg-ai-stop{display:grid}
+  @keyframes dgAiStopIn{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
   .dg-ai-listening-label{position:absolute;left:14px;bottom:calc(100% + 2px);z-index:5;pointer-events:none;background:linear-gradient(145deg,#3D1A4E,#1C0D26);color:#fff;border:1.5px solid var(--gold-light);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800;box-shadow:0 14px 30px rgba(28,13,38,.35);opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
   .dg-ai-listening-label.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
   .dg-ai-listening-label .dg-ai-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:8px;animation:dgAiBlink 1s infinite;vertical-align:1px}
@@ -684,7 +690,7 @@
     .dg-ai-panel{right:12px;left:12px;width:auto;bottom:150px;max-height:calc(100dvh - 162px)}
     .dg-ai-log{min-height:150px}
   }
-  @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening,.dg-ai-mic.listening::before,.dg-ai-mic.listening::after,.dg-ai-wave i,.dg-ai-listening-label .dg-ai-dot{animation:none}.dg-ai-btn,.dg-ai-mic,.dg-ai-listening-label{transition:none}.dg-ai-mic.listening{transform:none}}
+  @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening,.dg-ai-mic.listening::before,.dg-ai-mic.listening::after,.dg-ai-wave i,.dg-ai-stop,.dg-ai-listening-label .dg-ai-dot{animation:none}.dg-ai-btn,.dg-ai-mic,.dg-ai-listening-label{transition:none}.dg-ai-mic.listening{transform:none}}
 
   /* ===== align-fix-20261229: screen-cut / alignment audit (CSS only, no content change) ===== */
   body{overflow-x:clip}
@@ -1327,7 +1333,7 @@
   </div>
   <a class="dg-ai-contact" href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum." target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>
   <div class="dg-ai-composer">
-    <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" aria-pressed="false" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg><span class="dg-ai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><span class="dg-ai-listening-label" id="dg-ai-listening-label" role="status" aria-live="polite"><span class="dg-ai-dot" aria-hidden="true"></span>கேக்குறேன்… பேசுங்க</span>
+    <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" aria-pressed="false" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg><span class="dg-ai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="dg-ai-stop" aria-hidden="true"></span></button><span class="dg-ai-listening-label" id="dg-ai-listening-label" role="status" aria-live="polite"><span class="dg-ai-dot" aria-hidden="true"></span>கேக்குறேன்… பேசுங்க</span>
     <input class="dg-ai-input" id="dg-ai-input" type="text" placeholder="Ask anything · தமிழிலும் கேளுங்கள்" aria-label="Ask anything" autocomplete="off" enterkeyhint="send">
     <button type="button" class="dg-ai-send" id="dg-ai-send" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
   </div>
@@ -1467,7 +1473,7 @@
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=16", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=17", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
