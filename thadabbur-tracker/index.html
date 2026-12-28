@@ -1213,8 +1213,8 @@ thanks:{
 en:"📌 Jazakumullah khairan!\nMay Allah accept your daily reflection and prayers. Keep ticking honestly — small daily progress, In Sha Allah.\n⚠️ Note: ask me anything else about the app whenever you need.",
 ta:"📌 ஜஸாகுமுல்லாஹு கைரன்!\nஉங்கள் தினசரி சிந்தனையையும் தொழுகைகளையும் அல்லாஹ் ஏற்றுக்கொள்ளட்டும். உண்மையாகக் குறி இடுங்கள் — சிறிய தினசரி முன்னேற்றம், இன்ஷா அல்லாஹ்.\n⚠️ குறிப்பு: செயலி பற்றி வேறு எதுவும் தேவைப்பட்டால் கேளுங்கள்."},
 fallback:{
-en:"📌 Assalamu alaikum! I know this app fully — ask me about:\n• The 6 daily Thadabbur items (10am / 2pm / 6pm reflection, speech, good deed, amends)\n• How to tick, undo a tick, score & streak\n• Prayer logs — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• Past / future date ticking & history\n• Announcements, entry / profile / QC Number\n• Admin, App Colour (Plum/Green/Violet, Light/Dark), தமிழ் / EN language, install, voice\n⚠️ Note: type or speak in Tamil or English — I reply in your language. For institute matters, please ask the institute Admin.",
-ta:"📌 அஸ்ஸலாமு அலைக்கும்! இந்தச் செயலியை நான் முழுமையாக அறிவேன் — இவை பற்றிக் கேளுங்கள்:\n• 6 தினசரி ததப்புர் அம்சங்கள் (காலை 10 / மதியம் 2 / மாலை 6 சிந்தனை, பேச்சு, நன்மை, பரிகாரம்)\n• குறி இடுவது, குறியை நீக்குவது, மதிப்பெண், தொடர் நாட்கள்\n• தொழுகைப் பதிவு — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• கடந்த / வரும் தேதிக் குறி, வரலாறு\n• அறிவிப்புகள், நுழைவு / சுயவிவரம் / QC எண்\n• நிர்வாகம், செயலி நிறம் (பிளம்/பச்சை/ஊதா, ஒளி/இருள்), தமிழ் / EN மொழி, நிறுவுவது, குரல்\n⚠️ குறிப்பு: தமிழிலோ ஆங்கிலத்திலோ எழுதுங்கள் அல்லது பேசுங்கள் — உங்கள் மொழியிலேயே பதில் தருவேன். நிறுவன விவகாரங்களுக்கு நிறுவன நிர்வாகியிடம் கேளுங்கள்."}
+en:"📌 Assalamu alaikum! I know this app fully — ask me about:\n• The 6 daily Thadabbur items (10am / 2pm / 6pm reflection, speech, good deed, amends)\n• How to tick, undo a tick, score & streak\n• Prayer logs — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• Past / future date ticking & history\n• Announcements, entry / profile / QC Number\n• Actions: “tick item 1”, “Fajr done”, “open history”, “undo”\n• Admin, App Colour (Plum/Green/Violet, Light/Dark), தமிழ் / EN language, install, voice\n⚠️ Note: type or speak in Tamil or English — I reply in your language. For institute matters, please ask the institute Admin.",
+ta:"📌 அஸ்ஸலாமு அலைக்கும்! இந்தச் செயலியை நான் முழுமையாக அறிவேன் — இவை பற்றிக் கேளுங்கள்:\n• 6 தினசரி ததப்புர் அம்சங்கள் (காலை 10 / மதியம் 2 / மாலை 6 சிந்தனை, பேச்சு, நன்மை, பரிகாரம்)\n• குறி இடுவது, குறியை நீக்குவது, மதிப்பெண், தொடர் நாட்கள்\n• தொழுகைப் பதிவு — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• கடந்த / வரும் தேதிக் குறி, வரலாறு\n• அறிவிப்புகள், நுழைவு / சுயவிவரம் / QC எண்\n• செயல்கள்: “1 ஆம் அம்சத்திற்குக் குறி இடு”, “ஃபஜ்ர் தொழுதேன்”, “வரலாறு திற”, “மாற்றத்தை நீக்கு”\n• நிர்வாகம், செயலி நிறம் (பிளம்/பச்சை/ஊதா, ஒளி/இருள்), தமிழ் / EN மொழி, நிறுவுவது, குரல்\n⚠️ குறிப்பு: தமிழிலோ ஆங்கிலத்திலோ எழுதுங்கள் அல்லது பேசுங்கள் — உங்கள் மொழியிலேயே பதில் தருவேன். நிறுவன விவகாரங்களுக்கு நிறுவன நிர்வாகியிடம் கேளுங்கள்."}
 };
 /* Broad intent matching: scored keywords (English + Tamil script + Tanglish) */
 var INTENTS=[
@@ -1262,11 +1262,121 @@ function toggle(open){
 }
 fab.addEventListener("click",function(){toggle();});
 document.getElementById("drovAiClose").addEventListener("click",function(){toggle(false);});
+/* ---- AI actions: tick/untick today, prayer, open screens, undo (session-only) ---- */
+var lastAiAction=null;
+var ITEM_KEYS=[
+ ["10am","10 am","10:00","morning reflect","காலை 10","காலை பத்து","kaalai 10","kaalai pathu"],
+ ["2pm","2 pm","2:00","afternoon reflect","மதியம் 2","மதியம் இரண்டு","mathiyam 2","mathiyam rendu"],
+ ["6pm","6 pm","6:00","evening reflect","மாலை 6","மாலை ஆறு","maalai 6","maalai aaru"],
+ ["lie","backbite","slander","speech","பொய்","புறம்","அவதூறு","poi","puram","avathooru"],
+ ["good deed","gave thanks","thank","நன்மை","நன்றி செலுத்த","nanmai","nandri seluth"],
+ ["amends","atonement","repent","wrong","தீமை","பரிகாரம்","pariharam","theemai"]];
+var PRAYER_KEYS=[
+ ["fajr","ஃபஜ்ர்","பஜ்ர்"],["dhuhr","zohar","லுஹர்","ஜுஹர்"],["asar","asr","அஸர்"],
+ ["magrib","maghrib","மஃக்ரிப்","மக்ரிப்"],["isha","இஷா"]];
+var NUM_WORDS={one:1,first:1,two:2,second:2,three:3,third:3,four:4,fourth:4,five:5,fifth:5,six:6,sixth:6,
+ "ஒன்று":1,"முதல்":1,"இரண்டு":2,"இரண்டாவது":2,"மூன்று":3,"மூன்றாவது":3,"நான்கு":4,"நான்காவது":4,"ஐந்து":5,"ஐந்தாவது":5,"ஆறு":6,"ஆறாவது":6,
+ ondru:1,mudhal:1,rendu:2,irandu:2,moondru:3,naangu:4,naalu:4,ainthu:5,aindhu:5,aaru:6};
+function parseAction(raw){
+  var q=" "+String(raw||"").toLowerCase().trim()+" ";
+  /* questions about how/what stay knowledge answers, not actions */
+  if(/\b(how|why|what|when|where)\b|எப்படி|என்ன|ஏன்|eppadi|epdi|enna/.test(q)&&!/\b(tick|mark|untick|open|undo)\b.*\b(now|please)\b/.test(q))return null;
+  if(/\bundo\b|மாற்றத்தை நீக்க|திரும்ப எடு|undo pannu|thirumba edu/.test(q))return{type:"undo"};
+  var openVerb=/\b(open|show|go to|take me)\b|திற|காட்டு|போக|thira|kaattu|poga/.test(q);
+  if(/(edit profile|profile edit|சுயவிவரத்தைத் திருத்த|profile maatra|profile thiruth)/.test(q))return{type:"profile"};
+  if(openVerb&&/(announcement|அறிவிப்பு|arivippu)/.test(q))return{type:"ann"};
+  /* date open: today/yesterday/tomorrow or explicit date */
+  var dm=q.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/)||q.match(/\b(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})\b/);
+  var dateStr=null;
+  if(dm){dateStr=dm[1].length===4?dm[1]+"-"+String(dm[2]).padStart(2,"0")+"-"+String(dm[3]).padStart(2,"0"):dm[3]+"-"+String(dm[2]).padStart(2,"0")+"-"+String(dm[1]).padStart(2,"0");}
+  else if(/\byesterday\b|நேற்று|netru/.test(q))dateStr="yesterday";
+  else if(/\btomorrow\b|நாளை|naalai/.test(q))dateStr="tomorrow";
+  else if(/\btoday\b|இன்று|indru|inru/.test(q))dateStr="today";
+  if(openVerb&&/(history|வரலாறு|varalaru|calendar|நாட்காட்டி)/.test(q))return{type:"history",date:dateStr};
+  if(openVerb&&dateStr)return{type:"history",date:dateStr};
+  /* tick / untick / missed */
+  var untick=/\b(untick|unmark|remove|clear|erase)\b|குறியை நீக்க|நீக்கு|neekku|remove pannu/.test(q);
+  var missed=/\b(missed|miss|did not|didn't|not done)\b|தவறினேன்|செய்யவில்லை|thavarin|seyyavillai/.test(q);
+  var tickVerb=/\b(tick|mark|complete|completed|done|finished|prayed)\b|குறி இடு|குறி போடு|முடித்தேன்|செய்தேன்|தொழுதேன்|kuri idu|kuri podu|mudithen|seidhen|thozhudhen|tick pannu|mark pannu/.test(q);
+  if(!untick&&!missed&&!tickVerb)return null;
+  var value=untick?null:(missed?false:true);
+  var all=/\b(all|everything)\b|எல்லாம்|அனைத்தும்|ellam|anaithum/.test(q);
+  /* prayer first when a prayer name is present */
+  var pIdx=[];
+  PRAYER_KEYS.forEach(function(keys,i){keys.forEach(function(k){if(q.indexOf(k)>-1&&pIdx.indexOf(i)<0)pIdx.push(i);});});
+  var prayerWord=/\b(prayer|prayers|namaz|salah|salaah)\b|தொழுகை|thozhugai/.test(q);
+  if(pIdx.length||(prayerWord&&all))return{type:"mark",kind:"prayer",indexes:all?[0,1,2,3,4]:pIdx,value:value};
+  if(prayerWord&&!pIdx.length&&!all)return null; /* ambiguous: let knowledge answer explain */
+  var idx=[];
+  ITEM_KEYS.forEach(function(keys,i){keys.forEach(function(k){if(q.indexOf(k)>-1&&idx.indexOf(i)<0)idx.push(i);});});
+  if(!idx.length){
+    var nums=q.match(/\b[1-6]\b/g);
+    if(nums)nums.forEach(function(n){var i=Number(n)-1;if(idx.indexOf(i)<0)idx.push(i);});
+    Object.keys(NUM_WORDS).forEach(function(w){if(q.indexOf(" "+w+" ")>-1||q.indexOf(" "+w+",")>-1){var i=NUM_WORDS[w]-1;if(idx.indexOf(i)<0)idx.push(i);}});
+  }
+  if(all)idx=[0,1,2,3,4,5];
+  if(!idx.length)return null;
+  idx.sort(function(a,b){return a-b;});
+  return{type:"mark",kind:"thad",indexes:idx,value:value};
+}
+function aiItemLabel(kind,i,ta){
+  if(kind==="prayer"){var p=(typeof PRAYERS!=="undefined"&&PRAYERS[i])||{};return ta?(p.ta||("தொழுகை "+(i+1))):(p.en||("Prayer "+(i+1)));}
+  try{var it=items()[i];if(it)return ta?(it.ta||it.en):(it.en||it.ta);}catch(e){}
+  return (ta?"அம்சம் ":"Item ")+(i+1);
+}
+function runAction(act,ta){
+  function say(en,taText){addMsg(ta?taText:en,"bot");}
+  try{
+    if(act.type==="undo"){
+      if(!lastAiAction){say("📌 Nothing to undo yet.\n⚠️ Note: undo works for the last tick change I made in this session.","📌 நீக்குவதற்கு இன்னும் எதுவும் இல்லை.\n⚠️ குறிப்பு: இந்த அமர்வில் நான் செய்த கடைசிக் குறி மாற்றத்தை மட்டும் நீக்க முடியும்.");return;}
+      var st=ensureStudent(lastAiAction.name);
+      if(!st.days[lastAiAction.date])st.days[lastAiAction.date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
+      lastAiAction.changes.forEach(function(c){st.days[lastAiAction.date][c.kind][c.i]=c.prev;});
+      persist();renderStudent();
+      say("📌 Undone ✓ The last change was reversed and saved.","📌 நீக்கப்பட்டது ✓ கடைசி மாற்றம் திரும்பப் பெறப்பட்டுச் சேமிக்கப்பட்டது.");
+      lastAiAction=null;return;
+    }
+    if(act.type==="profile"){showEntry();say("📌 Edit Profile opened ✓\n1) Correct Name / Mobile / Email / QC Number.\n2) Tap Save to store it.","📌 சுயவிவரத் திருத்தம் திறக்கப்பட்டது ✓\n1) பெயர் / கைப்பேசி எண் / மின்னஞ்சல் / QC எண் ஆகியவற்றைத் திருத்துங்கள்.\n2) சேமிக்கும் பொத்தானை அழுத்துங்கள்.");return;}
+    if(act.type==="ann"){showView(false);setNav("home");setTimeout(function(){var el=document.getElementById("secAnn");if(el)el.scrollIntoView({behavior:"smooth"});},80);
+      say("📌 Announcements opened ✓ Scroll to 📢 Announcements on Home.","📌 அறிவிப்புகள் திறக்கப்பட்டன ✓ முகப்பில் 📢 அறிவிப்புகள் பிரிவைப் பாருங்கள்.");return;}
+    if(act.type==="history"){
+      var d=todayStr();
+      if(act.date==="yesterday")d=addDays(d,-1);else if(act.date==="tomorrow")d=addDays(d,1);else if(act.date&&act.date!=="today")d=act.date;
+      showView(false);setSelectedDate(d);setNav("history");
+      setTimeout(function(){var el=document.getElementById("secHistory");if(el)el.scrollIntoView({behavior:"smooth"});},80);
+      say("📌 History opened ✓ Date: "+d+"\n⚠️ Note: past and future dates can both be ticked here.","📌 வரலாறு திறக்கப்பட்டது ✓ தேதி: "+d+"\n⚠️ குறிப்பு: கடந்த மற்றும் வரும் தேதிகள் இரண்டிலும் இங்கே குறி இடலாம்.");return;
+    }
+    if(act.type==="mark"){
+      var name=(typeof store!=="undefined"&&store.currentName)||"";
+      if(!name){showEntry();say("📌 Please enter your details first.\n1) Name, Mobile, Email, QC Number.\n2) Then ask me to tick again.","📌 முதலில் உங்கள் விவரங்களை உள்ளிடுங்கள்.\n1) பெயர், கைப்பேசி எண், மின்னஞ்சல், QC எண்.\n2) பின்னர் மீண்டும் குறி இடச் சொல்லுங்கள்.");return;}
+      var date=todayStr(); /* actions always apply to today */
+      showView(false);setSelectedDate(date);setNav("thad");
+      var student=ensureStudent(name);
+      if(!student.days[date])student.days[date]={thad:items().map(function(){return null;}),prayer:[null,null,null,null,null]};
+      var changes=[],labels=[];
+      act.indexes.forEach(function(i){
+        changes.push({kind:act.kind,i:i,prev:student.days[date][act.kind][i]});
+        student.days[date][act.kind][i]=act.value;
+        labels.push((i+1)+") "+aiItemLabel(act.kind,i,ta));
+      });
+      lastAiAction={name:name,date:date,changes:changes};
+      persist();renderStudent(); /* existing save + sync queue */
+      setTimeout(function(){var el=document.getElementById(act.kind==="prayer"?"secPrayer":"secThad");if(el)el.scrollIntoView({behavior:"smooth"});},80);
+      var markEn=act.value===true?"✓ ticked":(act.value===false?"✗ marked missed":"tick cleared");
+      var markTa=act.value===true?"✓ குறி இடப்பட்டது":(act.value===false?"✗ தவறியதாகக் குறிக்கப்பட்டது":"குறி நீக்கப்பட்டது");
+      say("📌 Done for today ("+date+") — "+markEn+" ✓\n"+labels.join("\n")+"\n⚠️ Note: saved automatically. Say “undo” to reverse this.",
+          "📌 இன்றைக்கு ("+date+") முடிந்தது — "+markTa+" ✓\n"+labels.join("\n")+"\n⚠️ குறிப்பு: தானாகச் சேமிக்கப்பட்டது. இதைத் திரும்பப் பெற “மாற்றத்தை நீக்கு” என்று சொல்லுங்கள்.");
+      return;
+    }
+  }catch(e){
+    say("📌 Sorry, I could not do that action.\n⚠️ Note: please tick manually on the Thadabbur tab, or try again with the item number.","📌 மன்னிக்கவும், அந்தச் செயலைச் செய்ய முடியவில்லை.\n⚠️ குறிப்பு: ததப்புர் பகுதியில் நீங்களே குறி இடுங்கள், அல்லது அம்ச எண்ணுடன் மீண்டும் முயலுங்கள்.");
+  }
+}
 function send(){
   var q=input.value.trim();if(!q)return;
   addMsg(q,"me");input.value="";
   var ta=qTa(q)||(!/[a-z]/i.test(q)&&appTa());
-  setTimeout(function(){answer(detect(q),ta);},250);
+  setTimeout(function(){var act=parseAction(q);if(act)runAction(act,ta);else answer(detect(q),ta);},250);
 }
 document.getElementById("drovAiSend").addEventListener("click",send);
 input.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();send();}});
@@ -1293,13 +1403,13 @@ mic.addEventListener("click",function(){
 <script>/* Force-update: newest SW wins, old caches deleted by SW activate, reload once (loop-guarded) */
 if("serviceWorker" in navigator){window.addEventListener("load",function(){
   var reloaded=false;
-  try{reloaded=sessionStorage.getItem("thad_sw_reloaded_v18")==="1";}catch(e){}
+  try{reloaded=sessionStorage.getItem("thad_sw_reloaded_v19")==="1";}catch(e){}
   navigator.serviceWorker.addEventListener("controllerchange",function(){
     if(reloaded)return;reloaded=true;
-    try{sessionStorage.setItem("thad_sw_reloaded_v18","1");}catch(e){}
+    try{sessionStorage.setItem("thad_sw_reloaded_v19","1");}catch(e){}
     window.location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=18").then(function(reg){
+  navigator.serviceWorker.register("sw.js?v=19").then(function(reg){
     if(reg.update)reg.update().catch(function(){});
   }).catch(function(){});
 });}</script>
