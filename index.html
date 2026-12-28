@@ -664,6 +664,59 @@
     .dg-ai-log{min-height:150px}
   }
   @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening{animation:none}.dg-ai-btn{transition:none}}
+
+  /* ===== align-fix-20261229: screen-cut / alignment audit (CSS only, no content change) ===== */
+  body{overflow-x:clip}
+  img,svg{max-width:100%}
+  p,li,a,summary,h1,h2,h3{overflow-wrap:break-word}
+  .grid>*,.demo-grid>*,.show-grid>*,.hero-grid>*,.steps>*{min-width:0}
+  section[id]{scroll-margin-top:88px}
+  footer{padding-bottom:84px} /* clear fixed picker/WhatsApp at page end */
+  /* Header: .nav padding was overriding .wrap side padding (brand touched screen edge);
+     brand+links+top-picker+WhatsApp cannot fit one row below ~1240px, so links wait
+     for wide screens and the top picker waits for >640px (bottom picker always stays). */
+  .nav{max-width:1280px;padding:14px 20px}
+  .brand{min-width:0;flex:none}
+  .nav-links{display:none;gap:16px;font-size:14.5px;white-space:nowrap}
+  @media(min-width:1240px){.nav-links{display:flex}}
+  .pack.pop{overflow:visible} /* .card overflow:hidden was clipping the Most Popular tag */
+  .phone{width:min(350px,100%)}
+  .hero-phone{width:min(352px,100%)}
+  .eyebrow{max-width:100%}
+  .demo-form input,.demo-form select{min-width:0}
+  @media(max-width:640px){
+    .dg-picker-top{display:none}
+    .nav{gap:10px;padding:11px 16px}
+    .brand-mark,.brand-mark img{width:42px;height:42px}
+    .brand-name{font-size:19px}
+    .nav .btn-sm{padding:9px 14px;font-size:14.5px}
+    footer{padding-bottom:150px}
+  }
+  @media(max-width:480px){
+    .brand-tag{display:none}
+    .eyebrow{font-size:11.5px;letter-spacing:.3px;padding:6px 11px}
+    .card,.ai-card{padding:22px}
+    .demo-form{padding:22px}
+    .show-card{padding:22px 16px}
+    .show-head{gap:10px}
+    .show-logo{width:46px;height:46px;font-size:22px}
+    .show-head h3{font-size:22px}
+    .live-pill{font-size:11px;padding:5px 10px;letter-spacing:.4px}
+    .mini-seg span{font-size:13px;min-width:0}
+    .hero-badge{font-size:12.5px;padding:8px 12px}
+    .cta{padding:36px 20px}
+  }
+  /* Bottom floating stack at 360px: compact picker + AI button so they never overlap */
+  @media(max-width:759px){
+    .dg-picker{left:12px;bottom:82px;padding:7px 8px;gap:6px}
+    .dg-picker .dg-accent-btn{width:22px;height:22px}
+    .dg-picker .dg-mode-btn{padding:4px 7px;font-size:11px}
+    .dg-ai-btn{right:12px;bottom:82px;padding:6px 13px 6px 6px;font-size:14px;gap:7px}
+    .dg-ai-btn .dg-ai-robot{width:42px;height:42px}
+    .dg-ai-btn .dg-ai-robot svg{width:35px;height:35px}
+    .sticky-wa{right:12px;bottom:14px;padding:13px 17px}
+  }
+  @media(max-width:340px){.dg-picker{bottom:148px}}
 </style>
 </head>
 <body>

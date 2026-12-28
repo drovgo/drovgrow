@@ -1,7 +1,7 @@
 /* DrovGrow service worker — makes the site installable as an app.
    Network-first for pages so visitors always see the latest site;
    cache is only an offline fallback. */
-const CACHE = "drovgrow-v10";
+const CACHE = "drovgrow-v11-align";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(
