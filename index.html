@@ -1473,7 +1473,7 @@
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=17", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=18", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
@@ -1626,8 +1626,42 @@
             btn("https://wa.me/917806885510?text=" + encodeURIComponent("Hello DrovGrow, I want a demo website for my business. Business name: "), "WhatsApp demo", true);
       return null;
     }
+
+/* Garbled Tamil voice (29 Dec 2026, Mohamed): speech-to-text often mangles
+   Tamil words or writes them in another script. Understand the intent like
+   a human assistant — normalise known mis-hearings before matching, and
+   never reply "I don't understand Tamil". */
+function garbleFix(s){
+  let x=" "+String(s||"").toLowerCase()+" ";
+  const map=[
+    [/\b(playstore|play stor|pley store|play store la|google play)\b/g," play store "],
+    [/\b(mohammed|muhamed|mohamad|muhammad|mohamedu)\b/g," mohamed "],
+    [/\b(chelavu|selav|silavu|selavu|chelava|selava)\b/g," செலவு expense "],
+    [/\b(varavu|varava|varaavu)\b/g," வரவு income "],
+    [/\b(petral|petrolu|petrool)\b/g," petrol "],
+    [/\b(aadhar|aathar|athar|adar|aadhaar)\b/g," aadhaar ஆதார் "],
+    [/\b(kurippu|kuripu|kurippa)\b/g," குறிப்பு note "],
+    [/\b(kaattu|kaatu|kattu|kaatunga)\b/g," காட்டு open "],
+    [/\b(thiranthu|thirandhu|thira|thiraga)\b/g," திற open "],
+    [/\b(yenna|ennaa)\b/g," enna என்ன "],
+    [/\b(yeppadi|epdi|eppadiya)\b/g," eppadi எப்படி "],
+    [/\b(vilai|vila|evlo|evvalavu)\b/g," விலை எவ்வளவு price "],
+    [/\b(pakage|pakages|packageu)\b/g," package "],
+    [/\b(websait|websitu|web site)\b/g," website "],
+    [/\b(saapadu|sapadu|sappaadu)\b/g," சாப்பாடு food "],
+    [/\b(raidu|rideu)\b/g," ride "],
+    [/\b(buk|booking pannu|book pannu)\b/g," book booking "],
+    [/\b(thozhuga|thozhudhen|tholugai)\b/g," தொழுகை prayer "],
+    [/\b(peru|paeru|per enna)\b/g," பெயர் name "],
+    [/\b(owneru|founderu|yaar senja|yaaru senja|senjavanga)\b/g," owner founder யார் செய்தது "],
+    [/\b(download|daunload|install pannu)\b/g," download install play store "]
+  ];
+  map.forEach(function(m){x=x.replace(m[0],m[1]);});
+  return x.trim();
+}    function garbleOtherScript(s){return /[\u0900-\u097F\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F]/.test(String(s||""));}
+
     function answerFor(raw) {
-      var q = " " + raw.toLowerCase() + " ";
+      var q = " " + garbleFix(raw) + " ";
       var ta = isTamilQuestion(raw);
       var act = actionFor(raw);
       if (act) return actionAnswer(act, ta);
@@ -1638,6 +1672,18 @@
       if (/^\s*(hi|hello|hai|hey|ஹாய்|வணக்கம்)[\s!.]*$/i.test(raw.trim()))
         return ta ? "<strong>Hi! எப்படி உதவட்டும்?</strong>இது என்ன வேலை, விலை, demo, WhatsApp booking, Google Business, launch நேரம் — எதை வேண்டுமானாலும் கேளுங்கள். தமிழில் கேட்டால் தமிழிலேயே பதில் தருவேன்."
                   : "<strong>Hi! How can I help?</strong>Ask me what we do, prices, the demo, WhatsApp booking, Google Business or launch time.";
+      /* Play Store honesty — never a fake listing/link */
+      if (has(q, ["play store", "பிளே ஸ்டோர்"]))
+        return ta ? "<strong>Play Store பற்றி உண்மை</strong>எங்கள் app-கள் <b>இன்னும் Play Store-ல் இல்லை</b> — போலி Play Store link எதையும் நம்பாதீர்கள்." + GAP +
+          "<ol><li>DrovGo: <b>drovgo.in</b></li><li>DrovVault: <b>drovgo.github.io/DrovVault</b></li><li>Phone-ல் app போல வேண்டுமானால் browser menu (⋮) → <b>Install app / Add to Home screen</b></li></ol>" + GAP +
+          "Play Store-ல் வந்தால் அதிகாரப்பூர்வமாக அறிவிப்போம்." + waLink
+                  : "<strong>About Play Store — honestly</strong>Our apps are <b>not on the Play Store yet</b> — do not trust any fake Play Store link." + GAP +
+          "<ol><li>DrovGo: <b>drovgo.in</b></li><li>DrovVault: <b>drovgo.github.io/DrovVault</b></li><li>For an app-like icon: browser menu (⋮) → <b>Install app / Add to Home screen</b></li></ol>" + GAP +
+          "If they reach the Play Store, we will announce it officially." + waLink;
+      /* Owner / founder name */
+      if (has(q, ["owner", "founder", "who made", "who created", "mohamed", "யார் செய்தது", "உரிமையாளர்"]))
+        return ta ? "<strong>Mohamed — Founder</strong>DrovGrow, DrovGo, DrovVault மூன்றையும் உருவாக்கியவர் <b>Mohamed</b>. சொந்த app-களையே build செய்து live-ல் வைத்திருக்கிறோம் — அதே தரத்தில் உங்கள் business website-உம் demo முதலில் காட்டுவோம்." + waLink
+                  : "<strong>Mohamed — Founder</strong><b>Mohamed</b> built DrovGrow, DrovGo and DrovVault. We run our own apps live — and we will show your business website demo first, at the same standard." + waLink;
       /* Our own live apps */
       if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ", "ride", "food delivery", "adirampattinam", "அதிராம்பட்டினம்", "சவாரி", "உணவு"]))
         return ta ? "<strong>DrovGo — எங்கள் சொந்த live app</strong>அதிராம்பட்டினத்திற்கான ride + food delivery app. Live-ஆகப் பார்க்கலாம்: drovgo.in" + GAP +
