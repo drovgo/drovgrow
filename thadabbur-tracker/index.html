@@ -1218,6 +1218,12 @@ ta:"📌 வ அலைக்கும் அஸ்ஸலாம் வ ரஹ்�
 thanks:{
 en:"📌 Jazakumullah khairan!\nMay Allah accept your daily reflection and prayers. Keep ticking honestly — small daily progress, In Sha Allah.\n⚠️ Note: ask me anything else about the app whenever you need.",
 ta:"📌 ஜஸாகுமுல்லாஹு கைரன்!\nஉங்கள் தினசரி சிந்தனையையும் தொழுகைகளையும் அல்லாஹ் ஏற்றுக்கொள்ளட்டும். உண்மையாகக் குறி இடுங்கள் — சிறிய தினசரி முன்னேற்றம், இன்ஷா அல்லாஹ்.\n⚠️ குறிப்பு: செயலி பற்றி வேறு எதுவும் தேவைப்பட்டால் கேளுங்கள்."},
+playstore:{
+en:"📌 About Play Store — honestly\nTHADABBUR TRACKER is not on the Play Store yet — do not trust any fake Play Store link.\n1) Use the institute's official app link in your phone browser.\n2) Tap Share / ⋮ menu → “Add to Home Screen” to use it like an app.\n⚠️ Note: institute approval is still pending; if it reaches the Play Store, the institute will announce it officially.",
+ta:"📌 Play Store பற்றி உண்மை\nததப்புர் டிராக்கர் இன்னும் Play Store-இல் இல்லை — போலி Play Store இணைப்பு எதையும் நம்பாதீர்கள்.\n1) நிறுவனம் தந்த அதிகாரப்பூர்வ செயலி இணைப்பை உங்கள் கைப்பேசி உலாவியில் பயன்படுத்துங்கள்.\n2) பகிர் / ⋮ பட்டியல் → “முகப்புத் திரையில் சேர்” என்பதை அழுத்தினால் செயலி போலப் பயன்படுத்தலாம்.\n⚠️ குறிப்பு: நிறுவன ஒப்புதல் இன்னும் நிலுவையில் உள்ளது; Play Store-இல் வந்தால் நிறுவனம் அதிகாரப்பூர்வமாக அறிவிக்கும்."},
+owner:{
+en:"📌 Who made this app?\nMohamed built THADABBUR TRACKER free for the adult students of OMJ Quran College, which is run by Altaf.\n⚠️ Note: institute approval is still pending, so it is not officially launched yet.",
+ta:"📌 இந்தச் செயலியை உருவாக்கியவர் யார்?\nஅல்தாஃப் அவர்கள் நடத்தும் OMJ குர்ஆன் கல்லூரியின் வயது வந்த மாணவர்களுக்காக, Mohamed இந்தத் ததப்புர் டிராக்கரை இலவசமாக உருவாக்கினார்.\n⚠️ குறிப்பு: நிறுவன ஒப்புதல் இன்னும் நிலுவையில் உள்ளது; எனவே அதிகாரப்பூர்வமாக இன்னும் தொடங்கப்படவில்லை."},
 fallback:{
 en:"📌 Assalamu alaikum! I know this app fully — ask me about:\n• The 6 daily Thadabbur items (10am / 2pm / 6pm reflection, speech, good deed, amends)\n• How to tick, undo a tick, score & streak\n• Prayer logs — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• Past / future date ticking & history\n• Announcements, entry / profile / QC Number\n• Actions: “tick item 1”, “Fajr done”, “open history”, “undo”\n• Admin, App Colour (Plum/Green/Violet, Light/Dark), தமிழ் / EN language, install, voice\n⚠️ Note: type or speak in Tamil or English — I reply in your language. For institute matters, please ask the institute Admin.",
 ta:"📌 அஸ்ஸலாமு அலைக்கும்! இந்தச் செயலியை நான் முழுமையாக அறிவேன் — இவை பற்றிக் கேளுங்கள்:\n• 6 தினசரி ததப்புர் அம்சங்கள் (காலை 10 / மதியம் 2 / மாலை 6 சிந்தனை, பேச்சு, நன்மை, பரிகாரம்)\n• குறி இடுவது, குறியை நீக்குவது, மதிப்பெண், தொடர் நாட்கள்\n• தொழுகைப் பதிவு — இன்றைய தொழுகையை خشوع உடன் தொழுதேன்\n• கடந்த / வரும் தேதிக் குறி, வரலாறு\n• அறிவிப்புகள், நுழைவு / சுயவிவரம் / QC எண்\n• செயல்கள்: “1 ஆம் அம்சத்திற்குக் குறி இடு”, “ஃபஜ்ர் தொழுதேன்”, “வரலாறு திற”, “மாற்றத்தை நீக்கு”\n• நிர்வாகம், செயலி நிறம் (பிளம்/பச்சை/ஊதா, ஒளி/இருள்), தமிழ் / EN மொழி, நிறுவுவது, குரல்\n⚠️ குறிப்பு: தமிழிலோ ஆங்கிலத்திலோ எழுதுங்கள் அல்லது பேசுங்கள் — உங்கள் மொழியிலேயே பதில் தருவேன். நிறுவன விவகாரங்களுக்கு நிறுவன நிர்வாகியிடம் கேளுங்கள்."}
@@ -1242,8 +1248,45 @@ var INTENTS=[
  ["voice",3,["voice","mic","speak","குரல்","பேச","kural"]],
  ["tick",1,["tick","mark","checklist","how to use","undo","remove tick","clear tick","குறி","எப்படி","kuri","eppadi","epdi"]]
 ];
+
+/* Garbled Tamil voice (29 Dec 2026, Mohamed): speech-to-text often mangles
+   Tamil words or writes them in another script. Understand the intent like
+   a human assistant — normalise known mis-hearings before matching, and
+   never reply "I don't understand Tamil". */
+function garbleFix(s){
+  let x=" "+String(s||"").toLowerCase()+" ";
+  const map=[
+    [/\b(playstore|play stor|pley store|play store la|google play)\b/g," play store "],
+    [/\b(mohammed|muhamed|mohamad|muhammad|mohamedu)\b/g," mohamed "],
+    [/\b(chelavu|selav|silavu|selavu|chelava|selava)\b/g," செலவு expense "],
+    [/\b(varavu|varava|varaavu)\b/g," வரவு income "],
+    [/\b(petral|petrolu|petrool)\b/g," petrol "],
+    [/\b(aadhar|aathar|athar|adar|aadhaar)\b/g," aadhaar ஆதார் "],
+    [/\b(kurippu|kuripu|kurippa)\b/g," குறிப்பு note "],
+    [/\b(kaattu|kaatu|kattu|kaatunga)\b/g," காட்டு open "],
+    [/\b(thiranthu|thirandhu|thira|thiraga)\b/g," திற open "],
+    [/\b(yenna|ennaa)\b/g," enna என்ன "],
+    [/\b(yeppadi|epdi|eppadiya)\b/g," eppadi எப்படி "],
+    [/\b(vilai|vila|evlo|evvalavu)\b/g," விலை எவ்வளவு price "],
+    [/\b(pakage|pakages|packageu)\b/g," package "],
+    [/\b(websait|websitu|web site)\b/g," website "],
+    [/\b(saapadu|sapadu|sappaadu)\b/g," சாப்பாடு food "],
+    [/\b(raidu|rideu)\b/g," ride "],
+    [/\b(buk|booking pannu|book pannu)\b/g," book booking "],
+    [/\b(thozhuga|thozhudhen|tholugai)\b/g," தொழுகை prayer "],
+    [/\b(peru|paeru|per enna)\b/g," பெயர் name "],
+    [/\b(owneru|founderu|yaar senja|yaaru senja|senjavanga)\b/g," owner founder யார் செய்தது "],
+    [/\b(download|daunload|install pannu)\b/g," download install play store "]
+  ];
+  map.forEach(function(m){x=x.replace(m[0],m[1]);});
+  return x.trim();
+}
+function garbleOtherScript(s){return /[\u0900-\u097F\u0C00-\u0C7F\u0C80-\u0CFF\u0D00-\u0D7F]/.test(String(s||""));}
+
 function detect(q){
-  var s=" "+q.toLowerCase()+" ",best="fallback",bestScore=0;
+  var s=" "+garbleFix(q)+" ",best="fallback",bestScore=0;
+  if(s.indexOf("play store")>-1)return "playstore";
+  if(/owner|founder|mohamed|யார் செய்தது/.test(s))return "owner";
   INTENTS.forEach(function(it){
     var score=0;
     it[2].forEach(function(k){if(s.indexOf(k)>-1)score+=it[1];});
@@ -1415,7 +1458,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){
     try{sessionStorage.setItem("thad_sw_reloaded_v19","1");}catch(e){}
     window.location.reload();
   });
-  navigator.serviceWorker.register("sw.js?v=20").then(function(reg){
+  navigator.serviceWorker.register("sw.js?v=21").then(function(reg){
     if(reg.update)reg.update().catch(function(){});
   }).catch(function(){});
 });}</script>
