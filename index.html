@@ -40,7 +40,7 @@
 <link rel="dns-prefetch" href="https://wa.me">
 <link rel="icon" href="icon-192.svg?v=grow4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.svg?v=grow4">
-<link rel="manifest" href="manifest.webmanifest?v=15">
+<link rel="manifest" href="manifest.webmanifest?v=16">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DrovGrow">
@@ -643,6 +643,9 @@
   .dg-ai-msg strong{display:block;font-size:15.5px;margin-bottom:5px;color:#4C1D95}
   .dg-ai-msg ol{margin:8px 0 2px 19px;display:grid;gap:5px}
   .dg-ai-msg .gap{display:block;height:8px}
+  .dg-ai-action{display:inline-flex;align-items:center;gap:8px;margin:10px 8px 0 0;background:linear-gradient(145deg,#16A34A,#0E7A4A);color:#fff!important;font-weight:900;border-radius:999px;padding:11px 17px;font-size:14px;box-shadow:0 12px 26px rgba(31,168,85,.35);transition:transform .15s ease,box-shadow .15s ease}
+  .dg-ai-action:hover,.dg-ai-action:active{transform:translateY(-2px);box-shadow:0 16px 32px rgba(31,168,85,.42)}
+  .dg-ai-action.alt{background:linear-gradient(145deg,#3D1A4E,#1C0D26);border:1.5px solid var(--gold-light);box-shadow:0 12px 26px rgba(46,18,59,.35)}
   .dg-ai-wa{display:inline-flex;margin-top:10px;background:#1FA855;color:#fff!important;font-weight:900;border-radius:999px;padding:9px 15px;font-size:13.5px;box-shadow:0 8px 18px rgba(31,168,85,.32)}
   .dg-ai-typing{display:inline-flex;gap:5px;padding:4px 2px}
   .dg-ai-typing i{width:8px;height:8px;border-radius:50%;background:#A78BFA;animation:dgAiBlink 1s infinite}
@@ -1457,14 +1460,14 @@
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!dgHadController || dgReloading) return;
       try {
-        if (sessionStorage.getItem("drovgrow-sw-reloaded-v15")) return;
-        sessionStorage.setItem("drovgrow-sw-reloaded-v15", "1");
+        if (sessionStorage.getItem("drovgrow-sw-reloaded-v16")) return;
+        sessionStorage.setItem("drovgrow-sw-reloaded-v16", "1");
       } catch (e) {}
       dgReloading = true;
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=15", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=16", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
@@ -1520,9 +1523,108 @@
         "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000 — one-time payment, no monthly charge. Usually launched in 48–72 hours." + GAP +
         "Our own live apps: <b>DrovGo</b> (ride + food for Adirampattinam — drovgo.in) and <b>DrovVault</b>. We never make fake promises like guaranteed sales or Google ranking — we do the setup correctly." + waLink;
     }
+    /* Connected actions: explicit action intent -> real action (WhatsApp enquiry,
+       packages scroll, live apps, call). Safe: WhatsApp message is only prefilled,
+       never auto-sent — the user taps Send inside WhatsApp. */
+    function actionFor(raw) {
+      var q = " " + raw.toLowerCase() + " ";
+      var pkg = null;
+      if (has(q, ["starter", "ஸ்டார்டர்", "4000", "4,000"])) pkg = { key: "starter", name: "Starter Growth Pack", price: "₹4,000" };
+      else if (has(q, ["premium", "பிரீமியம்", "8000", "8,000"])) pkg = { key: "premium", name: "Premium Brand Pack", price: "₹8,000" };
+      else if (has(q, ["pro pack", "pro clinic", "pro package", "6000", "6,000", "புரோ"]) ||
+               /\bpro\b/.test(q) && has(q, ["வேண்டும்", "venum", "choose", "select", "buy", "demo", "pack", "package"]))
+        pkg = { key: "pro", name: "Pro Clinic & Salon Pack", price: "₹6,000" };
+      var want = has(q, ["வேண்டும்", "வேணும்", "venum", "எடுக்க", "அனுப்பு", "enquiry", "பேசணும்", "pesanum",
+                         "தொடங்கணும்", "ஆரம்பிக்கணும்", "get started", "i want", "i need", "interested"]) ||
+                 /\b(choose|select|buy|book|order|send|start|join)\b/.test(q);
+      var show = has(q, ["காட்டு", "காட்டுங்க", "திற", "பார்க்கணும்", "பார்க்க வேண்டும்"]) ||
+                 /\b(open|show|see|visit|launch|go to)\b/.test(q);
+      var explainOnly = has(q, ["எப்படி", "என்ன", "விவரம்", "பார்க்கலாமா"]) ||
+                        /\b(how|what|details|explain)\b/.test(q);
+      if (has(q, ["number", "எண்", "நம்பர்"])) return null; /* number question = contact answer */
+      if (/\b(call|phone)\b/.test(q) || has(q, ["கால் பண்ண", "அழைக்க", "போன் பண்ண"]))
+        return { type: "call", url: "tel:+917806885510" };
+      if (has(q, ["drovvault", "drov vault", "vault", "வால்ட்"]) && (show || want))
+        return { type: "vault", url: "https://drovgo.github.io/DrovVault/", auto: true };
+      if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ"]) && (show || want))
+        return { type: "drovgo", url: "https://drovgo.in", auto: true };
+      if (!pkg && has(q, ["package", "packages", "பேக்கேஜ்", "விலை", "price"]) && show && !want)
+        return { type: "packages", url: "#packages" };
+      var enquiryTopic = pkg || has(q, ["demo", "டெமோ", "whatsapp", "வாட்ஸ்அப்", "website", "வெப்சைட்",
+                                        "clinic", "salon", "shop", "store", "கிளினிக்", "சலூன்", "கடை", "enquiry"]);
+      if (enquiryTopic && want && !(explainOnly && !has(q, ["வேண்டும்", "வேணும்", "venum", "அனுப்பு", "பேசணும்"]))) {
+        var msg = pkg
+          ? "Hello DrovGrow, I want a demo for the " + pkg.name + " (" + pkg.price + "). My business name: "
+          : "Hello DrovGrow, I want a demo website for my business. Business name: ___ Type (clinic/salon/shop/store): ___";
+        return { type: "whatsapp", pkg: pkg, auto: true,
+                 url: "https://wa.me/917806885510?text=" + encodeURIComponent(msg) };
+      }
+      return null;
+    }
+    function actionAnswer(act, ta) {
+      var btn = function (href, label, alt, extra) {
+        return '<a class="dg-ai-action' + (alt ? " alt" : "") + '" href="' + href + '"' +
+          (extra || ' target="_blank" rel="noopener"') + ">" + label + "</a>";
+      };
+      if (act.type === "whatsapp" && act.pkg)
+        return ta ? "<strong>சரி! " + act.pkg.name + " (" + act.pkg.price + ") select செய்துவிட்டேன்</strong>" +
+            "WhatsApp demo enquiry ready — package பெயருடன் message முன்னாடியே type செய்து வைத்திருக்கிறேன்." + GAP +
+            "<b>Message auto-send ஆகாது.</b> WhatsApp-ல் உங்கள் business பெயரைச் சேர்த்து, நீங்களே Send tap செய்யுங்கள். Demo பிடித்தால் மட்டும் pay." +
+            btn(act.url, "WhatsApp-ல் demo கேளுங்கள்")
+                  : "<strong>Done! " + act.pkg.name + " (" + act.pkg.price + ") selected</strong>" +
+            "Your WhatsApp demo enquiry is ready, with the package name already typed." + GAP +
+            "<b>The message is not auto-sent.</b> Add your business name in WhatsApp and tap Send yourself. Pay only if you like the demo." +
+            btn(act.url, "Ask for demo on WhatsApp");
+      if (act.type === "whatsapp")
+        return ta ? "<strong>சரி! WhatsApp demo enquiry ready</strong>" +
+            "WhatsApp திறக்கும்; demo கேட்கும் message முன்னாடியே type செய்து வைத்திருக்கிறேன்." + GAP +
+            "<b>Message auto-send ஆகாது.</b> Business பெயர் + வகையைச் சேர்த்து, நீங்களே Send tap செய்யுங்கள். Demo பிடித்தால் மட்டும் pay." +
+            btn(act.url, "WhatsApp-ல் demo கேளுங்கள்") +
+            btn("#packages", "Packages பாருங்கள்", true, ' data-dg-scroll="packages"')
+                  : "<strong>Done! WhatsApp demo enquiry ready</strong>" +
+            "WhatsApp will open with your demo request already typed." + GAP +
+            "<b>The message is not auto-sent.</b> Add your business name and type, then tap Send yourself. Pay only if you like the demo." +
+            btn(act.url, "Ask for demo on WhatsApp") +
+            btn("#packages", "See packages", true, ' data-dg-scroll="packages"');
+      if (act.type === "packages")
+        return ta ? "<strong>சரி! Packages பகுதிக்குக் கொண்டு போகிறேன்</strong>" +
+            "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000 — one-time, monthly charge இல்லை." + GAP +
+            "பிடித்த package-ஐச் சொல்லுங்கள், WhatsApp demo enquiry ready செய்கிறேன்." +
+            btn("#packages", "Packages பாருங்கள்", false, ' data-dg-scroll="packages"')
+                  : "<strong>Done! Taking you to the packages</strong>" +
+            "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000 — one-time, no monthly charge." + GAP +
+            "Tell me which package you like and I will prepare your WhatsApp demo enquiry." +
+            btn("#packages", "See packages", false, ' data-dg-scroll="packages"');
+      if (act.type === "drovgo")
+        return ta ? "<strong>சரி! DrovGo live app திறக்கிறேன்</strong>" +
+            "அதிராம்பட்டினம் ride + food app — drovgo.in. நீங்களே தொட்டுப் பாருங்கள்." +
+            btn(act.url, "DrovGo திறங்கள்")
+                  : "<strong>Done! Opening the DrovGo live app</strong>" +
+            "Ride + food app for Adirampattinam — drovgo.in. Try it yourself." +
+            btn(act.url, "Open DrovGo");
+      if (act.type === "vault")
+        return ta ? "<strong>சரி! DrovVault live app திறக்கிறேன்</strong>" +
+            "குடும்ப ஆவணங்களுக்கான personal life-vault — நீங்களே தொட்டுப் பாருங்கள்." +
+            btn(act.url, "DrovVault திறங்கள்")
+                  : "<strong>Done! Opening the DrovVault live app</strong>" +
+            "A personal life-vault for family documents — try it yourself." +
+            btn(act.url, "Open DrovVault");
+      if (act.type === "call")
+        return ta ? "<strong>சரி! Call செய்ய button ready</strong>" +
+            "எங்கள் number: <b>+91 78068 85510</b>. கீழே tap செய்தால் call போகும்; WhatsApp என்றால் demo enquiry-யும் ready." +
+            btn(act.url, "Call: +91 78068 85510", false, "") +
+            btn("https://wa.me/917806885510?text=" + encodeURIComponent("Hello DrovGrow, I want a demo website for my business. Business name: "), "WhatsApp demo", true)
+                  : "<strong>Done! Call button ready</strong>" +
+            "Our number: <b>+91 78068 85510</b>. Tap below to call, or use WhatsApp for a demo enquiry." +
+            btn(act.url, "Call: +91 78068 85510", false, "") +
+            btn("https://wa.me/917806885510?text=" + encodeURIComponent("Hello DrovGrow, I want a demo website for my business. Business name: "), "WhatsApp demo", true);
+      return null;
+    }
     function answerFor(raw) {
       var q = " " + raw.toLowerCase() + " ";
       var ta = isTamilQuestion(raw);
+      var act = actionFor(raw);
+      if (act) return actionAnswer(act, ta);
       /* Greeting / thanks (only when that is basically the whole message) */
       if (has(q, ["thank", "thanks", "nandri", "நன்றி"]))
         return ta ? "<strong>நன்றி!</strong>Demo பார்க்க வேண்டுமென்றால் WhatsApp-ல் உங்கள் business பெயரை அனுப்புங்கள் — demo ready செய்து காட்டுகிறோம்." + waLink
@@ -1674,6 +1776,7 @@
         "Ask your question directly on WhatsApp — you will get the correct answer and a demo." + waLink;
     }
     window.__drovAiAnswerFor = answerFor;
+    window.__drovAiActionFor = actionFor;
     function scrollLog() { log.scrollTop = log.scrollHeight; }
     function addMsg(cls, html, isText) {
       var d = document.createElement("div");
@@ -1682,13 +1785,28 @@
       log.appendChild(d); scrollLog();
       return d;
     }
+    function scrollToPackages() {
+      var el = document.getElementById("packages");
+      setOpen(false);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    log.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("[data-dg-scroll]") : null;
+      if (a) { e.preventDefault(); scrollToPackages(); }
+    });
     function ask(text) {
       var q = (text || "").trim();
       if (!q) return;
       addMsg("user", q, true);
       input.value = "";
+      var act = actionFor(q);
+      if (act && act.auto && act.url) { try { window.open(act.url, "_blank", "noopener"); } catch (e) {} }
       var typing = addMsg("bot", '<span class="dg-ai-typing"><i></i><i></i><i></i></span>');
-      setTimeout(function () { typing.innerHTML = answerFor(q); scrollLog(); }, 420);
+      setTimeout(function () {
+        typing.innerHTML = answerFor(q); scrollLog();
+        if (act && act.type === "packages")
+          setTimeout(function () { scrollToPackages(); }, 900);
+      }, 420);
     }
     function setOpen(open) {
       panel.hidden = !open;
