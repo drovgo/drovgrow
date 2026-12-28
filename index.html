@@ -790,6 +790,14 @@
     .sticky-wa{right:12px;bottom:14px;padding:13px 17px}
   }
   @media(max-width:340px){.dg-picker{bottom:148px}}
+  /* ===== bottom-pill-slim-20261229: bottom bar/pill borders ~35% thinner, white dots theme ===== */
+  .dg-picker{border-width:1px}
+  .dg-accent-btn{border-width:1.3px}
+  .dg-mode{border-width:.65px}
+  .dg-ai-btn{border-width:1px;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.15px),radial-gradient(var(--dot-main) 1px,transparent 1.15px),linear-gradient(145deg,#fff,#EEF1F6);background-size:22px 22px,22px 22px,100% 100%;background-position:11px 11px,0 0,0 0}
+  .sticky-wa{border:1px solid rgba(255,255,255,.55);background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.15px),linear-gradient(145deg,var(--wa),var(--wa-dark));background-size:22px 22px,100% 100%}
+  html[data-mode="dark"] .dg-ai-btn{background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.15px),linear-gradient(145deg,var(--surface-2),var(--surface));background-size:22px 22px,100% 100%}
+
 </style>
 </head>
 <body>
@@ -1512,14 +1520,14 @@
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!dgHadController || dgReloading) return;
       try {
-        if (sessionStorage.getItem("drovgrow-sw-reloaded-v20")) return;
-        sessionStorage.setItem("drovgrow-sw-reloaded-v20", "1");
+        if (sessionStorage.getItem("drovgrow-sw-reloaded-v21")) return;
+        sessionStorage.setItem("drovgrow-sw-reloaded-v21", "1");
       } catch (e) {}
       dgReloading = true;
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=20", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
