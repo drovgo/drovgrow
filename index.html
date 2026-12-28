@@ -40,7 +40,7 @@
 <link rel="dns-prefetch" href="https://wa.me">
 <link rel="icon" href="icon-192.svg?v=grow4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.svg?v=grow4">
-<link rel="manifest" href="manifest.webmanifest?v=16">
+<link rel="manifest" href="manifest.webmanifest?v=17">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DrovGrow">
@@ -692,6 +692,24 @@
   }
   @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening,.dg-ai-mic.listening::before,.dg-ai-mic.listening::after,.dg-ai-wave i,.dg-ai-stop,.dg-ai-listening-label .dg-ai-dot{animation:none}.dg-ai-btn,.dg-ai-mic,.dg-ai-listening-label{transition:none}.dg-ai-mic.listening{transform:none}}
 
+
+  /* ===== chat-dark-bubble-20261229: user = dark WhatsApp style, bot = premium ===== */
+  .dg-ai-msg{position:relative}
+  .dg-ai-msg.bot{background:linear-gradient(165deg,#fff,#FBF7FF);border:1.5px solid rgba(201,150,46,.55);border-bottom-left-radius:6px;box-shadow:0 10px 24px rgba(46,18,59,.13),inset 0 1px 0 #fff}
+  .dg-ai-msg.user{background:linear-gradient(145deg,#2E123B,#1C0D26 60%,#123B2A);color:#fff;border:1.5px solid rgba(245,196,81,.45);border-bottom-right-radius:6px;font-weight:650;box-shadow:0 14px 30px rgba(28,13,38,.38),inset 0 1px 0 rgba(255,255,255,.22);padding-bottom:20px}
+  html[data-accent="green"] .dg-ai-msg.user{background:linear-gradient(145deg,#075E54,#005C4B 55%,#043F35)}
+  html[data-accent="plum"] .dg-ai-msg.user{background:linear-gradient(145deg,#571536,#3D0F26 60%,#123B2A)}
+  .dg-ai-meta{position:absolute;right:12px;bottom:5px;font-size:11px;font-weight:700;color:rgba(255,255,255,.78);letter-spacing:.2px}
+  .dg-ai-meta .dg-ai-ticks{color:#53BDEB;font-weight:900;margin-left:4px;letter-spacing:-2px}
+  html[data-mode="dark"] .dg-ai-panel{background-color:var(--surface);background-image:radial-gradient(var(--dot-main) 1px,transparent 1.15px),radial-gradient(var(--dot-gold) 1px,transparent 1.15px),linear-gradient(180deg,var(--surface),var(--bg-soft));background-size:22px 22px,66px 66px,100% 100%;color:var(--ink)}
+  html[data-mode="dark"] .dg-ai-msg.bot{background:linear-gradient(165deg,var(--surface-2),var(--surface));border-color:rgba(245,196,81,.55);color:var(--ink)}
+  html[data-mode="dark"] .dg-ai-msg strong{color:var(--gold-light)}
+  html[data-mode="dark"] .dg-ai-chip{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+  html[data-mode="dark"] .dg-ai-input{background:var(--bg);border-color:var(--line);color:var(--ink)}
+  html[data-mode="dark"] .dg-ai-contact{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+  html[data-mode="dark"] .dg-ai-note{color:var(--muted)}
+  html[data-mode="dark"] .dg-ai-btn{background:linear-gradient(145deg,var(--surface-2),var(--surface));color:var(--ink)}
+
   /* ===== align-fix-20261229: screen-cut / alignment audit (CSS only, no content change) ===== */
   body{overflow-x:clip}
   img,svg{max-width:100%}
@@ -1138,7 +1156,7 @@
               <div class="pv-body">
                 <div class="pv-card"><b id="pv-services-title">Services</b><ul class="pv-services" id="pv-services"></ul></div>
                 <div class="pv-card"><b>Details</b><div class="pv-meta"><span id="pv-type-line">Clinic / Salon</span><span>🕘 Timing: உங்க நேரம் இங்க வரும்</span><span>📍 Location: Google Maps link இங்க வரும்</span></div></div>
-                <a class="pv-wa" id="pv-wa" href="https://wa.me/919876543210" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span id="pv-wa-text">WhatsApp-ல book பண்ணுங்க</span></a>
+                <a class="pv-wa" id="pv-wa" href="https://wa.me/917806885510" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg><span id="pv-wa-text">WhatsApp-ல book பண்ணுங்க</span></a>
                 <p class="pv-by">WEBSITE BY DROVGROW · DEMO</p>
               </div>
             </div>
@@ -1390,7 +1408,7 @@
     t.services.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});
     var digits=dPhone.value.replace(/\D/g,"");
     if(digits.length===10)digits="91"+digits;
-    document.getElementById("pv-wa").href="https://wa.me/"+(digits.length>=10?digits:"919876543210")+"?text="+encodeURIComponent("Hello "+(name||"")+", enquiry");
+    document.getElementById("pv-wa").href="https://wa.me/"+(digits.length>=10?digits:WHATSAPP_NUMBER)+"?text="+encodeURIComponent(digits.length>=10?("Hello "+(name||"")+", enquiry"):"Hello DrovGrow, indha demo maadhiri enakku website venum.");
     var colourLabel=demoColour==="auto"?"Auto":DEMO_COLOURS[demoColour].label;
     var msg="Hello DrovGrow, indha demo maadhiri enakku website venum. Business name: "+(name||"-")+", Type: "+t.label+", Colour: "+colourLabel+(dPhone.value.trim()?", My WhatsApp: "+dPhone.value.trim():"");
     document.getElementById("demo-send").href="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg);
@@ -1466,14 +1484,14 @@
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!dgHadController || dgReloading) return;
       try {
-        if (sessionStorage.getItem("drovgrow-sw-reloaded-v16")) return;
-        sessionStorage.setItem("drovgrow-sw-reloaded-v16", "1");
+        if (sessionStorage.getItem("drovgrow-sw-reloaded-v19")) return;
+        sessionStorage.setItem("drovgrow-sw-reloaded-v19", "1");
       } catch (e) {}
       dgReloading = true;
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=18", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=19", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
@@ -1508,7 +1526,7 @@
       return has(q, [" enna", "venum", "eppadi", "evlo", "paakka", "paakalaam", "paakkalaam", "illa", "dhaan",
         "pannu", "kelunga", "sollunga", "theriyum", "varum", "aagum", "vilai", "selavu", "pesalaam", "pesanum",
         "indha", "unga ", "enakku", "seiveenga", "seivenga", "mudiyum", "irukka", "irukku", "kedaikkum",
-        "tharuv", "naal", "neram", "maadhiri", "eppo", "yaar", "enga ", "sollu", "venuma", "aaguma"]);
+        "tharuv", "naal", "neram", "maadhiri", "eppo", "yaar", "enga", "sollu", "venuma", "aaguma"]);
     }
     var GAP = "<span class='gap'></span>";
     function overview(ta) {
@@ -1554,7 +1572,7 @@
         return { type: "vault", url: "https://drovgo.github.io/DrovVault/", auto: true };
       if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ"]) && (show || want))
         return { type: "drovgo", url: "https://drovgo.in", auto: true };
-      if (!pkg && has(q, ["package", "packages", "பேக்கேஜ்", "விலை", "price"]) && show && !want)
+      if (!pkg && has(q, ["package", "packages", "பேக்கேஜ்"]) && show && !want)
         return { type: "packages", url: "#packages" };
       var enquiryTopic = pkg || has(q, ["demo", "டெமோ", "whatsapp", "வாட்ஸ்அப்", "website", "வெப்சைட்",
                                         "clinic", "salon", "shop", "store", "கிளினிக்", "சலூன்", "கடை", "enquiry"]);
@@ -1654,7 +1672,17 @@ function garbleFix(s){
     [/\b(thozhuga|thozhudhen|tholugai)\b/g," தொழுகை prayer "],
     [/\b(peru|paeru|per enna)\b/g," பெயர் name "],
     [/\b(owneru|founderu|yaar senja|yaaru senja|senjavanga)\b/g," owner founder யார் செய்தது "],
-    [/\b(download|daunload|install pannu)\b/g," download install play store "]
+    [/\b(download|daunload|install pannu)\b/g," download install play store "],
+    [/\b(temo|dimo|demoo|demo kaattu|demo kaatu)\b/g," demo காட்டு "],
+    [/\b(watsapp|whatsap|vatsap|watsap|whatsappu)\b/g," whatsapp வாட்ஸ்அப் "],
+    [/\b(gugal|googel|googil)\b/g," google கூகுள் "],
+    [/\b(klinik|clinik|cliniccu)\b/g," clinic கிளினிக் "],
+    [/\b(saloon|seloon|salonu)\b/g," salon சலூன் "],
+    [/\b(lanch|launchu|lounch)\b/g," launch "],
+    [/\b(montly|monthli|maasam|masam)\b/g," monthly மாசம் "],
+    [/\b(domane|domin|domainu)\b/g," domain டொமைன் "],
+    [/\b(buking|bookking|bookingg)\b/g," booking புக்கிங் "],
+    [/\b(prize|prise|prisu)\b/g," price விலை "]
   ];
   map.forEach(function(m){x=x.replace(m[0],m[1]);});
   return x.trim();
@@ -1662,8 +1690,8 @@ function garbleFix(s){
 
     function answerFor(raw) {
       var q = " " + garbleFix(raw) + " ";
-      var ta = isTamilQuestion(raw);
-      var act = actionFor(raw);
+      var ta = isTamilQuestion(raw) || garbleOtherScript(raw);
+      var act = actionFor(garbleFix(raw));
       if (act) return actionAnswer(act, ta);
       /* Greeting / thanks (only when that is basically the whole message) */
       if (has(q, ["thank", "thanks", "nandri", "நன்றி"]))
@@ -1685,7 +1713,7 @@ function garbleFix(s){
         return ta ? "<strong>Mohamed — Founder</strong>DrovGrow, DrovGo, DrovVault மூன்றையும் உருவாக்கியவர் <b>Mohamed</b>. சொந்த app-களையே build செய்து live-ல் வைத்திருக்கிறோம் — அதே தரத்தில் உங்கள் business website-உம் demo முதலில் காட்டுவோம்." + waLink
                   : "<strong>Mohamed — Founder</strong><b>Mohamed</b> built DrovGrow, DrovGo and DrovVault. We run our own apps live — and we will show your business website demo first, at the same standard." + waLink;
       /* Our own live apps */
-      if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ", "ride", "food delivery", "adirampattinam", "அதிராம்பட்டினம்", "சவாரி", "உணவு"]))
+      if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ", "adirampattinam", "அதிராம்பட்டினம்", "சவாரி"]))
         return ta ? "<strong>DrovGo — எங்கள் சொந்த live app</strong>அதிராம்பட்டினத்திற்கான ride + food delivery app. Live-ஆகப் பார்க்கலாம்: drovgo.in" + GAP +
           "<ol><li>Ride booking மற்றும் food order ஒரே app-ல்</li><li>Customer, driver, store, admin — எல்லாப் பக்கமும் நாங்களே build செய்தது</li><li>அதே தரத்தில் உங்கள் business-க்கும் website / app அமைத்துத் தருவோம்</li></ol>" + waLink
                   : "<strong>DrovGo — our own live app</strong>A ride + food delivery app for Adirampattinam. See it live: drovgo.in" + GAP +
@@ -1833,7 +1861,18 @@ function garbleFix(s){
     function addMsg(cls, html, isText) {
       var d = document.createElement("div");
       d.className = "dg-ai-msg " + cls;
-      if (isText) d.textContent = html; else d.innerHTML = html;
+      if (isText) {
+        d.textContent = html;
+        if (cls === "user") {
+          var meta = document.createElement("span"); meta.className = "dg-ai-meta";
+          var now = new Date(), hh = now.getHours(), mm = ("0" + now.getMinutes()).slice(-2);
+          var ap = hh >= 12 ? "PM" : "AM"; hh = hh % 12 || 12;
+          meta.textContent = hh + ":" + mm + " " + ap;
+          var ticks = document.createElement("span"); ticks.className = "dg-ai-ticks";
+          ticks.textContent = "\u2713\u2713"; ticks.setAttribute("aria-hidden", "true");
+          meta.appendChild(ticks); d.appendChild(meta);
+        }
+      } else d.innerHTML = html;
       log.appendChild(d); scrollLog();
       return d;
     }
@@ -1851,7 +1890,7 @@ function garbleFix(s){
       if (!q) return;
       addMsg("user", q, true);
       input.value = "";
-      var act = actionFor(q);
+      var act = actionFor(garbleFix(q));
       if (act && act.auto && act.url) { try { window.open(act.url, "_blank", "noopener"); } catch (e) {} }
       var typing = addMsg("bot", '<span class="dg-ai-typing"><i></i><i></i><i></i></span>');
       setTimeout(function () {
@@ -1892,10 +1931,17 @@ function garbleFix(s){
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { addMsg("bot", "<strong>Mic இந்த browser-ல் support இல்லை</strong>Type செய்து கேளுங்கள், அல்லது WhatsApp-ல் voice note அனுப்புங்கள்." + waLink); return; }
       var rec = new SR();
-      rec.lang = "ta-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.lang = "ta-IN"; rec.interimResults = true; rec.maxAlternatives = 1;
       dgRec = rec;
       setListening(true);
-      rec.onresult = function (e) { var t = e.results[0][0].transcript; dgRec = null; setListening(false); input.value = t; ask(t); };
+      var dgAsked = false;
+      rec.onresult = function (e) {
+        var t = "", fin = false;
+        for (var i = 0; i < e.results.length; i++) { t += e.results[i][0].transcript; if (e.results[i].isFinal) fin = true; }
+        if (!fin) { input.value = t; return; }
+        if (dgAsked) return; dgAsked = true;
+        dgRec = null; setListening(false); input.value = t; ask(t);
+      };
       rec.onerror = function () { dgRec = null; setListening(false); };
       rec.onend = function () { if (dgRec === rec) dgRec = null; setListening(false); };
       try { rec.start(); } catch (err) { dgRec = null; setListening(false); }
