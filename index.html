@@ -26,8 +26,8 @@
     try {
       var a = localStorage.getItem("drovgrow-accent");
       var m = localStorage.getItem("drovgrow-mode");
-      if (a === "maroon") { accent = "plum"; try { localStorage.setItem("drovgrow-accent", "plum"); } catch (e2) {} }
-      else if (a === "plum" || a === "green" || a === "violet") accent = a;
+      if (a === "plum" || a === "green" || a === "violet") accent = a;
+      else if (a) { accent = "plum"; try { localStorage.setItem("drovgrow-accent", "plum"); } catch (e2) {} }
       if (m === "dark" || m === "light") mode = m;
     } catch (e) {}
     document.documentElement.setAttribute("data-accent", accent);
@@ -38,9 +38,9 @@
   })();
 </script>
 <link rel="dns-prefetch" href="https://wa.me">
-<link rel="icon" href="icon-192.svg?v=grow3" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icon-192.svg?v=grow3">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.svg?v=grow4" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.svg?v=grow4">
+<link rel="manifest" href="manifest.webmanifest?v=14">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DrovGrow">
@@ -725,7 +725,7 @@
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="DrovGrow home">
-      <span class="brand-mark"><img src="icon-192.svg?v=grow3" alt="DrovGrow logo" width="46" height="46" decoding="async" fetchpriority="high"></span>
+      <span class="brand-mark"><img src="icon-192.svg?v=grow4" alt="DrovGrow logo" width="46" height="46" decoding="async" fetchpriority="high"></span>
       <span>
         <span class="brand-name">Drov<span class="gold">Grow</span></span><br>
         <span class="brand-tag">Website &amp; Growth Agency</span>
@@ -1295,23 +1295,23 @@
     <button type="button" class="dg-ai-close" id="dg-ai-close" aria-label="Close chat">&times;</button>
   </div>
   <div class="dg-ai-quick" aria-label="Quick questions">
-    <button type="button" class="dg-ai-chip" data-q="Packages and price enna?">Packages &amp; price?</button>
-    <button type="button" class="dg-ai-chip" data-q="Website-la enna varum?">Website-la enna varum?</button>
-    <button type="button" class="dg-ai-chip" data-q="WhatsApp booking eppadi work aagum?">WhatsApp booking?</button>
-    <button type="button" class="dg-ai-chip" data-q="Google Business setup details">Google Business?</button>
-    <button type="button" class="dg-ai-chip" data-q="Demo first paakkalaama?">Demo first?</button>
-    <button type="button" class="dg-ai-chip" data-q="Launch evlo time aagum?">Launch time?</button>
+    <button type="button" class="dg-ai-chip" data-q="இது என்ன மாதிரி வேலை?">இது என்ன வேலை?</button>
+    <button type="button" class="dg-ai-chip" data-q="விலை மற்றும் packages என்ன?">விலை / Packages?</button>
+    <button type="button" class="dg-ai-chip" data-q="WhatsApp booking எப்படி வேலை செய்யும்?">WhatsApp booking?</button>
+    <button type="button" class="dg-ai-chip" data-q="Google Business setup விவரம் சொல்லுங்க">Google Business?</button>
+    <button type="button" class="dg-ai-chip" data-q="Demo முதலில் பார்க்கலாமா?">Demo முதலில்?</button>
+    <button type="button" class="dg-ai-chip" data-q="Launch ஆக எவ்வளவு நேரம் ஆகும்?">Launch நேரம்?</button>
   </div>
   <div class="dg-ai-log" id="dg-ai-log" aria-live="polite">
-    <div class="dg-ai-msg bot"><strong>Hi! Naan Drov AI Assistant.</strong>Ungal business-ku website, WhatsApp booking, Google Business — enna venumnalum kelunga. Tamil / English rendu-la-yum answer panren.<span class="gap"></span>Keela quick question tap pannunga, illana type / mic-la pesunga.</div>
+    <div class="dg-ai-msg bot"><strong>Hi! நான் Drov AI Assistant.</strong>உங்கள் business-க்கு website, WhatsApp booking, Google Business — என்ன வேண்டுமானாலும் கேளுங்கள். தமிழில் கேட்டால் தமிழில், English-ல் கேட்டால் English-ல் பதில் தருவேன்.<span class="gap"></span>Ask in Tamil or English — tap a quick question below, type, or use the mic.</div>
   </div>
   <a class="dg-ai-contact" href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum." target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>
   <div class="dg-ai-composer">
     <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
-    <input class="dg-ai-input" id="dg-ai-input" type="text" placeholder="Ask anything" aria-label="Ask anything" autocomplete="off" enterkeyhint="send">
+    <input class="dg-ai-input" id="dg-ai-input" type="text" placeholder="Ask anything · தமிழிலும் கேளுங்கள்" aria-label="Ask anything" autocomplete="off" enterkeyhint="send">
     <button type="button" class="dg-ai-send" id="dg-ai-send" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
   </div>
-  <p class="dg-ai-note">Chat indha session mattum · Demo first, pudicha mattum pay pannunga</p>
+  <p class="dg-ai-note">Demo முதலில் · பிடித்தால் மட்டும் pay · Demo first, pay only if you like it</p>
 </div>
 
 <script>
@@ -1401,7 +1401,7 @@
       "violet-dark":"#3A2A63","plum-dark":"#52203E","green-dark":"#1F4636"};
     function current() {
       var a = root.getAttribute("data-accent"), m = root.getAttribute("data-mode");
-      return { accent: (a === "maroon") ? "plum" : ((a === "plum" || a === "green") ? a : "violet"),
+      return { accent: (a === "plum" || a === "green") ? a : "violet",
                mode: m === "dark" ? "dark" : "light" };
     }
     function apply(accent, mode, save) {
@@ -1433,9 +1433,32 @@
   })();
 </script>
 <script>
+  /* Force update: new service worker takes over immediately; page reloads once (loop-guarded). */
   if ("serviceWorker" in navigator) {
+    var dgHadController = !!navigator.serviceWorker.controller;
+    var dgReloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!dgHadController || dgReloading) return;
+      try {
+        if (sessionStorage.getItem("drovgrow-sw-reloaded-v14")) return;
+        sessionStorage.setItem("drovgrow-sw-reloaded-v14", "1");
+      } catch (e) {}
+      dgReloading = true;
+      window.location.reload();
+    });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=12").catch(function () {});
+      navigator.serviceWorker.register("sw.js?v=14", { updateViaCache: "none" }).then(function (reg) {
+        if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
+        reg.addEventListener("updatefound", function () {
+          var worker = reg.installing;
+          if (!worker) return;
+          worker.addEventListener("statechange", function () {
+            if (worker.state === "installed" && navigator.serviceWorker.controller)
+              worker.postMessage({ type: "SKIP_WAITING" });
+          });
+        });
+        return reg.update();
+      }).catch(function () {});
     });
   }
 </script>
@@ -1451,40 +1474,189 @@
     var WA = "https://wa.me/917806885510?text=" + encodeURIComponent("Hello DrovGrow, en business-ku demo website venum.");
     var waLink = '<a class="dg-ai-wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>';
     function has(q, words) { return words.some(function (w) { return q.indexOf(w) !== -1; }); }
+    /* Language rule: Tamil script (or Tanglish) question -> Tamil script answer.
+       English question -> English answer. Never reply in Tanglish. */
+    function isTamilQuestion(raw) {
+      if (/[\u0B80-\u0BFF]/.test(raw)) return true;
+      var q = " " + raw.toLowerCase() + " ";
+      return has(q, [" enna", "venum", "eppadi", "evlo", "paakka", "paakalaam", "paakkalaam", "illa", "dhaan",
+        "pannu", "kelunga", "sollunga", "theriyum", "varum", "aagum", "vilai", "selavu", "pesalaam", "pesanum",
+        "indha", "unga ", "enakku", "seiveenga", "seivenga", "mudiyum", "irukka", "irukku", "kedaikkum",
+        "tharuv", "naal", "neram", "maadhiri", "eppo", "yaar", "enga ", "sollu", "venuma", "aaguma"]);
+    }
+    var GAP = "<span class='gap'></span>";
+    function overview(ta) {
+      if (ta) return "<strong>Hi! இது DrovGrow — AI-Powered Website &amp; Growth Agency</strong>" +
+        "மாதவரம், சென்னையில் இருந்து clinic, salon, shop, store போன்ற local business-களுக்கு, customer எளிதாகக் கண்டுபிடித்து WhatsApp-ல் booking / order செய்யும் வகையில் website அமைத்துத் தருகிறோம்." + GAP +
+        "<ol><li><b>Website</b> — mobile-ல் வேகமாகத் திறக்கும்; service / product, விலை, photo, timing, location எல்லாம் தெளிவாக இருக்கும்</li>" +
+        "<li><b>WhatsApp booking / order</b> — ஒரு tap-ல் customer நேரடியாக உங்கள் WhatsApp-க்கு வருவார்</li>" +
+        "<li><b>Google Business + Maps + Review QR</b> — Google search-ல் உங்கள் business-ன் சரியான தகவல் தெரியும்</li>" +
+        "<li><b>Demo முதலில்</b> — உங்கள் business பெயரிலேயே demo பார்த்து, பிடித்தால் மட்டும் pay செய்யுங்கள்</li></ol>" + GAP +
+        "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000 — one-time payment, monthly charge இல்லை. பொதுவாக 48–72 மணி நேரத்தில் launch." + GAP +
+        "எங்கள் சொந்த live app-கள்: <b>DrovGo</b> (அதிராம்பட்டினம் ride + food — drovgo.in) மற்றும் <b>DrovVault</b>. Sales / Google ranking guarantee என்று பொய் promise செய்ய மாட்டோம் — சரியான setup செய்து தருவோம்." + waLink;
+      return "<strong>Hi! This is DrovGrow — AI-Powered Website &amp; Growth Agency</strong>" +
+        "From Madhavaram, Chennai, we build websites for clinics, salons, shops and stores so customers can find you easily and book or order on WhatsApp." + GAP +
+        "<ol><li><b>Website</b> — fast on mobile, with your services / products, prices, photos, timing and location</li>" +
+        "<li><b>WhatsApp booking / order</b> — one tap takes the customer straight to your WhatsApp</li>" +
+        "<li><b>Google Business + Maps + Review QR</b> — correct business details when people search on Google</li>" +
+        "<li><b>Demo first</b> — see a demo in your own business name and pay only if you like it</li></ol>" + GAP +
+        "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000 — one-time payment, no monthly charge. Usually launched in 48–72 hours." + GAP +
+        "Our own live apps: <b>DrovGo</b> (ride + food for Adirampattinam — drovgo.in) and <b>DrovVault</b>. We never make fake promises like guaranteed sales or Google ranking — we do the setup correctly." + waLink;
+    }
     function answerFor(raw) {
       var q = " " + raw.toLowerCase() + " ";
-      if (has(q, ["demo", "sample", "trial", "டெமோ", "paakkalaam", "paakalaam"]))
-        return "<strong>Demo first — pay apram dhaan</strong>Ungal business per-la-ye oru chinna demo website ready panni kaatuvom.<span class='gap'></span><ol><li>WhatsApp-la business name + type sollunga</li><li>Demo paathu pudicha mattum package choose pannunga</li><li>Pudikkalana pay panna vendam</li></ol>" + waLink;
-      if (has(q, ["starter"]))
-        return "<strong>Starter Growth — ₹4,000 one-time</strong><ol><li>1-page mobile-first website</li><li>1-click WhatsApp appointment button</li><li>Service / treatment showcase + Google Maps</li><li>Free fast cloud hosting</li></ol><span class='gap'></span>Monthly charge illa.";
-      if (has(q, ["premium"]))
-        return "<strong>Premium Brand — ₹8,000 one-time</strong><ol><li>Pro-la ulla ellame</li><li>WhatsApp Business auto-reply setup</li><li>Digital price menu / treatment catalog</li><li>3 months priority updates + Maps support</li></ol>";
-      if (has(q, ["pro pack", "pro clinic", "6000", "6,000"]))
-        return "<strong>Pro Clinic &amp; Salon — ₹6,000 one-time</strong>Most popular pack idhu dhaan.<span class='gap'></span><ol><li>Starter-la ulla ellame</li><li>Sondha .IN domain (1 year)</li><li>Google Business Profile SEO setup + Review QR</li><li>Gallery + doctor / stylist profile</li></ol>";
-      if (has(q, ["package", "price", "cost", "rate", "vilai", "evlo aagum", "evlo selavu", "4000", "4,000", "8000", "8,000", "விலை", "பேக்கேஜ்"]))
-        return "<strong>Packages — clear price, hidden charge illa</strong><ol><li><b>Starter ₹4,000</b> — 1-page website + WhatsApp button + Maps</li><li><b>Pro ₹6,000</b> — domain + Google Business setup + Review QR</li><li><b>Premium ₹8,000</b> — auto-reply + catalog + 3 months priority support</li></ol><span class='gap'></span>Ellame one-time. Monthly charge illa; Pro/Premium-la adutha varusham domain renew mattum.";
-      if (has(q, ["google", "maps", "review", "search", "கூகுள்"]))
-        return "<strong>Google Business setup</strong>Customer Google-la search panna unga business correct-a theriyum.<span class='gap'></span><ol><li>Business name, address, timing, phone setup</li><li>Maps-la correct location</li><li>Review QR — customer easy-a review podalaam</li></ol><span class='gap'></span>Ranking / sales guarantee yaarum solla mudiyaadhu — setup correct-a panni tharuvom.";
-      if (has(q, ["whatsapp", "booking", "appointment", "order", "வாட்ஸ்அப்"]))
-        return "<strong>WhatsApp booking / order</strong>Website-la oru tap — customer direct-a unga WhatsApp-ku varuvaanga.<span class='gap'></span><ol><li>Customer service / product paakuraanga</li><li>WhatsApp button tap panraanga</li><li>Ready message-oda unga number-ku chat varum</li></ol><span class='gap'></span>Clinic, salon, shop, store — ellathukum work aagum.";
-      if (has(q, ["time", "launch", "days", "naal", "evlo neram", "48", "72", "நாள்", "நேரம்"]))
-        return "<strong>Launch: 48–72 hours</strong>Photo + price list kedachadhum start panrom.<span class='gap'></span><ol><li>Demo paakuraanga</li><li>Package choose panraanga</li><li>Website + Google + WhatsApp setup</li><li>Live launch</li></ol><span class='gap'></span>Domain package-la domain setup time konjam seralaam.";
-      if (has(q, ["monthly", "month", "payment", "pay", "charge", "renew", "domain", "hosting", "மாசம்", "கட்டணம்"]))
-        return "<strong>One-time payment dhaan</strong>Monthly charge illa.<span class='gap'></span><ol><li>Starter / Pro / Premium — oru vaati pay</li><li>Free fast cloud hosting</li><li>Pro/Premium-la adutha varusham domain renew mattum</li></ol><span class='gap'></span>Monthly care plan venumna WhatsApp-la kelunga.";
-      if (has(q, ["website", "site", "app", "store", "ecommerce", "e-commerce", "shop", "clinic", "salon", "business", "வெப்சைட்"]))
-        return "<strong>Ungal business-ku custom website / app / store</strong>Clinic, salon, shop, restaurant, online store — unga type-ku etha maadhiri build panrom.<span class='gap'></span><ol><li>Mobile-first fast website</li><li>Service / product + price showcase</li><li>WhatsApp booking / order button</li><li>Google Maps + Business setup</li></ol><span class='gap'></span>Demo first paathutu decide pannunga." + waLink;
-      if (has(q, ["contact", "call", "phone", "number", "pesanum", "pesalaam", "தொடர்பு"]))
-        return "<strong>Direct-a pesalaam</strong>WhatsApp dhaan fastest. Business name + enna venum-nu anuppunga, demo ready panrom." + waLink;
-      if (has(q, ["area", "location", "madhavaram", "perambur", "anna nagar", "chennai", "enga"]))
-        return "<strong>Madhavaram · Perambur · Anna Nagar</strong>Indha areas-la clinics, salons, local businesses-ku dhaan main-a work panrom. Vera area-naalum WhatsApp-la kelunga — online-la-ye demo kaatalaam." + waLink;
-      if (has(q, ["ai", "chatbot", "auto reply", "auto-reply"]))
-        return "<strong>AI solutions-um irukku</strong>WhatsApp first-reply, enquiry follow-up maadhiri setup panna mudiyum.<span class='gap'></span>Endha AI message-um unga approval illama customer-ku pogadha maadhiri dhaan setup panrom. Details WhatsApp-la kelunga." + waLink;
-      if (has(q, ["thank", "thanks", "nandri", "super", "நன்றி"]))
-        return "<strong>Welcome!</strong>Demo paakkanumna WhatsApp-la business name anuppunga — ready panni kaatuvom." + waLink;
-      if (has(q, [" hi ", " hello ", " hai ", "hey"]))
-        return "<strong>Hi! Eppadi help panna?</strong>Packages, website, WhatsApp booking, Google Business, demo — edhu venumnaalum kelunga.";
-      return "<strong>Idhu enakku clear-a theriyala</strong>Direct-a WhatsApp-la kelunga — correct answer + unga business-ku demo ready panni tharuvom." + waLink;
+      var ta = isTamilQuestion(raw);
+      /* Greeting / thanks (only when that is basically the whole message) */
+      if (has(q, ["thank", "thanks", "nandri", "நன்றி"]))
+        return ta ? "<strong>நன்றி!</strong>Demo பார்க்க வேண்டுமென்றால் WhatsApp-ல் உங்கள் business பெயரை அனுப்புங்கள் — demo ready செய்து காட்டுகிறோம்." + waLink
+                  : "<strong>Thank you!</strong>To see a demo, send your business name on WhatsApp — we will prepare it for you." + waLink;
+      if (/^\s*(hi|hello|hai|hey|ஹாய்|வணக்கம்)[\s!.]*$/i.test(raw.trim()))
+        return ta ? "<strong>Hi! எப்படி உதவட்டும்?</strong>இது என்ன வேலை, விலை, demo, WhatsApp booking, Google Business, launch நேரம் — எதை வேண்டுமானாலும் கேளுங்கள். தமிழில் கேட்டால் தமிழிலேயே பதில் தருவேன்."
+                  : "<strong>Hi! How can I help?</strong>Ask me what we do, prices, the demo, WhatsApp booking, Google Business or launch time.";
+      /* Our own live apps */
+      if (has(q, ["drovgo", "drov go", "ட்ரோவ்கோ", "ride", "food delivery", "adirampattinam", "அதிராம்பட்டினம்", "சவாரி", "உணவு"]))
+        return ta ? "<strong>DrovGo — எங்கள் சொந்த live app</strong>அதிராம்பட்டினத்திற்கான ride + food delivery app. Live-ஆகப் பார்க்கலாம்: drovgo.in" + GAP +
+          "<ol><li>Ride booking மற்றும் food order ஒரே app-ல்</li><li>Customer, driver, store, admin — எல்லாப் பக்கமும் நாங்களே build செய்தது</li><li>அதே தரத்தில் உங்கள் business-க்கும் website / app அமைத்துத் தருவோம்</li></ol>" + waLink
+                  : "<strong>DrovGo — our own live app</strong>A ride + food delivery app for Adirampattinam. See it live: drovgo.in" + GAP +
+          "<ol><li>Ride booking and food ordering in one app</li><li>Customer, driver, store and admin sides — all built by us</li><li>We build your business website / app to the same standard</li></ol>" + waLink;
+      if (has(q, ["drovvault", "drov vault", "vault", "வால்ட்"]))
+        return ta ? "<strong>DrovVault — எங்கள் சொந்த live app</strong>குடும்பத்தின் முக்கிய ஆவணங்கள் மற்றும் தகவல்களைப் பாதுகாப்பாக வைக்கும் personal life-vault app. Live-ஆகப் பார்க்கலாம்: drovgo.github.io/DrovVault" + GAP +
+          "DrovGo, DrovVault இரண்டும் நாங்கள் build செய்து live-ல் வைத்திருக்கும் app-கள் — அதுதான் DrovGrow-வின் நம்பிக்கை." + waLink
+                  : "<strong>DrovVault — our own live app</strong>A personal life-vault app to keep your family's important documents and details safe. See it live: drovgo.github.io/DrovVault" + GAP +
+          "DrovGo and DrovVault are both apps we built and run live — that is the proof behind DrovGrow." + waLink;
+      if (has(q, ["live app", "your app", "own app", "proof", "example", "work sample", "உங்கள் app", "நீங்கள் செய்த", "செய்த வேலைகள்"]))
+        return ta ? "<strong>எங்கள் சொந்த live app-கள்</strong><ol><li><b>DrovGo</b> — அதிராம்பட்டினம் ride + food app · drovgo.in</li><li><b>DrovVault</b> — personal life-vault app · drovgo.github.io/DrovVault</li></ol>" + GAP +
+          "இரண்டையும் நீங்களே திறந்து பார்க்கலாம். உங்கள் business-க்கும் இதே தரத்தில் demo முதலில் காட்டுவோம்." + waLink
+                  : "<strong>Our own live apps</strong><ol><li><b>DrovGo</b> — ride + food app for Adirampattinam · drovgo.in</li><li><b>DrovVault</b> — personal life-vault app · drovgo.github.io/DrovVault</li></ol>" + GAP +
+          "You can open and try both. For your business too, we show a demo first, at the same standard." + waLink;
+      /* Individual packages */
+      if (has(q, ["starter", "ஸ்டார்டர்", "4000", "4,000"]))
+        return ta ? "<strong>Starter Growth — ₹4,000 one-time</strong>முதல் website தொடங்குபவர்களுக்கு." + GAP +
+          "<ol><li>1-page mobile-first website</li><li>1-click WhatsApp appointment button</li><li>Service / treatment showcase + Google Maps</li><li>Free fast cloud hosting</li></ol>" + GAP +
+          "Monthly charge இல்லை. Demo பார்த்து பிடித்தால் மட்டும் pay செய்யுங்கள்." + waLink
+                  : "<strong>Starter Growth — ₹4,000 one-time</strong>For a first website." + GAP +
+          "<ol><li>1-page mobile-first website</li><li>1-click WhatsApp appointment button</li><li>Service / treatment showcase + Google Maps</li><li>Free fast cloud hosting</li></ol>" + GAP +
+          "No monthly charge. See the demo first and pay only if you like it." + waLink;
+      if (has(q, ["premium", "பிரீமியம்", "8000", "8,000"]))
+        return ta ? "<strong>Premium Brand — ₹8,000 one-time</strong>முழு brand setup வேண்டுமென்றால்." + GAP +
+          "<ol><li>Pro-ல் உள்ள எல்லாம் (domain, Google Business setup, Review QR)</li><li>WhatsApp Business auto-reply setup</li><li>Digital price menu / treatment catalog</li><li>3 மாதம் priority updates + Maps support</li><li>Ad campaign-ready landing page</li></ol>" + GAP +
+          "One-time payment. அடுத்த வருடம் domain renewal மட்டும் தனி." + waLink
+                  : "<strong>Premium Brand — ₹8,000 one-time</strong>The complete brand setup." + GAP +
+          "<ol><li>Everything in Pro (domain, Google Business setup, Review QR)</li><li>WhatsApp Business auto-reply setup</li><li>Digital price menu / treatment catalog</li><li>3 months priority updates + Maps support</li><li>Ad campaign-ready landing page</li></ol>" + GAP +
+          "One-time payment. Only the domain renewal next year is extra." + waLink;
+      if (has(q, ["pro pack", "pro clinic", "pro package", "6000", "6,000", "புரோ"]))
+        return ta ? "<strong>Pro Clinic &amp; Salon — ₹6,000 one-time</strong>பெரும்பாலான clinic, salon எடுப்பது இதுதான்." + GAP +
+          "<ol><li>Starter-ல் உள்ள எல்லாம்</li><li>உங்கள் சொந்த .IN domain (1 வருடம்)</li><li>Google Business Profile setup + Review QR stand</li><li>Gallery + doctor / stylist profile</li></ol>" + GAP +
+          "Monthly charge இல்லை. அடுத்த வருடம் domain renewal மட்டும் தனி." + waLink
+                  : "<strong>Pro Clinic &amp; Salon — ₹6,000 one-time</strong>Our most popular pack." + GAP +
+          "<ol><li>Everything in Starter</li><li>Your own .IN domain (1 year)</li><li>Google Business Profile setup + Review QR stand</li><li>Gallery + doctor / stylist profile</li></ol>" + GAP +
+          "No monthly charge. Only the domain renewal next year is extra." + waLink;
+      /* Time / launch */
+      if (has(q, ["time", "launch", "days", "how long", "when", "48", "72", "naal", "neram", "eppo",
+                  "நாள்", "நேரம்", "எப்போது", "எத்தனை", "மணி"]))
+        return ta ? "<strong>Launch: 48–72 மணி நேரம்</strong>Photo + price list கிடைத்ததும் வேலை தொடங்குவோம்." + GAP +
+          "<ol><li>Demo பார்க்கிறீர்கள்</li><li>Package தேர்ந்தெடுக்கிறீர்கள்</li><li>Website + Google + WhatsApp setup</li><li>Live launch</li></ol>" + GAP +
+          "Domain உள்ள package-ல் domain setup நேரம் கொஞ்சம் சேரலாம்." + waLink
+                  : "<strong>Launch in 48–72 hours</strong>We start as soon as we get your photos and price list." + GAP +
+          "<ol><li>You see the demo</li><li>You choose a package</li><li>Website + Google + WhatsApp setup</li><li>Live launch</li></ol>" + GAP +
+          "For packages with a domain, domain setup can add a little time." + waLink;
+      /* Monthly / payment / domain / hosting */
+      if (has(q, ["monthly", "month", "payment", "pay", "renew", "domain", "hosting", "maintenance", "care plan",
+                  "மாசம்", "மாதம்", "டொமைன்", "ஹோஸ்டிங்", "பணம்"]))
+        return ta ? "<strong>One-time payment தான்</strong>Monthly charge இல்லை." + GAP +
+          "<ol><li>Starter ₹4,000 / Pro ₹6,000 / Premium ₹8,000 — ஒரே முறை pay</li><li>Free fast cloud hosting</li><li>Pro / Premium-ல் அடுத்த வருடம் domain renewal மட்டும் தனி</li></ol>" + GAP +
+          "Monthly care plan வேண்டுமென்றால் அது தனி, கட்டாயம் இல்லை — WhatsApp-ல் கேளுங்கள்." + waLink
+                  : "<strong>One-time payment only</strong>No monthly charge." + GAP +
+          "<ol><li>Starter ₹4,000 / Pro ₹6,000 / Premium ₹8,000 — pay once</li><li>Free fast cloud hosting</li><li>In Pro / Premium, only the domain renewal next year is extra</li></ol>" + GAP +
+          "A monthly care plan is optional, never compulsory — ask on WhatsApp if you want one." + waLink;
+      /* Price / packages */
+      if (has(q, ["package", "price", "cost", " rate", "charge", "vilai", "evlo", "how much", "₹", "rs.", "rupees",
+                  "விலை", "பேக்கேஜ்", "எவ்வளவு", "கட்டணம்", "செலவு", "ரூபாய்"]))
+        return ta ? "<strong>Packages — தெளிவான விலை, மறைந்த செலவு இல்லை</strong>" +
+          "<ol><li><b>Starter ₹4,000</b> — 1-page website + WhatsApp button + Google Maps + free hosting</li>" +
+          "<li><b>Pro ₹6,000</b> — Starter எல்லாம் + சொந்த .IN domain + Google Business setup + Review QR</li>" +
+          "<li><b>Premium ₹8,000</b> — Pro எல்லாம் + WhatsApp auto-reply + digital catalog + 3 மாதம் priority support</li></ol>" + GAP +
+          "எல்லாம் one-time payment. Monthly charge இல்லை; Pro / Premium-ல் அடுத்த வருடம் domain renewal மட்டும் தனி." + GAP +
+          "Demo முதலில் பாருங்கள் — பிடித்தால் மட்டும் pay செய்யுங்கள்." + waLink
+                  : "<strong>Packages — clear price, no hidden charges</strong>" +
+          "<ol><li><b>Starter ₹4,000</b> — 1-page website + WhatsApp button + Google Maps + free hosting</li>" +
+          "<li><b>Pro ₹6,000</b> — everything in Starter + your own .IN domain + Google Business setup + Review QR</li>" +
+          "<li><b>Premium ₹8,000</b> — everything in Pro + WhatsApp auto-reply + digital catalog + 3 months priority support</li></ol>" + GAP +
+          "All one-time payments. No monthly charge; in Pro / Premium only the domain renewal next year is extra." + GAP +
+          "See the demo first — pay only if you like it." + waLink;
+      /* Demo */
+      if (has(q, ["demo", "sample", "trial", " try ", "டெமோ", "பார்க்கலாம்", "பார்க்க", "paakkalaam", "paakalaam"]))
+        return ta ? "<strong>Demo முதலில் — pay அப்புறம்தான்</strong>உங்கள் business பெயரிலேயே ஒரு demo website ready செய்து காட்டுவோம்." + GAP +
+          "<ol><li>WhatsApp-ல் business பெயர் + வகை (clinic / salon / shop / store) அனுப்புங்கள்</li><li>Demo பார்த்து பிடித்தால் மட்டும் package தேர்ந்தெடுங்கள்</li><li>பிடிக்கவில்லை என்றால் pay செய்ய வேண்டாம்</li></ol>" + GAP +
+          "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000, one-time." + waLink
+                  : "<strong>Demo first — pay only after</strong>We prepare a demo website in your own business name." + GAP +
+          "<ol><li>Send your business name + type (clinic / salon / shop / store) on WhatsApp</li><li>Choose a package only if you like the demo</li><li>If you don't like it, you don't pay</li></ol>" + GAP +
+          "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000, one-time." + waLink;
+      /* Contact / number (before WhatsApp-booking intent) */
+      if (has(q, ["contact", "call", "phone", " number", "mobile", "pesanum", "pesalaam",
+                  "தொடர்பு", "எண்", "நம்பர்", "பேச", "அழைக்க", "மொபைல்", "ஃபோன்"]))
+        return ta ? "<strong>நேரடியாகப் பேசலாம்</strong>WhatsApp தான் வேகமான வழி: <b>+91 78068 85510</b>. Business பெயரும் என்ன வேண்டும் என்பதும் அனுப்புங்கள், demo ready செய்கிறோம்." + waLink
+                  : "<strong>Talk to us directly</strong>WhatsApp is fastest: <b>+91 78068 85510</b>. Send your business name and what you need, and we will prepare your demo." + waLink;
+      /* Google Business / Maps / Review */
+      if (has(q, ["google", "maps", "review", "qr", "search", "கூகுள்", "மேப்", "ரிவியூ", "தேட"]))
+        return ta ? "<strong>Google Business setup</strong>Customer Google-ல் search செய்யும்போது உங்கள் business சரியாகத் தெரியும்." + GAP +
+          "<ol><li>Business பெயர், address, timing, phone — சரியான தகவல் setup</li><li>Maps-ல் சரியான location</li><li>Review QR — customer எளிதாக review போடலாம்</li></ol>" + GAP +
+          "Google-ல் முதல் இடம் / sales guarantee என்று யாரும் உண்மையாகச் சொல்ல முடியாது — setup-ஐச் சரியாகச் செய்து தருவோம். Pro ₹6,000 / Premium ₹8,000 package-ல் இது உண்டு." + waLink
+                  : "<strong>Google Business setup</strong>When customers search on Google, your business shows up with correct details." + GAP +
+          "<ol><li>Business name, address, timing and phone set up correctly</li><li>Correct location on Maps</li><li>Review QR so customers can easily leave a review</li></ol>" + GAP +
+          "Nobody can honestly guarantee a top Google rank or sales — we do the setup correctly. This is included in Pro ₹6,000 / Premium ₹8,000." + waLink;
+      /* WhatsApp booking / order */
+      if (has(q, ["whatsapp", "booking", "book", "appointment", "order", "வாட்ஸ்அப்", "புக்கிங்", "அப்பாயிண்ட்மெண்ட்", "ஆர்டர்", "முன்பதிவு"]))
+        return ta ? "<strong>WhatsApp booking / order</strong>Website-ல் ஒரு tap — customer நேரடியாக உங்கள் WhatsApp-க்கு வருவார்." + GAP +
+          "<ol><li>Customer service / product பார்க்கிறார்</li><li>WhatsApp button-ஐ tap செய்கிறார்</li><li>Ready message-உடன் உங்கள் number-க்கு chat வரும்</li></ol>" + GAP +
+          "Clinic, salon, shop, store — எல்லாவற்றிற்கும் இது வேலை செய்யும்." + waLink
+                  : "<strong>WhatsApp booking / order</strong>One tap on the website takes the customer straight to your WhatsApp." + GAP +
+          "<ol><li>The customer sees your service / product</li><li>They tap the WhatsApp button</li><li>A chat arrives on your number with a ready message</li></ol>" + GAP +
+          "It works for clinics, salons, shops and stores." + waLink;
+      /* Area / location */
+      if (has(q, ["area", "location", "madhavaram", "perambur", "anna nagar", "chennai", "where", " enga ", " enga?",
+                  "மாதவரம்", "பெரம்பூர்", "அண்ணா நகர்", "சென்னை", "எங்கே", "இடம்"]))
+        return ta ? "<strong>மாதவரம் · பெரம்பூர் · அண்ணா நகர், சென்னை</strong>இந்தப் பகுதிகளில் clinic, salon, local business-களுக்கு முக்கியமாக வேலை செய்கிறோம். வேறு பகுதி என்றாலும் WhatsApp-ல் கேளுங்கள் — demo-வை online-லேயே காட்டலாம்." + waLink
+                  : "<strong>Madhavaram · Perambur · Anna Nagar, Chennai</strong>We mainly serve clinics, salons and local businesses in these areas. From another area? Ask on WhatsApp — we can show your demo online." + waLink;
+      /* AI / chatbot */
+      if (has(q, ["chatbot", "auto reply", "auto-reply", "ai assistant", "artificial", "ஆட்டோ", "சாட்பாட்"]) ||
+          /(^|\s)ai(\s|$|[?.,])/.test(q))
+        return ta ? "<strong>AI solution-களும் உண்டு</strong>இந்த Drov AI Assistant போல, WhatsApp first-reply மற்றும் enquiry follow-up setup செய்யலாம்." + GAP +
+          "<ol><li>Customer கேள்விக்கு உடனே முதல் பதில்</li><li>விலை, timing, booking விவரம் தெளிவாக</li><li>முக்கியமான chat நேரடியாக உங்களிடம்</li></ol>" + GAP +
+          "எந்த AI message-உம் உங்கள் கட்டுப்பாட்டை மீறிப் போகாத வகையில் setup செய்வோம். விவரம் WhatsApp-ல் கேளுங்கள்." + waLink
+                  : "<strong>AI solutions too</strong>Like this Drov AI Assistant, we can set up WhatsApp first-replies and enquiry follow-ups." + GAP +
+          "<ol><li>Instant first answer to customer questions</li><li>Price, timing and booking details, clearly</li><li>Important chats come straight to you</li></ol>" + GAP +
+          "We set it up so no AI message goes beyond your control. Ask on WhatsApp for details." + waLink;
+      /* How to start / process */
+      if (has(q, ["how to start", "get started", "start", "process", "steps", "join", "order website", "buy",
+                  "தொடங்க", "ஆரம்பி", "எப்படி வாங்க", "வாங்குவது"]))
+        return ta ? "<strong>தொடங்குவது எளிது</strong><ol><li>WhatsApp-ல் business பெயர் + வகை அனுப்புங்கள் (+91 78068 85510)</li><li>உங்கள் பெயரில் demo பாருங்கள்</li><li>பிடித்தால் Starter ₹4,000 / Pro ₹6,000 / Premium ₹8,000 தேர்ந்தெடுங்கள்</li><li>Photo + price list கொடுங்கள் — 48–72 மணி நேரத்தில் launch</li></ol>" + waLink
+                  : "<strong>Getting started is easy</strong><ol><li>Send your business name + type on WhatsApp (+91 78068 85510)</li><li>See a demo in your own name</li><li>If you like it, choose Starter ₹4,000 / Pro ₹6,000 / Premium ₹8,000</li><li>Share photos + price list — launch in 48–72 hours</li></ol>" + waLink;
+      /* General / broad questions: what is this, what work, explain, tell me... */
+      if (has(q, ["what", "explain", "tell me", "detail", "details", "about", "service", "services", "work", "do you do",
+                  "offer", "help", "benefit", "why", "enna", "maadhiri", "seiveenga", "seivenga", "sollunga", "theriyum",
+                  "என்ன", "வேலை", "மாதிரி", "சொல்லுங்க", "சொல்லுங்கள்", "விளக்க", "விவரம்", "சேவை", "செய்வீங்க", "செய்வீர்கள்",
+                  "செய்கிறீர்கள்", "பற்றி", "உதவி", "பயன்", "ஏன்", "எப்படி", "eppadi"]))
+        return overview(ta);
+      /* Who is it for / business types / website-app-store */
+      if (has(q, ["clinic", "salon", "shop", "store", "restaurant", "hotel", "grocery", "pharmacy", "business",
+                  "website", "site", " app", "application", "ecommerce", "e-commerce", "online store", "who is", "for whom",
+                  "கிளினிக்", "சலூன்", "கடை", "ஸ்டோர்", "ஹோட்டல்", "உணவகம்", "வெப்சைட்", "அப்ளிகேஷன்", "ஆப்", "யாருக்கு", "எந்த business"]))
+        return ta ? "<strong>உங்கள் business-க்கேற்ற website / app / store</strong>Clinic, salon, shop, restaurant, online store — உங்கள் வகைக்கு ஏற்ற மாதிரி build செய்வோம்." + GAP +
+          "<ol><li>Mobile-ல் வேகமாகத் திறக்கும் website</li><li>Service / product + விலை showcase</li><li>WhatsApp booking / order button</li><li>Google Business + Maps + Review QR setup (Pro / Premium)</li></ol>" + GAP +
+          "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000, one-time. Demo முதலில் பார்த்து முடிவு செய்யுங்கள்." + waLink
+                  : "<strong>A website / app / store made for your business</strong>Clinic, salon, shop, restaurant or online store — we build it for your type of business." + GAP +
+          "<ol><li>A website that opens fast on mobile</li><li>Service / product + price showcase</li><li>WhatsApp booking / order button</li><li>Google Business + Maps + Review QR setup (Pro / Premium)</li></ol>" + GAP +
+          "Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000, one-time. See the demo first, then decide." + waLink;
+      /* Truly unknown: say what I can answer + WhatsApp (never a dead end) */
+      return ta ? "<strong>இந்தக் கேள்விக்கு என்னிடம் சரியான பதில் இல்லை</strong>ஆனால் இவற்றைத் தெளிவாகச் சொல்வேன்:" + GAP +
+        "<ol><li>இது என்ன வேலை — DrovGrow என்ன செய்கிறது</li><li>விலை — Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000</li><li>Demo, WhatsApp booking, Google Business, launch நேரம்</li></ol>" + GAP +
+        "உங்கள் கேள்வியை நேரடியாக WhatsApp-ல் கேளுங்கள் — சரியான பதிலும் demo-வும் தருவோம்." + waLink
+                : "<strong>I don't have the right answer for that one</strong>But I can clearly explain:" + GAP +
+        "<ol><li>What DrovGrow does</li><li>Prices — Starter ₹4,000 · Pro ₹6,000 · Premium ₹8,000</li><li>The demo, WhatsApp booking, Google Business and launch time</li></ol>" + GAP +
+        "Ask your question directly on WhatsApp — you will get the correct answer and a demo." + waLink;
     }
+    window.__drovAiAnswerFor = answerFor;
     function scrollLog() { log.scrollTop = log.scrollHeight; }
     function addMsg(cls, html, isText) {
       var d = document.createElement("div");
@@ -1517,7 +1689,7 @@
     });
     micBtn.addEventListener("click", function () {
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { addMsg("bot", "<strong>Mic indha browser-la support illa</strong>Type panni kelunga, illana WhatsApp-la voice note anuppunga." + waLink); return; }
+      if (!SR) { addMsg("bot", "<strong>Mic இந்த browser-ல் support இல்லை</strong>Type செய்து கேளுங்கள், அல்லது WhatsApp-ல் voice note அனுப்புங்கள்." + waLink); return; }
       var rec = new SR();
       rec.lang = "ta-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
       micBtn.classList.add("listening");
