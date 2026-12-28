@@ -613,6 +613,57 @@
   html[data-mode="dark"] .proof b{color:var(--gold-light)}
   html[data-mode="dark"] .demo-form,html[data-mode="dark"] .customize,html[data-mode="dark"] .step,html[data-mode="dark"] details,html[data-mode="dark"] .chip,html[data-mode="dark"] .ai-note{background-color:var(--surface);background-image:radial-gradient(var(--dot-main) 1px,transparent 1.15px),radial-gradient(var(--dot-gold) 1px,transparent 1.15px);background-size:22px 22px,66px 66px;background-position:0 0,22px 33px}
   .dg-picker{background-image:radial-gradient(var(--dot-main) 1px,transparent 1.15px);background-size:22px 22px}
+
+  /* ===== drov-ai-assistant-20261229: premium robot chat, local answers only, session-only ===== */
+  .dg-ai-btn{position:fixed;right:16px;bottom:84px;z-index:80;display:inline-flex;align-items:center;gap:9px;padding:7px 16px 7px 7px;border-radius:999px;border:1.5px solid rgba(201,150,46,.75);background:linear-gradient(145deg,#fff,#EEF1F6);color:#241040;font:inherit;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 18px 40px rgba(28,13,38,.30),inset 0 1px 0 #fff;transition:transform .18s ease,box-shadow .18s ease}
+  .dg-ai-btn:hover,.dg-ai-btn:active{transform:translateY(-3px);box-shadow:0 24px 48px rgba(28,13,38,.34),0 0 0 3px rgba(245,196,81,.55)}
+  .dg-ai-btn:focus-visible,.dg-ai-close:focus-visible,.dg-ai-chip:focus-visible,.dg-ai-mic:focus-visible,.dg-ai-send:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+  .dg-ai-robot{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff,#DDE4EE 58%,#B9C4D4);border:1.5px solid #C3CEDD;box-shadow:inset 0 2px 5px #fff,inset 0 -6px 12px rgba(90,110,140,.35),0 8px 18px rgba(28,13,38,.22)}
+  .dg-ai-robot svg{width:40px;height:40px;display:block}
+  .dg-ai-btn small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#0E7A4A;text-align:left}
+  .dg-ai-panel{position:fixed;right:16px;bottom:156px;z-index:81;width:min(388px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 172px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;border:1.5px solid rgba(201,150,46,.7);background-color:#fff;background-image:radial-gradient(rgba(124,58,237,.12) 1px,transparent 1.15px),radial-gradient(rgba(22,163,74,.10) 1px,transparent 1.15px),radial-gradient(rgba(201,150,46,.15) 1px,transparent 1.15px),linear-gradient(180deg,#fff,#F7F3FF);background-size:22px 22px,44px 44px,66px 66px,100% 100%;background-position:0 0,11px 11px,22px 33px,0 0;color:#241040;box-shadow:0 34px 80px rgba(28,13,38,.42);transform-origin:bottom right;animation:dgAiIn .28s cubic-bezier(.2,.8,.2,1) both}
+  .dg-ai-panel[hidden]{display:none}
+  @keyframes dgAiIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+  .dg-ai-head{display:flex;align-items:center;gap:11px;padding:14px 16px;background:linear-gradient(145deg,var(--plum-soft),var(--plum-deep));color:#fff;border-bottom:2px solid var(--gold-light)}
+  html[data-mode="dark"] .dg-ai-head{background:linear-gradient(145deg,var(--hero-2),var(--hero-3))}
+  .dg-ai-head .dg-ai-robot{width:46px;height:46px}
+  .dg-ai-head h3{font-size:17.5px;line-height:1.15;letter-spacing:-.2px}
+  .dg-ai-head p{font-size:12px;font-weight:700;color:#EDE9FE;display:flex;align-items:center;gap:6px}
+  .dg-ai-online{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.3);flex:none}
+  .dg-ai-close{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:19px;font-weight:800;cursor:pointer;line-height:1}
+  .dg-ai-quick{display:flex;gap:8px;padding:12px 14px 4px;overflow-x:auto;scrollbar-width:none}
+  .dg-ai-quick::-webkit-scrollbar{display:none}
+  .dg-ai-chip{flex:none;border:1.5px solid #DDD0FA;background:#fff;color:#5B21B6;font:inherit;font-size:13px;font-weight:800;border-radius:999px;padding:8px 13px;cursor:pointer;box-shadow:0 5px 14px rgba(124,58,237,.12)}
+  .dg-ai-chip:hover,.dg-ai-chip:active{border-color:var(--gold-light);background:#FBF3DF;color:#241040}
+  .dg-ai-log{display:flex;flex-direction:column;gap:10px;padding:14px;overflow-y:auto;min-height:190px;flex:1}
+  .dg-ai-msg{max-width:88%;padding:12px 14px;border-radius:18px;font-size:14.5px;line-height:1.55;box-shadow:0 8px 20px rgba(46,18,59,.10);overflow-wrap:break-word}
+  .dg-ai-msg.bot{align-self:flex-start;background:rgba(255,255,255,.94);border:1.5px solid #E7E1EF;border-bottom-left-radius:6px;color:#241040}
+  .dg-ai-msg.user{align-self:flex-end;background:linear-gradient(145deg,#16A34A,#0E7A4A);color:#fff;border-bottom-right-radius:6px;font-weight:650}
+  .dg-ai-msg strong{display:block;font-size:15.5px;margin-bottom:5px;color:#4C1D95}
+  .dg-ai-msg ol{margin:8px 0 2px 19px;display:grid;gap:5px}
+  .dg-ai-msg .gap{display:block;height:8px}
+  .dg-ai-wa{display:inline-flex;margin-top:10px;background:#1FA855;color:#fff!important;font-weight:900;border-radius:999px;padding:9px 15px;font-size:13.5px;box-shadow:0 8px 18px rgba(31,168,85,.32)}
+  .dg-ai-typing{display:inline-flex;gap:5px;padding:4px 2px}
+  .dg-ai-typing i{width:8px;height:8px;border-radius:50%;background:#A78BFA;animation:dgAiBlink 1s infinite}
+  .dg-ai-typing i:nth-child(2){animation-delay:.18s;background:#4ADE80}
+  .dg-ai-typing i:nth-child(3){animation-delay:.36s;background:#F5C451}
+  @keyframes dgAiBlink{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+  .dg-ai-contact{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 14px;padding:10px;border-radius:14px;background:#EFFAF2;border:1.5px solid #BDE8CC;color:#0B5C38;font-weight:900;font-size:14px}
+  .dg-ai-composer{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
+  .dg-ai-mic,.dg-ai-send{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1.5px solid #DDD0FA;background:#fff;color:#5B21B6;box-shadow:0 8px 18px rgba(124,58,237,.16)}
+  .dg-ai-mic svg,.dg-ai-send svg{width:21px;height:21px}
+  .dg-ai-mic.listening{background:#FCE7F3;border-color:#F472B6;color:#BE185D;animation:dgAiPulse 1s infinite}
+  @keyframes dgAiPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.45)}50%{box-shadow:0 0 0 9px rgba(244,114,182,0)}}
+  .dg-ai-send{background:linear-gradient(145deg,#16A34A,#0E7A4A);border-color:#86EFAC;color:#fff}
+  .dg-ai-input{flex:1;min-width:0;height:46px;border:1.5px solid #DDD0FA;border-radius:999px;padding:0 17px;font:inherit;font-size:16px;color:#241040;background:#fff;outline:none}
+  .dg-ai-input:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(245,196,81,.45)}
+  .dg-ai-note{text-align:center;font-size:11px;font-weight:700;color:#8A8199;padding:4px 14px 11px}
+  @media(max-width:640px){
+    .dg-ai-btn{right:12px;bottom:82px;padding-right:14px}
+    .dg-ai-panel{right:12px;left:12px;width:auto;bottom:150px;max-height:calc(100dvh - 162px)}
+    .dg-ai-log{min-height:150px}
+  }
+  @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening{animation:none}.dg-ai-btn{transition:none}}
 </style>
 </head>
 <body>
@@ -1177,6 +1228,38 @@
   </span>
 </div>
 
+
+<!-- Drov AI Assistant: local answers only, no API key, session-only chat -->
+<button type="button" class="dg-ai-btn" id="dg-ai-btn" aria-expanded="false" aria-controls="dg-ai-panel" aria-label="Open Drov AI Assistant chat">
+  <span class="dg-ai-robot"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="dgSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E3EAF3"/><stop offset="1" stop-color="#AEBBD0"/></linearGradient><linearGradient id="dgFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2A55"/><stop offset="1" stop-color="#141126"/></linearGradient></defs><line x1="32" y1="6" x2="32" y2="14" stroke="#93A4BC" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.6" fill="#F5C451" stroke="#C9962E" stroke-width="1.2"/><rect x="4" y="27" width="7" height="14" rx="3.5" fill="url(#dgSilver)" stroke="#93A4BC"/><rect x="53" y="27" width="7" height="14" rx="3.5" fill="url(#dgSilver)" stroke="#93A4BC"/><rect x="10" y="13" width="44" height="37" rx="14" fill="url(#dgSilver)" stroke="#93A4BC" stroke-width="1.4"/><rect x="16" y="19" width="32" height="25" rx="11" fill="url(#dgFace)"/><circle cx="26" cy="30" r="3.4" fill="#5EEAD4"/><circle cx="38" cy="30" r="3.4" fill="#5EEAD4"/><circle cx="27.2" cy="28.8" r="1.1" fill="#FFFFFF"/><circle cx="39.2" cy="28.8" r="1.1" fill="#FFFFFF"/><path d="M27 38.5c1.6 1.7 3.4 2.5 5 2.5s3.4-.8 5-2.5" fill="none" stroke="#F5C451" stroke-width="2.2" stroke-linecap="round"/><path d="M22 56c1.5-4 5.2-6 10-6s8.5 2 10 6" fill="url(#dgSilver)" stroke="#93A4BC" stroke-width="1.3"/><circle cx="32" cy="54.5" r="2.4" fill="#22C55E" stroke="#FFFFFF" stroke-width="1"/></svg></span>
+  <span><small>Ask me</small>Drov AI</span>
+</button>
+<div class="dg-ai-panel" id="dg-ai-panel" role="dialog" aria-label="Drov AI Assistant" hidden>
+  <div class="dg-ai-head">
+    <span class="dg-ai-robot"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="dgSilver2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E3EAF3"/><stop offset="1" stop-color="#AEBBD0"/></linearGradient><linearGradient id="dgFace2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E2A55"/><stop offset="1" stop-color="#141126"/></linearGradient></defs><line x1="32" y1="6" x2="32" y2="14" stroke="#93A4BC" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3.6" fill="#F5C451" stroke="#C9962E" stroke-width="1.2"/><rect x="4" y="27" width="7" height="14" rx="3.5" fill="url(#dgSilver2)" stroke="#93A4BC"/><rect x="53" y="27" width="7" height="14" rx="3.5" fill="url(#dgSilver2)" stroke="#93A4BC"/><rect x="10" y="13" width="44" height="37" rx="14" fill="url(#dgSilver2)" stroke="#93A4BC" stroke-width="1.4"/><rect x="16" y="19" width="32" height="25" rx="11" fill="url(#dgFace2)"/><circle cx="26" cy="30" r="3.4" fill="#5EEAD4"/><circle cx="38" cy="30" r="3.4" fill="#5EEAD4"/><circle cx="27.2" cy="28.8" r="1.1" fill="#FFFFFF"/><circle cx="39.2" cy="28.8" r="1.1" fill="#FFFFFF"/><path d="M27 38.5c1.6 1.7 3.4 2.5 5 2.5s3.4-.8 5-2.5" fill="none" stroke="#F5C451" stroke-width="2.2" stroke-linecap="round"/><path d="M22 56c1.5-4 5.2-6 10-6s8.5 2 10 6" fill="url(#dgSilver2)" stroke="#93A4BC" stroke-width="1.3"/><circle cx="32" cy="54.5" r="2.4" fill="#22C55E" stroke="#FFFFFF" stroke-width="1"/></svg></span>
+    <div><h3>Drov AI Assistant</h3><p><span class="dg-ai-online"></span> Website · WhatsApp · Google Business</p></div>
+    <button type="button" class="dg-ai-close" id="dg-ai-close" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="dg-ai-quick" aria-label="Quick questions">
+    <button type="button" class="dg-ai-chip" data-q="Packages and price enna?">Packages &amp; price?</button>
+    <button type="button" class="dg-ai-chip" data-q="Website-la enna varum?">Website-la enna varum?</button>
+    <button type="button" class="dg-ai-chip" data-q="WhatsApp booking eppadi work aagum?">WhatsApp booking?</button>
+    <button type="button" class="dg-ai-chip" data-q="Google Business setup details">Google Business?</button>
+    <button type="button" class="dg-ai-chip" data-q="Demo first paakkalaama?">Demo first?</button>
+    <button type="button" class="dg-ai-chip" data-q="Launch evlo time aagum?">Launch time?</button>
+  </div>
+  <div class="dg-ai-log" id="dg-ai-log" aria-live="polite">
+    <div class="dg-ai-msg bot"><strong>Hi! Naan Drov AI Assistant.</strong>Ungal business-ku website, WhatsApp booking, Google Business — enna venumnalum kelunga. Tamil / English rendu-la-yum answer panren.<span class="gap"></span>Keela quick question tap pannunga, illana type / mic-la pesunga.</div>
+  </div>
+  <a class="dg-ai-contact" href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum." target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>
+  <div class="dg-ai-composer">
+    <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    <input class="dg-ai-input" id="dg-ai-input" type="text" placeholder="Ask anything" aria-label="Ask anything" autocomplete="off" enterkeyhint="send">
+    <button type="button" class="dg-ai-send" id="dg-ai-send" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
+  </div>
+  <p class="dg-ai-note">Chat indha session mattum · Demo first, pudicha mattum pay pannunga</p>
+</div>
+
 <script>
   // DrovGrow/DrovGo business WhatsApp: +91 78068 85510 (Mohamed confirmed 21 Dec 2026).
   var WHATSAPP_NUMBER = "917806885510";
@@ -1298,9 +1381,98 @@
 <script>
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=9").catch(function () {});
+      navigator.serviceWorker.register("sw.js?v=10").catch(function () {});
     });
   }
+</script>
+
+<script>
+  /* Drov AI Assistant — local answers only (no API key, no fetch), session-only chat. */
+  (function () {
+    var btn = document.getElementById("dg-ai-btn"), panel = document.getElementById("dg-ai-panel"),
+        closeBtn = document.getElementById("dg-ai-close"), log = document.getElementById("dg-ai-log"),
+        input = document.getElementById("dg-ai-input"), sendBtn = document.getElementById("dg-ai-send"),
+        micBtn = document.getElementById("dg-ai-mic");
+    if (!btn || !panel || !log || !input) return;
+    var WA = "https://wa.me/917806885510?text=" + encodeURIComponent("Hello DrovGrow, en business-ku demo website venum.");
+    var waLink = '<a class="dg-ai-wa" href="' + WA + '" target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>';
+    function has(q, words) { return words.some(function (w) { return q.indexOf(w) !== -1; }); }
+    function answerFor(raw) {
+      var q = " " + raw.toLowerCase() + " ";
+      if (has(q, ["demo", "sample", "trial", "டெமோ", "paakkalaam", "paakalaam"]))
+        return "<strong>Demo first — pay apram dhaan</strong>Ungal business per-la-ye oru chinna demo website ready panni kaatuvom.<span class='gap'></span><ol><li>WhatsApp-la business name + type sollunga</li><li>Demo paathu pudicha mattum package choose pannunga</li><li>Pudikkalana pay panna vendam</li></ol>" + waLink;
+      if (has(q, ["starter"]))
+        return "<strong>Starter Growth — ₹4,000 one-time</strong><ol><li>1-page mobile-first website</li><li>1-click WhatsApp appointment button</li><li>Service / treatment showcase + Google Maps</li><li>Free fast cloud hosting</li></ol><span class='gap'></span>Monthly charge illa.";
+      if (has(q, ["premium"]))
+        return "<strong>Premium Brand — ₹8,000 one-time</strong><ol><li>Pro-la ulla ellame</li><li>WhatsApp Business auto-reply setup</li><li>Digital price menu / treatment catalog</li><li>3 months priority updates + Maps support</li></ol>";
+      if (has(q, ["pro pack", "pro clinic", "6000", "6,000"]))
+        return "<strong>Pro Clinic &amp; Salon — ₹6,000 one-time</strong>Most popular pack idhu dhaan.<span class='gap'></span><ol><li>Starter-la ulla ellame</li><li>Sondha .IN domain (1 year)</li><li>Google Business Profile SEO setup + Review QR</li><li>Gallery + doctor / stylist profile</li></ol>";
+      if (has(q, ["package", "price", "cost", "rate", "vilai", "evlo aagum", "evlo selavu", "4000", "4,000", "8000", "8,000", "விலை", "பேக்கேஜ்"]))
+        return "<strong>Packages — clear price, hidden charge illa</strong><ol><li><b>Starter ₹4,000</b> — 1-page website + WhatsApp button + Maps</li><li><b>Pro ₹6,000</b> — domain + Google Business setup + Review QR</li><li><b>Premium ₹8,000</b> — auto-reply + catalog + 3 months priority support</li></ol><span class='gap'></span>Ellame one-time. Monthly charge illa; Pro/Premium-la adutha varusham domain renew mattum.";
+      if (has(q, ["google", "maps", "review", "search", "கூகுள்"]))
+        return "<strong>Google Business setup</strong>Customer Google-la search panna unga business correct-a theriyum.<span class='gap'></span><ol><li>Business name, address, timing, phone setup</li><li>Maps-la correct location</li><li>Review QR — customer easy-a review podalaam</li></ol><span class='gap'></span>Ranking / sales guarantee yaarum solla mudiyaadhu — setup correct-a panni tharuvom.";
+      if (has(q, ["whatsapp", "booking", "appointment", "order", "வாட்ஸ்அப்"]))
+        return "<strong>WhatsApp booking / order</strong>Website-la oru tap — customer direct-a unga WhatsApp-ku varuvaanga.<span class='gap'></span><ol><li>Customer service / product paakuraanga</li><li>WhatsApp button tap panraanga</li><li>Ready message-oda unga number-ku chat varum</li></ol><span class='gap'></span>Clinic, salon, shop, store — ellathukum work aagum.";
+      if (has(q, ["time", "launch", "days", "naal", "evlo neram", "48", "72", "நாள்", "நேரம்"]))
+        return "<strong>Launch: 48–72 hours</strong>Photo + price list kedachadhum start panrom.<span class='gap'></span><ol><li>Demo paakuraanga</li><li>Package choose panraanga</li><li>Website + Google + WhatsApp setup</li><li>Live launch</li></ol><span class='gap'></span>Domain package-la domain setup time konjam seralaam.";
+      if (has(q, ["monthly", "month", "payment", "pay", "charge", "renew", "domain", "hosting", "மாசம்", "கட்டணம்"]))
+        return "<strong>One-time payment dhaan</strong>Monthly charge illa.<span class='gap'></span><ol><li>Starter / Pro / Premium — oru vaati pay</li><li>Free fast cloud hosting</li><li>Pro/Premium-la adutha varusham domain renew mattum</li></ol><span class='gap'></span>Monthly care plan venumna WhatsApp-la kelunga.";
+      if (has(q, ["website", "site", "app", "store", "ecommerce", "e-commerce", "shop", "clinic", "salon", "business", "வெப்சைட்"]))
+        return "<strong>Ungal business-ku custom website / app / store</strong>Clinic, salon, shop, restaurant, online store — unga type-ku etha maadhiri build panrom.<span class='gap'></span><ol><li>Mobile-first fast website</li><li>Service / product + price showcase</li><li>WhatsApp booking / order button</li><li>Google Maps + Business setup</li></ol><span class='gap'></span>Demo first paathutu decide pannunga." + waLink;
+      if (has(q, ["contact", "call", "phone", "number", "pesanum", "pesalaam", "தொடர்பு"]))
+        return "<strong>Direct-a pesalaam</strong>WhatsApp dhaan fastest. Business name + enna venum-nu anuppunga, demo ready panrom." + waLink;
+      if (has(q, ["area", "location", "madhavaram", "perambur", "anna nagar", "chennai", "enga"]))
+        return "<strong>Madhavaram · Perambur · Anna Nagar</strong>Indha areas-la clinics, salons, local businesses-ku dhaan main-a work panrom. Vera area-naalum WhatsApp-la kelunga — online-la-ye demo kaatalaam." + waLink;
+      if (has(q, ["ai", "chatbot", "auto reply", "auto-reply"]))
+        return "<strong>AI solutions-um irukku</strong>WhatsApp first-reply, enquiry follow-up maadhiri setup panna mudiyum.<span class='gap'></span>Endha AI message-um unga approval illama customer-ku pogadha maadhiri dhaan setup panrom. Details WhatsApp-la kelunga." + waLink;
+      if (has(q, ["thank", "thanks", "nandri", "super", "நன்றி"]))
+        return "<strong>Welcome!</strong>Demo paakkanumna WhatsApp-la business name anuppunga — ready panni kaatuvom." + waLink;
+      if (has(q, [" hi ", " hello ", " hai ", "hey"]))
+        return "<strong>Hi! Eppadi help panna?</strong>Packages, website, WhatsApp booking, Google Business, demo — edhu venumnaalum kelunga.";
+      return "<strong>Idhu enakku clear-a theriyala</strong>Direct-a WhatsApp-la kelunga — correct answer + unga business-ku demo ready panni tharuvom." + waLink;
+    }
+    function scrollLog() { log.scrollTop = log.scrollHeight; }
+    function addMsg(cls, html, isText) {
+      var d = document.createElement("div");
+      d.className = "dg-ai-msg " + cls;
+      if (isText) d.textContent = html; else d.innerHTML = html;
+      log.appendChild(d); scrollLog();
+      return d;
+    }
+    function ask(text) {
+      var q = (text || "").trim();
+      if (!q) return;
+      addMsg("user", q, true);
+      input.value = "";
+      var typing = addMsg("bot", '<span class="dg-ai-typing"><i></i><i></i><i></i></span>');
+      setTimeout(function () { typing.innerHTML = answerFor(q); scrollLog(); }, 420);
+    }
+    function setOpen(open) {
+      panel.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close Drov AI Assistant chat" : "Open Drov AI Assistant chat");
+      if (open) { scrollLog(); setTimeout(function () { input.focus({ preventScroll: true }); }, 60); }
+    }
+    btn.addEventListener("click", function () { setOpen(panel.hidden); });
+    closeBtn.addEventListener("click", function () { setOpen(false); btn.focus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+    sendBtn.addEventListener("click", function () { ask(input.value); });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(input.value); } });
+    panel.querySelectorAll(".dg-ai-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () { ask(chip.getAttribute("data-q") || chip.textContent); });
+    });
+    micBtn.addEventListener("click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { addMsg("bot", "<strong>Mic indha browser-la support illa</strong>Type panni kelunga, illana WhatsApp-la voice note anuppunga." + waLink); return; }
+      var rec = new SR();
+      rec.lang = "ta-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
+      micBtn.classList.add("listening");
+      rec.onresult = function (e) { var t = e.results[0][0].transcript; input.value = t; ask(t); };
+      rec.onerror = function () { micBtn.classList.remove("listening"); };
+      rec.onend = function () { micBtn.classList.remove("listening"); };
+      try { rec.start(); } catch (err) { micBtn.classList.remove("listening"); }
+    });
+  })();
 </script>
 </body>
 </html>
