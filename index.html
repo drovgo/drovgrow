@@ -40,7 +40,7 @@
 <link rel="dns-prefetch" href="https://wa.me">
 <link rel="icon" href="icon-192.svg?v=grow4" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.svg?v=grow4">
-<link rel="manifest" href="manifest.webmanifest?v=14">
+<link rel="manifest" href="manifest.webmanifest?v=15">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DrovGrow">
@@ -653,8 +653,25 @@
   .dg-ai-composer{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
   .dg-ai-mic,.dg-ai-send{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:1.5px solid #DDD0FA;background:#fff;color:#5B21B6;box-shadow:0 8px 18px rgba(124,58,237,.16)}
   .dg-ai-mic svg,.dg-ai-send svg{width:21px;height:21px}
-  .dg-ai-mic.listening{background:#FCE7F3;border-color:#F472B6;color:#BE185D;animation:dgAiPulse 1s infinite}
-  @keyframes dgAiPulse{0%,100%{box-shadow:0 0 0 0 rgba(244,114,182,.45)}50%{box-shadow:0 0 0 9px rgba(244,114,182,0)}}
+  .dg-ai-composer{position:relative}
+  .dg-ai-mic{position:relative;z-index:0;transition:background .25s ease,border-color .25s ease,color .25s ease,transform .2s ease}
+  .dg-ai-mic.listening{background:linear-gradient(145deg,#FDF2F8,#FCE7F3);border-color:#F472B6;color:#BE185D;transform:scale(1.06)}
+  .dg-ai-mic.listening::before,.dg-ai-mic.listening::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(190,24,93,.55);pointer-events:none;z-index:-1;animation:dgAiRing 1.7s cubic-bezier(.2,.6,.35,1) infinite}
+  .dg-ai-mic.listening::after{border-color:rgba(124,58,237,.45);animation-delay:.85s}
+  @keyframes dgAiRing{0%{transform:scale(1);opacity:.75}70%{opacity:.18}100%{transform:scale(1.62);opacity:0}}
+  .dg-ai-wave{display:none;align-items:center;justify-content:center;gap:3px;height:24px;pointer-events:none}
+  .dg-ai-mic.listening>svg{display:none}
+  .dg-ai-mic.listening .dg-ai-wave{display:flex}
+  .dg-ai-wave i{display:block;width:3.5px;border-radius:999px;background:linear-gradient(180deg,#7C3AED,#BE185D);transform-origin:center;animation:dgAiWave .85s ease-in-out infinite alternate}
+  .dg-ai-wave i:nth-child(1){height:10px;animation-delay:0s}
+  .dg-ai-wave i:nth-child(2){height:18px;background:linear-gradient(180deg,#16A34A,#0E7A4A);animation-delay:.14s}
+  .dg-ai-wave i:nth-child(3){height:24px;background:linear-gradient(180deg,#F5C451,#C9962E);animation-delay:.28s}
+  .dg-ai-wave i:nth-child(4){height:18px;background:linear-gradient(180deg,#16A34A,#0E7A4A);animation-delay:.42s}
+  .dg-ai-wave i:nth-child(5){height:10px;animation-delay:.56s}
+  @keyframes dgAiWave{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+  .dg-ai-listening-label{position:absolute;left:14px;bottom:calc(100% + 2px);z-index:5;pointer-events:none;background:linear-gradient(145deg,#3D1A4E,#1C0D26);color:#fff;border:1.5px solid var(--gold-light);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:800;box-shadow:0 14px 30px rgba(28,13,38,.35);opacity:0;visibility:hidden;transform:translateY(6px) scale(.96);transition:opacity .25s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility .25s}
+  .dg-ai-listening-label.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  .dg-ai-listening-label .dg-ai-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#4ADE80;margin-right:8px;animation:dgAiBlink 1s infinite;vertical-align:1px}
   .dg-ai-send{background:linear-gradient(145deg,#16A34A,#0E7A4A);border-color:#86EFAC;color:#fff}
   .dg-ai-input{flex:1;min-width:0;height:46px;border:1.5px solid #DDD0FA;border-radius:999px;padding:0 17px;font:inherit;font-size:16px;color:#241040;background:#fff;outline:none}
   .dg-ai-input:focus{border-color:var(--gold-light);box-shadow:0 0 0 3px rgba(245,196,81,.45)}
@@ -664,7 +681,7 @@
     .dg-ai-panel{right:12px;left:12px;width:auto;bottom:150px;max-height:calc(100dvh - 162px)}
     .dg-ai-log{min-height:150px}
   }
-  @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening{animation:none}.dg-ai-btn{transition:none}}
+  @media(prefers-reduced-motion:reduce){.dg-ai-panel,.dg-ai-typing i,.dg-ai-mic.listening,.dg-ai-mic.listening::before,.dg-ai-mic.listening::after,.dg-ai-wave i,.dg-ai-listening-label .dg-ai-dot{animation:none}.dg-ai-btn,.dg-ai-mic,.dg-ai-listening-label{transition:none}.dg-ai-mic.listening{transform:none}}
 
   /* ===== align-fix-20261229: screen-cut / alignment audit (CSS only, no content change) ===== */
   body{overflow-x:clip}
@@ -1307,7 +1324,7 @@
   </div>
   <a class="dg-ai-contact" href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20venum." target="_blank" rel="noopener">WhatsApp: +91 78068 85510</a>
   <div class="dg-ai-composer">
-    <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button>
+    <button type="button" class="dg-ai-mic" id="dg-ai-mic" aria-label="Voice question, Tamil" aria-pressed="false" title="Voice question (Tamil)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg><span class="dg-ai-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button><span class="dg-ai-listening-label" id="dg-ai-listening-label" role="status" aria-live="polite"><span class="dg-ai-dot" aria-hidden="true"></span>கேக்குறேன்… பேசுங்க</span>
     <input class="dg-ai-input" id="dg-ai-input" type="text" placeholder="Ask anything · தமிழிலும் கேளுங்கள்" aria-label="Ask anything" autocomplete="off" enterkeyhint="send">
     <button type="button" class="dg-ai-send" id="dg-ai-send" aria-label="Send question"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z"/></svg></button>
   </div>
@@ -1440,14 +1457,14 @@
     navigator.serviceWorker.addEventListener("controllerchange", function () {
       if (!dgHadController || dgReloading) return;
       try {
-        if (sessionStorage.getItem("drovgrow-sw-reloaded-v14")) return;
-        sessionStorage.setItem("drovgrow-sw-reloaded-v14", "1");
+        if (sessionStorage.getItem("drovgrow-sw-reloaded-v15")) return;
+        sessionStorage.setItem("drovgrow-sw-reloaded-v15", "1");
       } catch (e) {}
       dgReloading = true;
       window.location.reload();
     });
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=14", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=15", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
@@ -1680,23 +1697,38 @@
       if (open) { scrollLog(); setTimeout(function () { input.focus({ preventScroll: true }); }, 60); }
     }
     btn.addEventListener("click", function () { setOpen(panel.hidden); });
-    closeBtn.addEventListener("click", function () { setOpen(false); btn.focus(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) setOpen(false); });
+    closeBtn.addEventListener("click", function () { stopListening(); setOpen(false); btn.focus(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) { stopListening(); setOpen(false); } });
     sendBtn.addEventListener("click", function () { ask(input.value); });
     input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); ask(input.value); } });
     panel.querySelectorAll(".dg-ai-chip").forEach(function (chip) {
       chip.addEventListener("click", function () { ask(chip.getAttribute("data-q") || chip.textContent); });
     });
+    var dgRec = null, dgPlaceholder = input.getAttribute("placeholder") || "";
+    function setListening(on) {
+      micBtn.classList.toggle("listening", on);
+      micBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      micBtn.setAttribute("aria-label", on ? "கேக்குறேன்… பேசுங்க. நிறுத்த tap செய்யுங்கள்" : "Voice question, Tamil");
+      var label = document.getElementById("dg-ai-listening-label");
+      if (label) label.classList.toggle("show", on);
+      input.setAttribute("placeholder", on ? "கேக்குறேன்… பேசுங்க" : dgPlaceholder);
+    }
+    function stopListening() {
+      if (dgRec) { try { dgRec.stop(); } catch (e) {} dgRec = null; }
+      setListening(false);
+    }
     micBtn.addEventListener("click", function () {
+      if (dgRec) { stopListening(); return; }
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { addMsg("bot", "<strong>Mic இந்த browser-ல் support இல்லை</strong>Type செய்து கேளுங்கள், அல்லது WhatsApp-ல் voice note அனுப்புங்கள்." + waLink); return; }
       var rec = new SR();
       rec.lang = "ta-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
-      micBtn.classList.add("listening");
-      rec.onresult = function (e) { var t = e.results[0][0].transcript; input.value = t; ask(t); };
-      rec.onerror = function () { micBtn.classList.remove("listening"); };
-      rec.onend = function () { micBtn.classList.remove("listening"); };
-      try { rec.start(); } catch (err) { micBtn.classList.remove("listening"); }
+      dgRec = rec;
+      setListening(true);
+      rec.onresult = function (e) { var t = e.results[0][0].transcript; dgRec = null; setListening(false); input.value = t; ask(t); };
+      rec.onerror = function () { dgRec = null; setListening(false); };
+      rec.onend = function () { if (dgRec === rec) dgRec = null; setListening(false); };
+      try { rec.start(); } catch (err) { dgRec = null; setListening(false); }
     });
   })();
 </script>
