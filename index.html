@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>DrovGrow — AI-Powered Website &amp; Growth Agency | Madhavaram, Perambur, Anna Nagar</title>
 <meta name="description" content="DrovGrow helps clinics, salons and local businesses in Madhavaram, Perambur and Anna Nagar get a fast mobile website, app, e-commerce store, Google Business setup and one-tap WhatsApp bookings — customized for their business. Packages from ₹4,000. Launch in 48–72 hours.">
 <meta name="robots" content="index,follow">
@@ -804,6 +804,14 @@
   .dg-ai-btn{border-width:1px;background-image:radial-gradient(rgba(255,255,255,.9) 1px,transparent 1.15px),radial-gradient(var(--dot-main) 1px,transparent 1.15px),linear-gradient(145deg,#fff,#EEF1F6);background-size:22px 22px,22px 22px,100% 100%;background-position:11px 11px,0 0,0 0}
   .sticky-wa{border:1px solid rgba(255,255,255,.55);background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1.15px),linear-gradient(145deg,var(--wa),var(--wa-dark));background-size:22px 22px,100% 100%}
   html[data-mode="dark"] .dg-ai-btn{background-image:radial-gradient(rgba(255,255,255,.20) 1px,transparent 1.15px),linear-gradient(145deg,var(--surface-2),var(--surface));background-size:22px 22px,100% 100%}
+
+
+/* FULLSCREEN TASKBAR 29Dec: fixed controls hug bottom, slim safe-area */
+.sticky-wa{bottom:calc(10px + env(safe-area-inset-bottom)*.42);right:max(12px,env(safe-area-inset-right))}
+.dg-picker{bottom:calc(10px + env(safe-area-inset-bottom)*.42);left:max(12px,env(safe-area-inset-left))}
+.dg-ai-btn{bottom:calc(72px + env(safe-area-inset-bottom)*.42);right:max(12px,env(safe-area-inset-right))}
+.dg-ai-panel{bottom:calc(140px + env(safe-area-inset-bottom)*.42);max-height:calc(100dvh - 152px)}
+@media(max-width:759px){.dg-picker{bottom:calc(72px + env(safe-area-inset-bottom)*.42)}.dg-ai-btn{bottom:calc(72px + env(safe-area-inset-bottom)*.42)}footer{padding-bottom:calc(138px + env(safe-area-inset-bottom)*.42)}}
 
 </style>
 </head>
