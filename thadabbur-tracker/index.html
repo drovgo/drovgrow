@@ -1516,7 +1516,7 @@ if("serviceWorker" in navigator){window.addEventListener("load",function(){
   navigator.serviceWorker.addEventListener("controllerchange",function(){
     if(reloaded)return;reloaded=true;
     try{sessionStorage.setItem("thad_sw_reloaded_v20","1");}catch(e){}
-    window.location.reload();
+    window./* no auto-reload: interrupts PIN touch/typing on first open */
   });
   navigator.serviceWorker.register("sw.js?v=24").then(function(reg){
     if(reg.update)reg.update().catch(function(){});
