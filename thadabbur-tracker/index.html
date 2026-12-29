@@ -362,6 +362,28 @@ p,li,.ann p,.detail h3,.hero .name,.card h2{overflow-wrap:break-word}
 .toast{bottom:calc(112px + env(safe-area-inset-bottom)*.35)}
 @media(max-width:699px){.wrap{max-width:none}}
 
+
+/* ===== DOTS + STARS VISIBLE FLASH LIGHT (29 Dec 2026, Mohamed) =====
+   Previous lightening (.07-.12 alpha, .9px) made dots invisible on phone.
+   Restore visible but still light/premium: dots ~.19-.24 alpha, 1.2px,
+   24px grid; sparse gold/accent stars with halo + gentle twinkle flash
+   (opacity only, pointer-events none, below header/taskbar/modal/toast,
+   reduced-motion respected). Borders unchanged. */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none}
+body::before{background-image:radial-gradient(circle,rgba(212,160,23,.62) 0 1.6px,transparent 3.4px),radial-gradient(circle,rgba(212,160,23,.62) 0 1.2px,transparent 2.8px);background-size:170px 170px,230px 230px;background-position:36px 48px,120px 150px;animation:dvStarFlash 3.4s ease-in-out infinite alternate}
+body::after{background-image:radial-gradient(circle,rgba(var(--shade),.44) 0 1.4px,transparent 3px),radial-gradient(circle,rgba(var(--shade),.44) 0 1.1px,transparent 2.6px);background-size:210px 210px,290px 290px;background-position:110px 90px,60px 200px;animation:dvStarFlash 4.6s ease-in-out -2.1s infinite alternate}
+@keyframes dvStarFlash{from{opacity:.28}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.7}}
+
+body,.card,.themepick,.detail,.editrow,.featrow,.row,.stu,#drovAiPanel{
+  background-image:radial-gradient(circle,rgba(var(--shade),.18) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(184,134,11,.24) 1.2px,transparent 1.7px);
+  background-size:24px 24px,24px 24px;background-position:0 0,12px 12px}
+body{background-image:radial-gradient(circle,rgba(var(--shade),.18) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(184,134,11,.24) 1.2px,transparent 1.7px),linear-gradient(180deg,var(--bgtop) 0,var(--bg) 220px,var(--bg) 100%);background-size:24px 24px,24px 24px,auto;background-position:0 0,12px 12px,0 0}
+.row.done{background-image:radial-gradient(circle,rgba(var(--shade),.16) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(184,134,11,.22) 1.2px,transparent 1.7px),linear-gradient(90deg,#f0fdf4,#fff 55%);background-size:24px 24px,24px 24px,auto;background-position:0 0,12px 12px,0 0}
+.row.missed{background-image:radial-gradient(circle,rgba(var(--shade),.16) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(184,134,11,.22) 1.2px,transparent 1.7px),linear-gradient(90deg,#fef2f2,#fff 55%);background-size:24px 24px,24px 24px,auto;background-position:0 0,12px 12px,0 0}
+header,.hero,.bottomnav,.dai-head{background-image:radial-gradient(circle,rgba(255,255,255,.20) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(241,210,122,.30) 1.2px,transparent 1.7px),linear-gradient(160deg,var(--plum2),var(--plum) 55%,var(--plum3));background-size:24px 24px,24px 24px,auto;background-position:0 0,12px 12px,0 0}
+#splash{background-image:radial-gradient(circle,rgba(var(--shade),.18) 1.2px,transparent 1.7px),radial-gradient(circle,rgba(184,134,11,.24) 1.2px,transparent 1.7px);background-size:24px 24px,24px 24px;background-position:0 0,12px 12px}
+
 </style>
 </head>
 <body>
