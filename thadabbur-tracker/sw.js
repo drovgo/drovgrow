@@ -1,4 +1,4 @@
-const CACHE = "thadabbur-v21-garble-name";
+const CACHE = "thadabbur-v24-taskbar-border-dots";
 const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=5", "./icon.svg?v=4", "./icon-320.svg?v=1"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
