@@ -253,7 +253,7 @@
   .swatch{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line),0 8px 18px rgba(46,18,59,.18);cursor:pointer;padding:0;transition:transform .15s ease,box-shadow .15s ease}
   .swatch:hover{transform:translateY(-3px) scale(1.06)}
   .swatch[aria-pressed="true"]{box-shadow:0 0 0 3px var(--gold-light),0 12px 24px rgba(46,18,59,.25);transform:scale(1.1)}
-  .swatch-auto{background:conic-gradient(#8E2456,#0F766E,#B8860B,#BE185D,#1D4ED8,#15803D,#8E2456);font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+  .swatch-auto{background:conic-gradient(#8E2456,#0E7A4A,#B8860B,#571536,#052E22,#F5C451,#8E2456);font-size:10px;font-weight:900;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
   .phone-stage{position:relative;display:grid;place-items:center;padding:26px 0}
   .phone-stage::before{content:"";position:absolute;width:340px;height:340px;max-width:90%;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.55),rgba(142,36,86,.25) 55%,transparent 72%);filter:blur(6px)}
   .phone{position:relative;width:min(350px,94vw);background:linear-gradient(145deg,#3a3a42,#050505 55%,#26262e);border-radius:52px;padding:11px;box-shadow:0 42px 82px rgba(28,13,38,.48),14px 18px 0 rgba(142,36,86,.14),inset 0 0 0 2px #55555f,inset 0 0 0 5px #000;transform:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
@@ -293,7 +293,7 @@
   .pv-card:hover,.pv-card:active{transform:translateY(-3px);border-color:var(--gold-light);box-shadow:0 0 0 2px var(--gold-light),0 16px 30px rgba(142,36,86,.18)}
   .hero-badge{position:absolute;z-index:4;background:#fff;border:1.5px solid var(--gold-light);box-shadow:0 16px 34px rgba(46,18,59,.22);border-radius:999px;padding:9px 15px;font-weight:800;font-size:13.5px;color:var(--plum-deep)}
   .hero-badge.b1{top:34px;left:2%}.hero-badge.b2{bottom:54px;right:0}.hero-badge.b3{bottom:8px;left:6%}
-  .hp-shop{--pv:#0F766E;--pv2:#042F2E}
+  .hp-shop{--pv:#0E7A4A;--pv2:#052E22}
   .hp-products{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .hp-product{border:1.5px solid var(--line);border-radius:16px 7px 16px 7px;padding:12px;background:#fff;box-shadow:0 8px 18px rgba(46,18,59,.07)}
   .hp-thumb{height:52px;border-radius:12px 5px 12px 5px;margin-bottom:9px;display:grid;place-items:center;color:#fff}
@@ -308,7 +308,7 @@
 
   /* ===== App Colour picker: Plum / Green / Royal Gold x Dark / Light =====
      Light accent = half-intensity tint on white. Dark = deep premium surfaces.
-     Demo-section .swatch colours are separate and untouched. */
+     Demo swatches use the same Plum / Green / Royal Gold palette (29 Dec 2026). */
   body,header{transition:background-color .35s ease,color .35s ease}
   .dg-picker{position:fixed;left:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--header-bg);backdrop-filter:blur(10px);border:1.5px solid var(--line);box-shadow:0 16px 36px rgba(28,13,38,.22),inset 0 1px 0 rgba(255,255,255,.35);color:var(--ink)}
   .dg-picker-label{font-size:10.5px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-left:4px}
@@ -692,14 +692,14 @@
   .dg-ai-mic svg,.dg-ai-send svg{width:21px;height:21px}
   .dg-ai-composer{position:relative}
   .dg-ai-mic{position:relative;z-index:0;transition:background .25s ease,border-color .25s ease,color .25s ease,transform .2s ease}
-  .dg-ai-mic.listening{background:linear-gradient(145deg,#FDF2F8,#FCE7F3);border-color:#F472B6;color:#BE185D;transform:scale(1.06)}
-  .dg-ai-mic.listening::before,.dg-ai-mic.listening::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(190,24,93,.55);pointer-events:none;z-index:-1;animation:dgAiRing 1.7s cubic-bezier(.2,.6,.35,1) infinite}
+  .dg-ai-mic.listening{background:linear-gradient(145deg,#FDF2F8,#F3DCE7);border-color:#D48FB2;color:#8E2456;transform:scale(1.06)}
+  .dg-ai-mic.listening::before,.dg-ai-mic.listening::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(142,36,86,.55);pointer-events:none;z-index:-1;animation:dgAiRing 1.7s cubic-bezier(.2,.6,.35,1) infinite}
   .dg-ai-mic.listening::after{border-color:rgba(142,36,86,.45);animation-delay:.85s}
   @keyframes dgAiRing{0%{transform:scale(1);opacity:.75}70%{opacity:.18}100%{transform:scale(1.62);opacity:0}}
   .dg-ai-wave{display:none;align-items:center;justify-content:center;gap:3px;height:24px;pointer-events:none}
   .dg-ai-mic.listening>svg{display:none}
   .dg-ai-mic.listening .dg-ai-wave{display:flex}
-  .dg-ai-wave i{display:block;width:3.5px;border-radius:999px;background:linear-gradient(180deg,#8E2456,#BE185D);transform-origin:center;animation:dgAiWave .85s ease-in-out infinite alternate}
+  .dg-ai-wave i{display:block;width:3.5px;border-radius:999px;background:linear-gradient(180deg,#B83A74,#571536);transform-origin:center;animation:dgAiWave .85s ease-in-out infinite alternate}
   .dg-ai-wave i:nth-child(1){height:10px;animation-delay:0s}
   .dg-ai-wave i:nth-child(2){height:18px;background:linear-gradient(180deg,#16A34A,#0E7A4A);animation-delay:.14s}
   .dg-ai-wave i:nth-child(3){height:24px;background:linear-gradient(180deg,#F5C451,#C9962E);animation-delay:.28s}
@@ -812,6 +812,19 @@
 .dg-ai-btn{bottom:calc(72px + env(safe-area-inset-bottom)*.42);right:max(12px,env(safe-area-inset-right))}
 .dg-ai-panel{bottom:calc(140px + env(safe-area-inset-bottom)*.42);max-height:calc(100dvh - 152px)}
 @media(max-width:759px){.dg-picker{bottom:calc(72px + env(safe-area-inset-bottom)*.42)}.dg-ai-btn{bottom:calc(72px + env(safe-area-inset-bottom)*.42)}footer{padding-bottom:calc(138px + env(safe-area-inset-bottom)*.42)}}
+/* 29 Dec 2026 recheck: picker pill + AI robot must never overlap on small phones (~390px).
+   Picker shrinks (no label, compact mode), AI button becomes robot-only. */
+@media(max-width:430px){
+  .dg-picker{left:max(10px,env(safe-area-inset-left));bottom:calc(72px + env(safe-area-inset-bottom)*.42);padding:6px 8px;gap:6px;max-width:calc(100vw - 96px)}
+  .dg-picker .dg-picker-label{display:none}
+  .dg-picker .dg-accent-btn{width:22px;height:22px}
+  .dg-picker .dg-mode{padding:2px}
+  .dg-picker .dg-mode-btn{padding:4px 7px;font-size:11px}
+  .dg-ai-btn{right:max(10px,env(safe-area-inset-right));bottom:calc(72px + env(safe-area-inset-bottom)*.42);padding:6px;gap:0}
+  .dg-ai-btn>span:last-child{display:none}
+  .dg-ai-btn .dg-ai-robot{width:42px;height:42px}
+  .dg-ai-panel{bottom:calc(140px + env(safe-area-inset-bottom)*.42)}
+}
 
 </style>
 </head>
@@ -858,19 +871,19 @@
     <div class="wrap hero-grid">
      <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span> Madhavaram · Perambur · Anna Nagar</span>
-      <h1>Website வேணுமா? App வேணுமா? <span class="gold">E-commerce store</span> வேணுமா?</h1>
-      <p class="hero-sub">From Google search straight to <span class="ta">WhatsApp booking / order</span> — for your clinic, salon, shop or online store, we build a custom website, app or e-commerce store. Google Business setup included, <span class="ta">launch in 48–72 hours.</span></p>
+      <h1>Need a website, an app, or an <span class="gold">e-commerce store</span>?</h1>
+      <p class="hero-sub">From Google search straight to <span class="ta">WhatsApp booking / order</span> — for your clinic, salon, shop or online store, we build a custom website, app or e-commerce store. Google Business setup included, <span class="ta">launch in 48–72 hours.</span> உங்க business-க்கு premium website, சுலபமா.</p>
       <div class="hero-cta">
         <a class="btn btn-wa wa-link" data-msg="Hello DrovGrow, en business-ku demo website paakkanum. Details sollunga." href="https://wa.me/917806885510?text=Hello%20DrovGrow%2C%20en%20business-ku%20demo%20website%20paakkanum.%20Details%20sollunga." target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
-          Free demo கேளுங்க
+          Ask for a free demo
         </a>
-        <a class="btn btn-ghost" href="#packages">Packages பாருங்க</a>
+        <a class="btn btn-ghost" href="#packages">See packages</a>
       </div>
       <div class="hero-points">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> ₹4,000-ல இருந்து ஆரம்பம்</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> மாச கட்டணம் இல்ல</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 48–72 மணி நேர launch</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Starting at ₹4,000</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> No monthly fee</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 48–72 hour launch</span>
       </div>
      </div>
      <div class="hero-phone-wrap" aria-label="Phone mockup showing an e-commerce store demo">
@@ -888,10 +901,10 @@
           </div>
           <div class="pv-body">
             <div class="hp-products">
-              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#0F766E,#042F2E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><b>Your Product</b><span>Price shown here</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#16A34A,#052E22)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1.5 12h-13L4 7Z"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg></div><b>Your Product</b><span>Price shown here</span></div>
               <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#8E2456,#2E123B)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 12 3 4 7v10l8 4 8-4V7Z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg></div><b>Offer Product</b><span>Offer இங்க வரும்</span></div>
-              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#B45309,#451A03)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>New Arrival</b><span>Details இங்க வரும்</span></div>
-              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#BE185D,#500724)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div><b>Best Seller</b><span>Your rate here</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#B8860B,#4A3503)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><b>New Arrival</b><span>Details இங்க வரும்</span></div>
+              <div class="hp-product"><div class="hp-thumb" style="background:linear-gradient(145deg,#B83A74,#571536)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></div><b>Best Seller</b><span>Your rate here</span></div>
             </div>
             <div class="hp-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.4a1 1 0 0 0 1 .6h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>Cart · Order Now</div>
             <a class="pv-wa wa-link" data-msg="Hello DrovGrow, enakku e-commerce website / app demo kaattunga." href="https://wa.me/917806885510" target="_blank" rel="noopener">WhatsApp-ல order கேளுங்க</a>
@@ -908,9 +921,9 @@
   <section id="live-apps" class="showcase">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">✦ Our Own Live Apps · நாங்களே build பண்ணினது</p>
-        <h2>சொல்றது மட்டும் இல்ல — live app-ஐ தொட்டு, நீங்களே try பண்ணி பாருங்க</h2>
-        <p class="sec-sub">Tap a phone to open the real live app. We can build your business app / website at the same premium quality.</p>
+        <p class="sec-kicker">✦ Our Own Live Apps</p>
+        <h2>Don’t just hear it — tap a live app and try it yourself</h2>
+        <p class="sec-sub">Tap a phone to open the real live app. We can build your business app / website at the same premium quality. சொல்றது மட்டும் இல்ல — நீங்களே try பண்ணி பாருங்க.</p>
       </div>
       <div class="show-grid">
         <article class="show-card">
@@ -1031,7 +1044,7 @@
       <div class="sec-head">
         <p class="sec-kicker">AI Solutions</p>
         <h2>AI does the work, the decision stays with you</h2>
-        <p class="sec-sub">தினமும் திரும்பத் திரும்ப வர்ற சின்ன வேலைகளை AI சுலபமாக்கும். Customer-க்கு போற எந்த message-ம் உங்க approval இல்லாம போகாது — நேர்மையான setup, பொய் guarantee இல்ல.</p>
+        <p class="sec-sub">AI makes daily repeat work easy. No message goes to your customer without your approval — honest setup, no fake guarantee. தினமும் வர்ற சின்ன வேலைகள் சுலபமாகும்.</p>
       </div>
       <div class="grid grid-3">
         <div class="ai-card">
@@ -1135,9 +1148,9 @@
       </div>
 
       <div class="customize">
-        <p class="sec-kicker">Customize · உங்களுக்கேத்த மாதிரி</p>
-        <h3>Model அப்படியே copy இல்ல — உங்க business மாதிரி மாத்துவோம்</h3>
-        <p>நீங்க கொடுக்க வேண்டியது சின்ன details மட்டும் தான். மீதி எல்லாம் நாங்க ready பண்ணி, preview காட்டி, நீங்க okay சொன்ன பிறகு தான் launch.</p>
+        <p class="sec-kicker">Customize</p>
+        <h3>Not a copy — customized for your business</h3>
+        <p>You only share a few small details. We prepare everything, show you a preview, and launch only after your okay. உங்களுக்கேத்த மாதிரி மாத்துவோம்.</p>
         <div class="customize-grid">
           <div class="customize-item"><b>1 · Model தேர்ந்தெடுங்க</b><span>E-commerce, clinic, salon, restaurant, கடை, cab, real estate, school — உங்க வேலைக்கு சரியான model.</span></div>
           <div class="customize-item"><b>2 · Details அனுப்புங்க</b><span>Business பேர், service/price, timing, உங்க சொந்த photo, WhatsApp number, area.</span></div>
@@ -1160,14 +1173,14 @@
   <section id="demo" class="demo-sec">
     <div class="wrap">
       <div class="sec-head">
-        <p class="sec-kicker">Live Demo · நீங்களே தொட்டு பாருங்க</p>
+        <p class="sec-kicker">Live Demo</p>
         <h2>Type your name — see your website on a phone instantly</h2>
-        <p class="sec-sub">Business பேர், phone number, business type போடுங்க — இல்லன்னா Random example button தொடுங்க, colour-ம் மாத்தி பாருங்க. Type பண்ண பண்ண பக்கத்துல இருக்கிற phone preview அப்படியே மாறும். <strong>இது demo preview தான்</strong> — உண்மையான website-ல உங்க photo, price, timing எல்லாம் சேரும்.</p>
+        <p class="sec-sub">Type your business name, phone number and type — or tap Random example, and try the colours. The phone preview changes as you type. <strong>This is only a demo preview</strong> — your real website adds your photos, prices and timings. நீங்களே தொட்டு பாருங்க.</p>
       </div>
       <div class="demo-grid">
         <div class="demo-form">
-          <button type="button" class="demo-random" id="demo-random">🎲 Random example காட்டுங்க — ஒரு touch போதும்</button>
-          <label for="demo-name">1 · Business பேர்</label>
+          <button type="button" class="demo-random" id="demo-random">🎲 Show a random example — one touch is enough</button>
+          <label for="demo-name">1 · Business name</label>
           <input id="demo-name" type="text" maxlength="42" placeholder="உதா: Apex Clinic" autocomplete="organization">
           <label for="demo-phone">2 · WhatsApp phone number</label>
           <input id="demo-phone" type="tel" inputmode="tel" maxlength="15" placeholder="உதா: 98765 43210" autocomplete="tel">
@@ -1181,18 +1194,15 @@
             <option value="realestate">Real Estate</option>
             <option value="school">School / Tuition</option>
           </select>
-          <label id="demo-colour-label">4 · Colour theme — தொட்டு மாத்துங்க</label>
+          <label id="demo-colour-label">4 · Colour theme — Plum / Green / Royal Gold</label>
           <div class="swatches" role="group" aria-labelledby="demo-colour-label">
             <button type="button" class="swatch swatch-auto" data-colour="auto" aria-pressed="true" title="Auto colour" aria-label="Auto colour">AUTO</button>
+            <button type="button" class="swatch" data-colour="plum" aria-pressed="false" title="Plum" aria-label="Plum colour" style="background:linear-gradient(145deg,#B83A74,#571536)"></button>
+            <button type="button" class="swatch" data-colour="green" aria-pressed="false" title="Green" aria-label="Green colour" style="background:linear-gradient(145deg,#16A34A,#052E22)"></button>
             <button type="button" class="swatch" data-colour="gold" aria-pressed="false" title="Royal Gold" aria-label="Royal Gold colour" style="background:linear-gradient(145deg,#FFE27A,#B8860B 55%,#4A3503)"></button>
-            <button type="button" class="swatch" data-colour="teal" aria-pressed="false" title="Teal" aria-label="Teal colour" style="background:linear-gradient(145deg,#0F766E,#042F2E)"></button>
-            <button type="button" class="swatch" data-colour="amber" aria-pressed="false" title="Amber" aria-label="Amber colour" style="background:linear-gradient(145deg,#B45309,#451A03)"></button>
-            <button type="button" class="swatch" data-colour="pink" aria-pressed="false" title="Pink" aria-label="Pink colour" style="background:linear-gradient(145deg,#BE185D,#500724)"></button>
-            <button type="button" class="swatch" data-colour="blue" aria-pressed="false" title="Blue" aria-label="Blue colour" style="background:linear-gradient(145deg,#1D4ED8,#172554)"></button>
-            <button type="button" class="swatch" data-colour="green" aria-pressed="false" title="Green" aria-label="Green colour" style="background:linear-gradient(145deg,#15803D,#052E16)"></button>
           </div>
-          <p class="demo-hint">எதுவும் save ஆகாது, எங்கயும் அனுப்பப்படாது — preview உங்க phone-ல மட்டும் தான் மாறும். பிடிச்சிருந்தா கீழ button-ல WhatsApp-ல சொல்லுங்க, இதே மாதிரி உங்களுக்கு ready பண்றோம்.</p>
-          <a class="btn btn-wa" id="demo-send" href="https://wa.me/917806885510" target="_blank" rel="noopener">இந்த மாதிரி எனக்கும் வேணும்</a>
+          <p class="demo-hint">Nothing is saved or sent anywhere — the preview changes only on your phone. Like it? Tell us on WhatsApp with the button below and we will make yours the same way. எதுவும் save ஆகாது.</p>
+          <a class="btn btn-wa" id="demo-send" href="https://wa.me/917806885510" target="_blank" rel="noopener">I want one like this</a>
         </div>
         <div class="phone-stage" aria-label="Phone preview of your demo website">
           <div class="phone">
@@ -1222,8 +1232,8 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">Packages</p>
-        <h2>தெளிவான விலை. மறைஞ்ச செலவு இல்ல.</h2>
-        <p class="sec-sub">One-time payment. மாசா மாசம் கட்டணம் கிடையாது — அடுத்த வருஷம் domain renew மட்டும், அதுவும் Pro/Premium-ல.</p>
+        <h2>Clear pricing. No hidden charges.</h2>
+        <p class="sec-sub">One-time payment, no monthly fee — only next year’s domain renewal, and only on Pro/Premium. மறைஞ்ச செலவு இல்ல.</p>
       </div>
       <div class="grid grid-3">
         <div class="card pack">
@@ -1276,13 +1286,13 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">Process</p>
-        <h2>48–72 மணி நேரத்துல launch — இப்படித்தான்</h2>
+        <h2>Launch in 48–72 hours — here’s how</h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="step-num">1</span><div><h3>Demo பாருங்க</h3><p>உங்க கடை பேர்லயே சின்ன demo website தயார் பண்ணிக் காட்டுவோம். 2 நிமிஷம் பாத்தா போதும்.</p></div></div>
-        <div class="step"><span class="step-num">2</span><div><h3>Package தேர்ந்தெடுங்க</h3><p>Starter, Pro இல்ல Premium. விலை முன்னாடியே தெளிவு, பின்னாடி surprise இல்ல.</p></div></div>
-        <div class="step"><span class="step-num">3</span><div><h3>நாங்க build பண்றோம்</h3><p>Website, Google setup, WhatsApp button, QR — எல்லாம் நாங்க பாத்துக்கிறோம். நீங்க photo &amp; price மட்டும் கொடுங்க.</p></div></div>
-        <div class="step"><span class="step-num">4</span><div><h3>Launch &amp; booking</h3><p>உங்க domain-ல live. Google-ல இருந்து WhatsApp booking வர ஆரம்பிக்கும்.</p></div></div>
+        <div class="step"><span class="step-num">1</span><div><h3>See the demo</h3><p>உங்க கடை பேர்லயே சின்ன demo website தயார் பண்ணிக் காட்டுவோம். 2 நிமிஷம் பாத்தா போதும்.</p></div></div>
+        <div class="step"><span class="step-num">2</span><div><h3>Choose a package</h3><p>Starter, Pro இல்ல Premium. விலை முன்னாடியே தெளிவு, பின்னாடி surprise இல்ல.</p></div></div>
+        <div class="step"><span class="step-num">3</span><div><h3>We build it</h3><p>Website, Google setup, WhatsApp button, QR — எல்லாம் நாங்க பாத்துக்கிறோம். நீங்க photo &amp; price மட்டும் கொடுங்க.</p></div></div>
+        <div class="step"><span class="step-num">4</span><div><h3>Launch &amp; bookings</h3><p>உங்க domain-ல live. Google-ல இருந்து WhatsApp booking வர ஆரம்பிக்கும்.</p></div></div>
       </div>
     </div>
   </section>
@@ -1292,7 +1302,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="sec-kicker">FAQ</p>
-        <h2>அடிக்கடி கேக்கிற கேள்விகள்</h2>
+        <h2>Frequently asked questions</h2>
       </div>
       <details>
         <summary>எவ்வளவு நாள்ல website ready ஆகும்?</summary>
@@ -1418,21 +1428,18 @@
   });
   // Live phone demo preview (nothing saved or sent; random example + colour themes)
   var DEMO_TYPES = {
-    ecommerce:{label:"E-commerce Store",tag:"See products, order on WhatsApp",title:"Products & Offers",services:["Product + price list","Offer & new arrival","Cart / order enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல order கேளுங்க"},
+    ecommerce:{label:"E-commerce Store",tag:"See products, order on WhatsApp",title:"Products & Offers",services:["Product + price list","Offer & new arrival","Cart / order enquiry"],c1:"#0E7A4A",c2:"#052E22",cta:"WhatsApp-ல order கேளுங்க"},
     clinic:{label:"Clinic / Salon",tag:"Appointment WhatsApp-ல easy-ஆ book பண்ணுங்க",title:"Treatments / Services",services:["Consultation / Haircut","Treatment & price list","Timing + doctor / stylist profile"],c1:"#8E2456",c2:"#2E123B",cta:"WhatsApp-ல book பண்ணுங்க"},
-    restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B45309",c2:"#451A03",cta:"WhatsApp-ல order பண்ணுங்க"},
+    restaurant:{label:"Restaurant / Cafe",tag:"Menu பாருங்க, WhatsApp-ல order / table book பண்ணுங்க",title:"Menu Highlights",services:["Today special & offers","Full menu + price","Table booking enquiry"],c1:"#B8860B",c2:"#4A3503",cta:"WhatsApp-ல order பண்ணுங்க"},
     grocery:{label:"Grocery / Local Shop",tag:"வீட்டுல இருந்தே WhatsApp-ல order enquiry",title:"Products & Offers",services:["Daily rate / price list","Today offers","Delivery area & timing"],c1:"#15803D",c2:"#052E16",cta:"WhatsApp-ல order கேளுங்க"},
-    cab:{label:"Cab / Travel",tag:"Airport, outstation — WhatsApp-ல booking",title:"Trip Packages",services:["Airport package rates","Outstation / monthly package","Vehicle types"],c1:"#1D4ED8",c2:"#172554",cta:"WhatsApp-ல cab book பண்ணுங்க"},
-    realestate:{label:"Real Estate",tag:"வீடு / plot details பாருங்க, site visit book பண்ணுங்க",title:"Listings",services:["House / plot photo + price","Rent & sale listings","Site visit request"],c1:"#BE185D",c2:"#500724",cta:"WhatsApp-ல enquiry பண்ணுங்க"},
-    school:{label:"School / Tuition",tag:"Admission enquiry WhatsApp-ல easy-ஆ",title:"Classes & Fees",services:["Class / course details","Fees & timing","Admission enquiry"],c1:"#0F766E",c2:"#042F2E",cta:"WhatsApp-ல admission கேளுங்க"}
+    cab:{label:"Cab / Travel",tag:"Airport, outstation — WhatsApp-ல booking",title:"Trip Packages",services:["Airport package rates","Outstation / monthly package","Vehicle types"],c1:"#8E2456",c2:"#2E123B",cta:"WhatsApp-ல cab book பண்ணுங்க"},
+    realestate:{label:"Real Estate",tag:"வீடு / plot details பாருங்க, site visit book பண்ணுங்க",title:"Listings",services:["House / plot photo + price","Rent & sale listings","Site visit request"],c1:"#B8860B",c2:"#4A3503",cta:"WhatsApp-ல enquiry பண்ணுங்க"},
+    school:{label:"School / Tuition",tag:"Admission enquiry WhatsApp-ல easy-ஆ",title:"Classes & Fees",services:["Class / course details","Fees & timing","Admission enquiry"],c1:"#0E7A4A",c2:"#052E22",cta:"WhatsApp-ல admission கேளுங்க"}
   };
   var DEMO_COLOURS = {
-    gold:{label:"Royal Gold",c1:"#B8860B",c2:"#4A3503"},
-    teal:{label:"Teal",c1:"#0F766E",c2:"#042F2E"},
-    amber:{label:"Amber",c1:"#B45309",c2:"#451A03"},
-    pink:{label:"Pink",c1:"#BE185D",c2:"#500724"},
-    blue:{label:"Blue",c1:"#1D4ED8",c2:"#172554"},
-    green:{label:"Green",c1:"#15803D",c2:"#052E16"}
+    plum:{label:"Plum",c1:"#8E2456",c2:"#2E123B"},
+    green:{label:"Green",c1:"#0E7A4A",c2:"#052E22"},
+    gold:{label:"Royal Gold",c1:"#B8860B",c2:"#4A3503"}
   };
   var DEMO_EXAMPLES = [
     {name:"Fresh Kart Online Store",type:"ecommerce"},{name:"Apex Clinic",type:"clinic"},{name:"Glow Studio Salon",type:"clinic"},
@@ -1528,21 +1535,12 @@
   })();
 </script>
 <script>
-  /* Force update: new service worker takes over immediately; page reloads once (loop-guarded). */
+  /* Update: new service worker takes over; NO auto-reload (interrupts typing/touch). */
   if ("serviceWorker" in navigator) {
-    var dgHadController = !!navigator.serviceWorker.controller;
-    var dgReloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (!dgHadController || dgReloading) return;
-      try {
-        if (sessionStorage.getItem("drovgrow-sw-reloaded-v21")) return;
-        sessionStorage.setItem("drovgrow-sw-reloaded-v21", "1");
-      } catch (e) {}
-      dgReloading = true;
-      window./* no auto-reload: interrupts PIN touch/typing on first open */
-    });
+    /* No auto-reload on controllerchange: it interrupts typing/touch on first open.
+       The new worker takes over silently; next natural open serves the fresh version. */
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" }).then(function (reg) {
+      navigator.serviceWorker.register("sw.js?v=25", { updateViaCache: "none" }).then(function (reg) {
         if (reg.waiting && navigator.serviceWorker.controller) reg.waiting.postMessage({ type: "SKIP_WAITING" });
         reg.addEventListener("updatefound", function () {
           var worker = reg.installing;
