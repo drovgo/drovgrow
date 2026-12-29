@@ -83,7 +83,7 @@ header{background:linear-gradient(160deg,var(--plum2),var(--plum) 55%,var(--plum
 .sum{border-radius:18px;padding:13px 8px 11px;text-align:center;border:2px solid #111;box-shadow:0 5px 0 rgba(var(--shade),.22)}
 .sum .v{font-size:23px;font-weight:900;line-height:1.05}
 .sum .l{font-size:11.5px;font-weight:700;margin-top:4px}
-.sum.a{background:linear-gradient(165deg,#fff7dd,#f6e3ae);color:var(--ink)}
+.sum.a{background:linear-gradient(165deg,#fdf2f7,#f6d3e2);color:var(--ink)}
 .sum.b{background:linear-gradient(165deg,#e9f9ee,#c9f0d4);color:var(--ink)}
 .sum.c{background:linear-gradient(165deg,#fff6d8,#f1d27a);color:var(--ink);border-color:#111}
 .sum.c .l{color:#7a5a00}
@@ -342,6 +342,16 @@ p,li,.ann p,.detail h3,.hero .name,.card h2{overflow-wrap:break-word}
   .langbtn{gap:4px;padding:4px}
   .langbtn .lopt{padding:3px 5px}
 }
+/* Plum/Green/Royal Gold 3D boxes, same as DrovGo/DrovVault (Mohamed 29 Dec 2026) */
+.card{border:1.6px solid color-mix(in srgb,var(--plum) 42%,var(--line));border-top:5px solid var(--gold);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -4px 0 rgba(var(--shade),.14),0 4px 0 rgba(var(--shade),.16),0 16px 30px rgba(var(--shade),.14)}
+.sum.a{border-color:#8e2456;box-shadow:inset 0 1px 0 #fff,0 5px 0 rgba(142,36,86,.30)}
+.sum.b{border-color:#0e7a4a;box-shadow:inset 0 1px 0 #fff,0 5px 0 rgba(14,122,74,.30)}
+.sum.c{border-color:#a97a06;box-shadow:inset 0 1px 0 #fff,0 5px 0 rgba(169,122,6,.34)}
+.row:not(.done):not(.missed){box-shadow:inset 0 1px 0 #fff,0 3px 0 rgba(var(--shade),.14),0 8px 18px rgba(var(--shade),.08)}
+.card .row:not(.done):not(.missed):nth-of-type(3n+1){border-left-color:#8e2456}
+.card .row:not(.done):not(.missed):nth-of-type(3n+2){border-left-color:#0e7a4a}
+.card .row:not(.done):not(.missed):nth-of-type(3n){border-left-color:#b8860b}
 </style>
 </head>
 <body>
