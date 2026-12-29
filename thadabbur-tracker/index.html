@@ -352,6 +352,16 @@ p,li,.ann p,.detail h3,.hero .name,.card h2{overflow-wrap:break-word}
 .card .row:not(.done):not(.missed):nth-of-type(3n+1){border-left-color:#8e2456}
 .card .row:not(.done):not(.missed):nth-of-type(3n+2){border-left-color:#0e7a4a}
 .card .row:not(.done):not(.missed):nth-of-type(3n){border-left-color:#b8860b}
+
+/* FULLSCREEN TASKBAR 29Dec: slim safe-area, full phone width */
+.bottomnav{bottom:calc(5px + env(safe-area-inset-bottom)*.35);width:min(560px,calc(100vw - 12px));padding:5px}
+.bottomnav button{padding:6px 2px 5px}
+.wrap{max-width:560px;padding-bottom:calc(92px + env(safe-area-inset-bottom)*.35)}
+#drovAiFab{bottom:calc(82px + env(safe-area-inset-bottom)*.35)}
+#drovAiPanel{bottom:calc(152px + env(safe-area-inset-bottom)*.35)}
+.toast{bottom:calc(112px + env(safe-area-inset-bottom)*.35)}
+@media(max-width:699px){.wrap{max-width:none}}
+
 </style>
 </head>
 <body>

@@ -1,4 +1,4 @@
-const CACHE = "thadabbur-v25-plum-green-gold-3d";
+const CACHE = "thadabbur-v26-fullscreen-taskbar";
 const ASSETS = ["./", "./index.html", "./backend.js?v=5", "./manifest.json?v=5", "./icon.svg?v=4", "./icon-320.svg?v=1"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
