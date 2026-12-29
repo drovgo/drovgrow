@@ -926,6 +926,24 @@ html[data-mode="dark"] .dg-ai-btn{background-image:radial-gradient(var(--dot-mai
 html[data-mode="dark"] .cta{background-image:radial-gradient(var(--dot-main) .9px,transparent 1.05px),radial-gradient(var(--dot-gold) .9px,transparent 1.05px),linear-gradient(160deg,var(--hero-2),var(--hero-3));background-size:26px 26px,78px 78px,100% 100%}
 .trust-note{background-image:radial-gradient(var(--dot-main) .9px,transparent 1.05px);background-size:26px 26px}
 
+
+/* ===== DOTS + STARS VISIBLE FLASH LIGHT (29 Dec 2026, Mohamed) =====
+   Previous lightening (.07-.12 alpha, .9px) made dots invisible on phone.
+   Restore visible but still light/premium: dots ~.19-.24 alpha, 1.2px,
+   24px grid; sparse gold/accent stars with halo + gentle twinkle flash
+   (opacity only, pointer-events none, below header/taskbar/modal/toast,
+   reduced-motion respected). Borders unchanged. */
+body::before,body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none}
+body::before{background-image:radial-gradient(circle,var(--star-gold) 0 1.6px,transparent 3.4px),radial-gradient(circle,var(--star-gold) 0 1.2px,transparent 2.8px);background-size:170px 170px,230px 230px;background-position:36px 48px,120px 150px;animation:dvStarFlash 3.4s ease-in-out infinite alternate}
+body::after{background-image:radial-gradient(circle,var(--star-main) 0 1.4px,transparent 3px),radial-gradient(circle,var(--star-main) 0 1.1px,transparent 2.6px);background-size:210px 210px,290px 290px;background-position:110px 90px,60px 200px;animation:dvStarFlash 4.6s ease-in-out -2.1s infinite alternate}
+@keyframes dvStarFlash{from{opacity:.28}to{opacity:.95}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none;opacity:.7}}
+
+:root,html[data-accent="plum"][data-mode="light"]{--dot-main:rgba(142,36,86,.20);--dot-alt:rgba(22,163,74,.15);--dot-gold:rgba(201,150,46,.26);--star-gold:rgba(201,150,46,.62);--star-main:rgba(142,36,86,.46);--star-alt:rgba(22,163,74,.38)}
+html[data-accent="green"][data-mode="light"]{--dot-main:rgba(14,122,74,.20);--dot-alt:rgba(142,36,86,.15);--dot-gold:rgba(201,150,46,.26);--star-main:rgba(14,122,74,.46);--star-alt:rgba(142,36,86,.38);--star-gold:rgba(201,150,46,.62)}
+html[data-accent="gold"][data-mode="light"]{--dot-main:rgba(184,134,11,.22);--dot-alt:rgba(22,163,74,.15);--dot-gold:rgba(201,150,46,.26);--star-main:rgba(184,134,11,.50);--star-alt:rgba(22,163,74,.38);--star-gold:rgba(201,150,46,.62)}
+html[data-mode="dark"]{--dot-main:rgba(255,255,255,.22);--dot-alt:rgba(134,239,172,.20);--dot-gold:rgba(245,196,81,.30);--star-gold:rgba(245,196,81,.72);--star-main:rgba(255,255,255,.60);--star-alt:rgba(167,243,208,.48)}
+
 </style>
 </head>
 <body>
