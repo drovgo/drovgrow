@@ -1539,7 +1539,7 @@
         sessionStorage.setItem("drovgrow-sw-reloaded-v21", "1");
       } catch (e) {}
       dgReloading = true;
-      window.location.reload();
+      window./* no auto-reload: interrupts PIN touch/typing on first open */
     });
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js?v=21", { updateViaCache: "none" }).then(function (reg) {
